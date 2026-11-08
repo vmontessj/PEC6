@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop Coffee · Brew&amp;Co</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Braah+One&family=Cousine:wght@700&family=DM+Sans:opsz,wght@9..40,100..1000&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="page">
+  <div data-c="header"></div>
+
+  <main>
+    <section class="page-hero page-hero--red shop-hero">
+      <div class="page-hero__stack">
+        <p class="eyebrow">Fuel your day</p>
+        <h1 class="page-hero__title display">SHOP COFFEE</h1>
+        <p class="page-hero__sub">Beans, grounds, capsules and more good stuff.</p>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <label class="search">
+        <img src="assets/icons/search-18.svg" alt="" width="18" height="18">
+        <input type="search" placeholder="Search coffee..." aria-label="Search coffee">
+      </label>
+      <p class="toolbar__count">36 products</p>
+      <div class="sort">
+        <span>Sort by</span>
+        <div class="sort__box">
+          <select aria-label="Sort by">
+            <option>Featured</option>
+            <option>Price: low to high</option>
+            <option>Price: high to low</option>
+          </select>
+          <img src="assets/icons/chevron-down.svg" alt="" width="10" height="6">
+        </div>
+      </div>
+    </div>
+
+    <div class="shop-body">
+      <aside class="filters" aria-label="Filters">
+        <div class="filters__head">
+          <p class="filters__title">FILTERS</p>
+          <button class="filters__clear underlined" type="reset">Clear all</button>
+        </div>
+        <div class="filter">
+          <div class="filter__head"><span>Category</span><span>−</span></div>
+          <div class="filter__list">
+            <label class="check"><input type="checkbox"> Whole beans</label>
+            <label class="check"><input type="checkbox"> Ground</label>
+            <label class="check"><input type="checkbox"> Capsules</label>
+            <label class="check"><input type="checkbox"> Instant</label>
+          </div>
+        </div>
+        <div class="filter">
+          <div class="filter__head"><span>Size</span><span>−</span></div>
+          <div class="filter__list">
+            <label class="check"><input type="checkbox"> 250g</label>
+            <label class="check"><input type="checkbox"> 500g</label>
+            <label class="check"><input type="checkbox"> 1kg</label>
+          </div>
+        </div>
+      </aside>
+
+      <div class="shop-main">
+        <div class="shop-main__stack">
+          <div class="shop-grid"><div data-c="shopGrid"></div></div>
+          <div class="shop-more">
+            <button class="btn btn--green" type="button">Load more <img src="assets/icons/arrow-white-18.svg" alt="" width="18" height="18"></button>
+            <div class="pager">
+              <button class="pager__arrow" type="button" aria-label="Anterior">←</button>
+              <div class="pager__nums">
+                <button class="pager__num pager__num--on" type="button">1</button>
+                <button class="pager__num" type="button">2</button>
+                <button class="pager__num" type="button">3</button>
+              </div>
+              <button class="pager__arrow" type="button" aria-label="Siguiente"><span style="display:block;transform:rotate(180deg)">←</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div data-c="footer"></div>
+</div>
+<script src="js/components.js"></script>
+</body>
+</html>

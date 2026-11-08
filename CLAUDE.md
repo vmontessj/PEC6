@@ -1,0 +1,62 @@
+# Memoria del proyecto: WEB IA
+
+Este archivo es la memoria del proyecto. Claude lo lee al empezar cada sesión en esta carpeta.
+Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apunta aquí.
+
+## Objetivo
+
+- Página web desarrollada únicamente con IA.
+- El propósito es conseguir animaciones e interacciones creativas y llamativas, de un nivel que la autora, como aprendiz de programación, todavía no podría hacer por su cuenta.
+
+## Cómo trabajamos
+
+- Idioma: español, con explicaciones claras para alguien que está aprendiendo a programar.
+- Antes de escribir código, proponer qué animación e interacción va en cada sección, para que la autora elija.
+- El código lo escribe la IA. La autora dirige el diseño y las decisiones.
+
+## Diseño
+
+- Fuente del diseño: archivo de Figma de la autora, accesible con el conector de Figma (conectado el 2026-11-08).
+- Figma define cómo se ve la web. El movimiento hay que definirlo aparte.
+
+### Enlaces de Figma (archivo PEC-3, fileKey 8WornZkg7vtI24cfamkueK)
+
+- Inicio: nodo 34-2248 → `index.html`
+- Tienda de café: nodo 34-2864 → `tienda.html`
+- About us: nodo 34-3559 → `about.html`
+- Account: nodo 34-4383 → `cuenta.html`
+- Collabs: nodo 34-4734 → `collabs.html`
+
+### Foundations
+
+- Marca: Brew&Co. Lienzo de 1440 px.
+- Colores: rojo #c7243a, marrón #543928, azul #95c6e6, verde #c0d47f, menta #8ad0bb, malva #684b4b.
+- Fuentes: Bricolage Grotesque, DM Sans e Inter. El logo usa Braah One y el código de barras de la tarjeta, Cousine.
+
+## Código
+
+- HTML, CSS y JavaScript puros: el equipo no tiene Node ni Python.
+- `css/styles.css`: todos los estilos. `js/components.js`: cabecera, pie, bandas, tarjetas y galería, que se repiten.
+- `assets/icons` y `assets/img`: recursos con nombres legibles.
+- Ver la web: configuración `web` de `.claude/launch.json`, en http://localhost:8420. Abrir los HTML con doble clic también debería funcionar.
+- `js/components.js` escala el lienzo de 1440 px al ancho de la ventana con `zoom`. Aún no hay versión móvil propia.
+- MERCH enlaza a la tienda porque no hay página de merch diseñada.
+
+## Pendiente de decidir
+
+- Sensación de las animaciones: elegante y sutil, juguetona, o impactante y experimental.
+- Webs de referencia y momento "wow" de la página.
+- Tecnología: si hay alguna obligatoria o se elige libremente.
+- Si tiene que verse bien en móvil.
+
+## Memoria académica
+
+- Documento para entregar: https://claude.ai/artifact/Ccccwynq9ddg5614kWdec5
+- Al avanzar en el proyecto, añadir una fila al "Diario de trabajo con la IA" y completar las secciones que correspondan.
+- Solo se escriben hechos reales del proyecto. Las conclusiones personales las aporta la autora.
+
+## Registro de decisiones
+
+- 2026-11-08: web maquetada en código fiel a Figma, cinco páginas enlazadas y sin animaciones. Siguiente paso: proponer animaciones por sección.
+- 2026-11-08: creada la memoria académica como documento editable.
+- 2026-11-08: inicio del proyecto. Carpeta vacía, Figma conectado, aún sin leer el diseño.
