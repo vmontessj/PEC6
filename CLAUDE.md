@@ -33,6 +33,15 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 - Colores: rojo #c7243a, marrón #543928, azul #95c6e6, verde #c0d47f, menta #8ad0bb, malva #684b4b.
 - Fuentes: Bricolage Grotesque, DM Sans e Inter. El logo usa Braah One y el código de barras de la tarjeta, Cousine.
 
+## Animaciones
+
+- Estilo buscado: moderno, juguetón y llamativo, con la página principal muy viva. Referencia: bumaga.digital.
+- Los estados hover están en la página "UI KIT IA (ASSETS)" de Figma (nodo 2-2) como variantes de color. No tienen datos de animación: los tiempos los decide la IA.
+- `css/animations.css`: hover y keyframes. `js/animations.js`: títulos letra a letra, aparición con scroll, banners y física.
+- Las cápsulas de "Our vibe" usan Matter.js 0.20.0 desde cdnjs. Sin conexión se quedan en su posición de Figma.
+- Eslóganes y hashtags de los banners: `BANNER_TEXT` en `js/components.js`.
+- Con "reducir movimiento" activado en el sistema, se desactivan las animaciones continuas.
+
 ## Código
 
 - HTML, CSS y JavaScript puros: el equipo no tiene Node ni Python.
@@ -44,8 +53,6 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Pendiente de decidir
 
-- Sensación de las animaciones: elegante y sutil, juguetona, o impactante y experimental.
-- Webs de referencia y momento "wow" de la página.
 - Tecnología: si hay alguna obligatoria o se elige libremente.
 - Si tiene que verse bien en móvil.
 
@@ -57,6 +64,7 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Registro de decisiones
 
+- 2026-11-08: añadidos hover de Figma, zoom en collabs, banners con eslóganes en movimiento y cápsulas con física.
 - 2026-11-08: web maquetada en código fiel a Figma, cinco páginas enlazadas y sin animaciones. Siguiente paso: proponer animaciones por sección.
 - 2026-11-08: creada la memoria académica como documento editable.
 - 2026-11-08: inicio del proyecto. Carpeta vacía, Figma conectado, aún sin leer el diseño.

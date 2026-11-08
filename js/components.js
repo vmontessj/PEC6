@@ -80,7 +80,7 @@ const components = {
 
   /* Banda inclinada. data-color: red | green | mauve · data-x: desplazamiento del texto · data-left: posición de la banda */
   marquee: ({ color = 'red', x = '-417.83', left = '0' }) => {
-    const text = '#BRANDHASHTAG  ✦  SLOGAN HERE  ✦  '.repeat(5);
+    const text = BANNER_TEXT[color].join('  ✦  ').concat('  ✦  ').repeat(5);
     return `
       <div class="marquee" aria-hidden="true">
         <div class="marquee__band marquee__band--${color}" style="left:${left}px">
@@ -122,6 +122,13 @@ const components = {
       <h2 class="vibe__title serifless">Our vibe.</h2>
       ${PILLS.map(pill).join('')}
     </section>`,
+};
+
+/* Eslóganes y hashtags de los banners */
+const BANNER_TEXT = {
+  red: ['#BREWCREW', 'BIG COFFEE. BIGGER ENERGY.', '#SIPSIPHOORAY', 'SIP LOUD. STAY CURIOUS.'],
+  green: ['#MUGLIFE', 'GOOD BEANS. LOUD IDEAS.', '#DAILYRITUAL', 'LIFE’S TOO SHORT FOR BAD COFFEE'],
+  mauve: ['#BUTFIRSTBREW', 'ESPRESSO YOURSELF', '#GOODMOODGROUNDS', 'WAKE UP AND SMELL THE FUN'],
 };
 
 /* --- Ayudantes --- */
@@ -179,7 +186,7 @@ function pill([text, color, x, y, bw, bh, rot, extra]) {
   const size = small
     ? `width:${w}px;height:${h}px;padding:0 26.182px;border-width:2.618px;border-radius:87.273px;filter:drop-shadow(0 3.491px 0 #000);font-size:18.33px;line-height:27.491px;`
     : (extra || '');
-  return `<div class="pill display" style="left:${x + (bw - w) / 2}px;top:${y + (bh - h) / 2}px;background:var(--${color});transform:rotate(${rot}deg);${size}">${text}</div>`;
+  return `<div class="pill display" data-w="${w}" data-h="${h}" data-cx="${x + bw / 2}" style="left:${x + (bw - w) / 2}px;top:${y + (bh - h) / 2}px;background:var(--${color});transform:rotate(${rot}deg);${size}">${text}</div>`;
 }
 
 /* Recortes de imagen tal cual en Figma: x, y, ancho, alto */

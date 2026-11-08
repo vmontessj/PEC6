@@ -137,6 +137,7 @@ h1, h2, h3 { font: inherit; }
    INICIO
    ========================================================================== */
 .hero { position: relative; height: 690px; background: var(--brown); border-bottom: .8px solid var(--brown); overflow: hidden; }
+.hero__bg { position: absolute; inset: 0; }
 .hero__image { position: absolute; left: -13px; top: -164px; width: 1465px; height: 1656px; object-fit: cover; max-width: none; }
 .hero__card { position: absolute; left: 400px; top: 136.25px; width: 640px; height: 416.7px; padding: 48px; background: #fff; border: 2.4px solid #000; border-radius: 38px; filter: drop-shadow(14px 14px 0 var(--brown)); }
 .hero__card .eyebrow { color: var(--mauve); }

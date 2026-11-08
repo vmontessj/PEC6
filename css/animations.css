@@ -1,0 +1,162 @@
+/* ==========================================================================
+   BREW&CO — animaciones e interacciones
+   Hover: estados de las variantes de Figma, con transición añadida.
+   La clase html.anim la pone js/animations.js si la persona no ha pedido
+   reducir el movimiento en su sistema.
+   ========================================================================== */
+
+:root {
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --smooth: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* --- Botones (variantes LinkButton de Figma) --- */
+.btn { --c: var(--brown); transition: background-color .22s ease, color .22s ease, border-color .22s ease, translate .28s var(--spring), filter .2s ease; }
+.btn--red { --c: var(--red); }
+.btn--mint { --c: var(--mint); }
+.btn--green { --c: var(--green); }
+.btn__arrow {
+  display: block; width: 18px; height: 18px; background: currentColor; transition: translate .28s var(--spring);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 9H14.25'/%3E%3Cpath d='M10.5 5.25L14.25 9L10.5 12.75'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 9H14.25'/%3E%3Cpath d='M10.5 5.25L14.25 9L10.5 12.75'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.btn:hover, .btn:focus-visible { background: #fff; border-color: var(--c); color: var(--c); translate: -2px -2px; filter: drop-shadow(5px 5px 0 #000); }
+.btn:hover .btn__arrow { translate: 6px 0; }
+.btn:active { translate: 3px 3px; filter: drop-shadow(0 0 0 #000); }
+/* El botón blanco no tiene hover en Figma: se invierte */
+.btn--white:hover, .btn--white:focus-visible { background: var(--brown); border-color: var(--brown); color: #fff; }
+
+/* --- Navegación --- */
+.nav__line { transition: width .32s var(--smooth); }
+.nav__link:hover .nav__line, .nav__link:focus-visible .nav__line, .nav__link[aria-current="page"] .nav__line { width: 100%; }
+.tool { transition: background-color .2s ease, scale .28s var(--spring), rotate .28s var(--spring); }
+.tool:hover { background: var(--green); scale: 1.12; rotate: -8deg; }
+.tool:active { scale: .92; }
+.tool__badge.bump { animation: bump .5s var(--spring); }
+.logo__mark { transition: rotate .45s var(--spring), scale .3s var(--spring); }
+a.logo:hover .logo__mark { rotate: 360deg; scale: 1.1; }
+
+.see-all img { transition: translate .28s var(--spring); }
+.see-all { transition: color .2s ease, border-color .2s ease; }
+.see-all:hover { color: var(--red); border-bottom-color: var(--brown); }
+.see-all:hover img { translate: 6px 0; }
+
+/* --- Tarjetas de producto --- */
+.card { transition: transform .35s var(--spring), box-shadow .25s ease; }
+.card:hover { transform: translateY(-10px) rotate(-1.2deg); box-shadow: 6px 8px 0 var(--brown); }
+.card:nth-child(even):hover { transform: translateY(-10px) rotate(1.2deg); }
+.card__frame img { transition: transform .6s var(--smooth); }
+.card:hover .card__frame img { transform: scale(1.07); }
+.card__fav { transition: scale .28s var(--spring), background-color .2s ease; }
+.card__fav img { transition: filter .2s ease; }
+.card__fav:hover { scale: 1.14; }
+.card__fav:active { scale: .9; }
+.card__fav.on { background: var(--red); }
+.card__fav.on img { filter: brightness(0) invert(1); }
+.card__add { transition: background-color .2s ease, rotate .4s var(--spring), scale .28s var(--spring); }
+.card__add:hover { background: var(--red); rotate: 90deg; scale: 1.08; }
+.card__add:active { scale: .88; }
+
+/* --- Galería de collabs: zoom en hover --- */
+.art > img, .art__crop img { transition: transform .7s var(--smooth); }
+.art:hover > img, .art:hover .art__crop img { transform: scale(1.07); }
+.art__play { transition: scale .3s var(--spring); }
+.art:hover .art__play { scale: 1.15; }
+
+/* --- Destacados --- */
+.highlight__frame img { transition: transform .7s var(--smooth); }
+.highlight:hover .highlight__frame img { transform: scale(1.05); }
+
+/* --- Hero: variante marrón de Figma --- */
+.hero__card { transition: background-color .3s ease, border-color .3s ease, filter .3s ease; }
+.hero__card .eyebrow, .hero__title, .hero__text { transition: color .3s ease; }
+.hero__badge { transition: border-color .3s ease, color .3s ease, box-shadow .3s ease; }
+.hero__flower { transition: border-color .3s ease; }
+.hero__flower::after { transition: background-color .3s ease; }
+.hero__image { transition: transform .9s var(--smooth); }
+.hero__cta { gap: 10px; }
+.hero__more { background: #fff; border-color: #fff; color: var(--brown); opacity: 0; visibility: hidden; scale: .8; transition: opacity .25s ease, scale .35s var(--spring), visibility .25s, background-color .2s ease, color .2s ease, border-color .2s ease, translate .28s var(--spring), filter .2s ease; }
+
+.hero__card:hover, .hero__card:focus-within { background: var(--brown); border-color: var(--brown); filter: drop-shadow(14px 14px 0 var(--red)); }
+.hero__card:hover .eyebrow, .hero__card:focus-within .eyebrow,
+.hero__card:hover .hero__title, .hero__card:focus-within .hero__title,
+.hero__card:hover .hero__text, .hero__card:focus-within .hero__text { color: #fff; }
+.hero__card:hover .hero__badge, .hero__card:focus-within .hero__badge { border-color: var(--brown); color: var(--brown); box-shadow: 5px 5px 0 var(--brown); }
+.hero__card:hover .hero__flower, .hero__card:focus-within .hero__flower { border-color: var(--brown); }
+.hero__card:hover .hero__flower::after, .hero__card:focus-within .hero__flower::after { background: var(--brown); }
+.hero__card:hover .hero__more, .hero__card:focus-within .hero__more { opacity: 1; visibility: visible; scale: 1; }
+.hero__more:hover, .hero__more:focus-visible { background: var(--mint); border-color: #fff; color: var(--brown); }
+.hero:has(.hero__card:hover) .hero__image, .hero:has(.hero__card:focus-within) .hero__image { transform: translate(-12px, -49px); }
+
+/* --- Colecciones de botones pequeños (variantes de Figma) --- */
+.chip { transition: background-color .2s ease, border-color .2s ease, color .2s ease, translate .25s var(--spring); }
+.chip:not(.chip--on):hover { background: var(--mint); border-color: #000; color: #000; translate: 0 -3px; }
+.pager__arrow { transition: background-color .2s ease, border-color .2s ease, color .2s ease, scale .25s var(--spring); }
+.pager__arrow:hover { background: #fff; border: 1.3px solid #000; color: #000; scale: 1.1; }
+.pager__num { transition: background-color .2s ease, color .2s ease, border-color .2s ease, scale .25s var(--spring); }
+.pager__num:not(.pager__num--on):hover { background: var(--red); border-color: #fff; color: #fff; scale: 1.13; }
+.reward__use { transition: translate .25s var(--spring), filter .2s ease, background-color .2s ease, color .2s ease; }
+.reward__use:hover { background: #fff; color: var(--green); translate: -1px -1px; filter: drop-shadow(2.6px 2.6px 0 #000); }
+.side__item { transition: padding .28s var(--spring), background-color .2s ease; }
+.side__item:not(.side__item--on):hover { padding-left: 12px; background: rgba(149, 198, 230, .25); }
+.panel__link, .account__how, .filters__clear, .side__out { transition: color .2s ease; }
+.panel__link:hover, .account__how:hover, .filters__clear:hover, .side__out:hover { color: var(--red); }
+.footer__list a, .footer__legal a { transition: opacity .2s ease; }
+.footer__list a:hover, .footer__legal a:hover { opacity: .6; }
+
+/* --- Cápsulas --- */
+.pill { transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+.pill:hover { background: #fff !important; border-color: #000; color: #000; }
+
+/* ==========================================================================
+   Movimiento (solo con html.anim)
+   ========================================================================== */
+html.anim .marquee__band { transform: rotate(calc(var(--a) + var(--tilt, 0deg))); }
+.marquee__band--red, .marquee__band--mauve { --a: -1.1deg; }
+.marquee__band--green { --a: 1.1deg; }
+html.anim .marquee__track { width: max-content; animation: marquee 56s linear infinite; }
+html.anim .marquee__band--green .marquee__track { animation-direction: reverse; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Títulos letra a letra */
+.ch { display: inline-block; white-space: pre; transition: translate .7s var(--spring), rotate .7s var(--spring), opacity .35s ease, color .18s ease; transition-delay: calc(var(--i) * 24ms); }
+.word { display: inline-block; white-space: nowrap; }
+html.anim .split:not(.in) .ch { translate: 0 .9em; rotate: 12deg; opacity: 0; }
+.split.done .ch { transition-duration: .3s, .3s, .35s, .18s; transition-delay: 0s; }
+.split.done .ch:hover { translate: 0 -.14em; rotate: -7deg; color: var(--red); }
+.page-hero__title.done .ch:hover { color: var(--brown); }
+.hero__card:hover .hero__title.done .ch:hover { color: var(--mint); }
+
+/* Aparición al hacer scroll */
+html.anim .reveal { transition: opacity .6s ease var(--d, 0s), translate .85s var(--spring) var(--d, 0s), rotate .85s var(--spring) var(--d, 0s), scale .75s var(--spring) var(--d, 0s), transform .35s var(--spring), box-shadow .25s ease, background-color .3s ease, filter .3s ease; }
+html.anim .reveal.done { transition: transform .35s var(--spring), box-shadow .25s ease, background-color .3s ease, filter .3s ease, translate .28s var(--spring), scale .28s var(--spring), rotate .28s var(--spring); }
+html.anim .reveal:not(.in) { opacity: 0; translate: 0 70px; rotate: 3deg; }
+html.anim .reveal.reveal--pop:not(.in) { translate: 0 0; rotate: -30deg; scale: .2; }
+
+/* Portada */
+html.anim .hero__bg { will-change: transform; }
+html.anim .hero__card { animation: card-in 1s var(--spring) both .1s; }
+html.anim .hero__badge { animation: badge-swing 2.6s ease-in-out infinite; }
+html.anim .hero__flower { animation: spin 9s linear infinite; }
+html.anim .hero__card:hover .hero__flower { animation-duration: 2.5s; }
+html.anim .highlight__sticker span { animation: sticker-rock 2.2s ease-in-out infinite; }
+html.anim .highlight:hover .highlight__sticker span { animation-duration: .5s; }
+html.anim .art__play::after { content: ''; position: absolute; inset: -1.6px; border-radius: 50%; border: 2px solid var(--red); animation: ping 2s ease-out infinite; }
+
+@keyframes bump { 40% { scale: 1.7; rotate: -14deg; } }
+@keyframes card-in { from { opacity: 0; scale: .78; rotate: -5deg; translate: 0 50px; } }
+@keyframes badge-swing { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(13deg) translateY(-3px); } }
+@keyframes spin { from { transform: rotate(9deg); } to { transform: rotate(369deg); } }
+@keyframes sticker-rock { 0%, 100% { transform: rotate(4.5deg) scale(1); } 50% { transform: rotate(8.5deg) scale(1.04); } }
+@keyframes ping { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
+
+/* Cápsulas con física */
+html.physics .vibe { touch-action: pan-y; }
+html.physics .vibe__title { z-index: 0; }
+html.physics .pill { left: 0 !important; top: 0 !important; z-index: 1; will-change: transform; cursor: grab; user-select: none; touch-action: none; filter: none !important; box-shadow: 0 4px 0 #000; }
+html.physics .pill.drag { cursor: grabbing; z-index: 2; }
+html.physics .vibe:not(.live) .pill { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
