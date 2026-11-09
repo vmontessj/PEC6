@@ -35,6 +35,7 @@ const components = {
 
   footer: () => `
     <footer class="footer">
+      ${components.sticker(FOOTER_STICKERS[location.pathname.split('/').pop() || 'index.html'] || FOOTER_STICKERS['index.html'])}
       <div class="footer__top">
         <div>
           ${logo(true)}
@@ -93,36 +94,214 @@ const components = {
   products: ({ set }) => (set === 'popular' ? POPULAR_PRODUCTS : HOME_PRODUCTS).map(p => productCard(p)).join(''),
 
   /* Rejilla de la tienda */
-  shopGrid: () => [SHOP_PRODUCTS.slice(0, 4), SHOP_PRODUCTS.slice(4)]
-    .map(row => `<div class="shop-grid__row">${row.map(p => productCard(p, true)).join('')}</div>`).join(''),
+  shopGrid: () => SHOP_PRODUCTS.map(p => productCard(p, [175.487, 220.984])).join(''),
 
   gallery: () => `
     <div class="gallery">
-      <a class="art" href="${PAGES.collabs}" style="grid-column:1/span 6;grid-row:1/span 4">
+      <a class="art" data-type="collabs" href="${PAGES.collabs}" style="grid-column:1/span 6;grid-row:1/span 4">
         <img src="${IMG}collab-crowd.png" alt="Gente tomando café a la puerta de una cafetería" width="656" height="468">
-        <div class="art__info art__info--wide" style="left:10px;top:407px;bottom:auto;transform:none">${artText()}</div>
+        <div class="art__info art__info--wide">${artText()}</div>
       </a>
-      ${art('10/span 3', '1/span 2', [['collab-overhead', -19.6, -60.6, 392, 523], ['collab-table', 1.4, -196.6, 316, 562]], 'Personas en un taller de café')}
-      <a class="art art--round" href="${PAGES.collabs}" style="grid-column:10/span 3;grid-row:3/span 2">
+      ${art('10/span 3', '1/span 2', [['collab-table', 0, -196.6, 317.4, 564.5]], 'Personas en un taller de café', 'events')}
+      <a class="art art--round" data-type="events" href="${PAGES.collabs}" style="grid-column:10/span 3;grid-row:3/span 2">
         <div class="art__clip"><div class="art__crop"><img src="${IMG}collab-iced.png" alt="Dos cafés con hielo" style="left:-14.6px;top:-89.6px;width:329px;height:541px"></div></div>
         <div class="art__label">Coffee Block Party</div>
       </a>
-      <a class="art" href="${PAGES.collabs}" style="grid-column:1/span 6;grid-row:5/span 2">
-        <div class="art__crop" style="width:652px"><img src="${IMG}collab-bags.png" alt="Bolsas de café de colores" style="left:-19.6px;top:.4px;width:704px;height:469px"></div>
+      <a class="art" data-type="videos" href="${PAGES.collabs}" style="grid-column:1/span 6;grid-row:5/span 2">
+        <div class="art__crop"><img src="${IMG}collab-bags.png" alt="Bolsas de café de colores" style="left:-19.6px;top:.4px;width:704px;height:469px"></div>
         <div class="art__info art__info--wide">${artText()}</div>
         <span class="art__play"><img src="${ICON}play-32.svg" alt="Reproducir" width="32" height="32"></span>
       </a>
-      ${art('10/span 3', '5/span 2', [['collab-espresso-blend', 1.4, -41.6, 323, 294]], 'Mano sujetando una bolsa de café')}
-      ${art('7/span 3', '1/span 3', [['collab-pink-bag', -19.6, -60.6, 330, 495]], 'Bolsa de café rosa junto a cafés con hielo')}
-      ${art('7/span 3', '4/span 3', [['collab-overhead', -19.6, -60.6, 392, 523]], 'Vista desde arriba de una cafetería llena')}
+      ${art('10/span 3', '5/span 2', [['collab-espresso-blend', 0, -41.6, 324.4, 295.3]], 'Mano sujetando una bolsa de café', 'collabs')}
+      ${art('7/span 3', '1/span 3', [['collab-pink-bag', -15.6, -60.6, 330, 495]], 'Bolsa de café rosa junto a cafés con hielo', 'collabs')}
+      ${art('7/span 3', '4/span 3', [['collab-overhead', -19.6, -60.6, 392, 523]], 'Vista desde arriba de una cafetería llena', 'events')}
     </div>`,
 
   vibe: () => `
     <section class="vibe">
       <h2 class="vibe__title serifless">Our vibe.</h2>
-      ${PILLS.map(pill).join('')}
+      ${vibePieces()}
     </section>`,
+
+  /* Pegatina. data-name: stamp | plaque | seal | flower · data-x, data-y: posición · data-rot: giro · data-color: color de la pegatina */
+  sticker: ({ name, x = 0, y = 0, rot = 0, c, ...options }) => `
+    <div class="sticker" style="left:${x}px;top:${y}px;--rot:${rot}deg" aria-hidden="true">${STICKERS[name](options)}</div>`,
 };
+
+/* --- Pegatinas de la marca ---
+   Formas: stamp, plaque, seal, flower, burst, ticket, bubble, combo.
+   Cada una acepta su color y sus textos desde los atributos data- del HTML. */
+const paint = color => `style="fill:var(--${color})"`;
+const dieCut = 'stroke="#fff" stroke-width="4" stroke-linejoin="round"';
+const inkFor = color => (['brown', 'red'].includes(color) ? '#fff' : 'var(--brown)');
+/* Tamaño de letra que hace caber un texto en un ancho */
+const fit = (text, width, max) => Math.min(max, width / (text.length * .58)).toFixed(1);
+
+const FOOTER_STICKERS = {
+  'index.html': { name: 'combo', x: 400, y: 62, rot: -7, color: 'mint', icon: 'cup', tag: 'SECOND CUP', tagColor: 'red' },
+  'tienda.html': { name: 'bubble', x: 410, y: 76, rot: 5, color: 'green', line1: 'PSST!', line2: 'TRY THE MUG.' },
+  'collabs.html': { name: 'burst', x: 430, y: 66, rot: -8, color: 'blue', line1: 'WOW', line2: 'BEANS' },
+  'cuenta.html': { name: 'flower', x: 440, y: 76, rot: 10, color: 'mint', lobes: '6', center: 'star' },
+  'about.html': { name: 'ticket', x: 395, y: 92, rot: -5, color: 'blue', top: 'BREW PASS', big: 'SEE YOU SOON', icon: 'sun' },
+};
+
+function bean(x, y, size, color, crease) {
+  return `<g transform="translate(${x} ${y}) scale(${size}) rotate(35)"><ellipse rx="16" ry="22" style="fill:${color}"/><path d="M-1 -21C8 -8 -8 8 1 21" fill="none" style="stroke:${crease}" stroke-width="3" stroke-linecap="round"/></g>`;
+}
+
+function lineIcon(name, cx, cy, size, color) {
+  return `<g transform="translate(${cx - 32 * size} ${cy - 32 * size}) scale(${size})" fill="none" style="stroke:${color}" stroke-width="${(3.4 / size).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${ICON_SHAPES[name]}</g>`;
+}
+
+/* Borde troquelado como el de un sello de correos */
+function perforatedPath(w, h, r) {
+  const edge = (length, step) => {
+    const notches = Math.floor(length / (r * 3.3));
+    const gap = (length - notches * 2 * r) / (notches + 1);
+    return step(gap, notches);
+  };
+  const top = edge(w, (g, n) => `h${g}` + `a${r} ${r} 0 0 0 ${2 * r} 0h${g}`.repeat(n));
+  const right = edge(h, (g, n) => `v${g}` + `a${r} ${r} 0 0 0 0 ${2 * r}v${g}`.repeat(n));
+  const bottom = edge(w, (g, n) => `h${-g}` + `a${r} ${r} 0 0 0 ${-2 * r} 0h${-g}`.repeat(n));
+  const left = edge(h, (g, n) => `v${-g}` + `a${r} ${r} 0 0 0 0 ${-2 * r}v${-g}`.repeat(n));
+  return `M0 0${top}${right}${bottom}${left}Z`;
+}
+
+/* Formas calculadas con coordenadas polares */
+function polarPath(cx, cy, radiusAt, steps = 160) {
+  const points = Array.from({ length: steps }, (_, i) => {
+    const angle = i / steps * Math.PI * 2;
+    const r = radiusAt(angle, i);
+    return `${(cx + r * Math.cos(angle)).toFixed(2)} ${(cy + r * Math.sin(angle)).toFixed(2)}`;
+  });
+  return `M${points.join('L')}Z`;
+}
+const flowerPath = (cx, cy, radius, lobes) => polarPath(cx, cy, a => radius * (1 + .13 * Math.cos(a * lobes)));
+const burstPath = (cx, cy, outer, inner, tips) => polarPath(cx, cy, (a, i) => (i % 2 ? inner : outer), tips * 2);
+const blobPath = (cx, cy, radius) => polarPath(cx, cy, a => radius * (1 + .1 * Math.cos(a * 3 + 1) + .06 * Math.cos(a * 5)));
+
+const ICON_SHAPES = {
+  bean: '<g transform="rotate(35 32 32)"><ellipse cx="32" cy="32" rx="15" ry="22"/><path d="M31 10C40 23 24 41 33 54"/></g>',
+  drop: '<path d="M32 9C32 9 15 29 15 41A17 17 0 0 0 49 41C49 29 32 9 32 9Z"/>',
+  cup: '<path d="M14 27H44V39A13 13 0 0 1 31 52H27A13 13 0 0 1 14 39Z"/><path d="M44 31H48A6 6 0 0 1 48 43H43"/><path d="M24 10C20 14 28 16 24 21"/><path d="M34 10C30 14 38 16 34 21"/>',
+  sun: '<circle cx="32" cy="32" r="11"/><path d="M32 8V14M32 50V56M8 32H14M50 32H56M15 15L19 19M45 45L49 49M49 15L45 19M19 45L15 49"/>',
+  star: '<path d="M32 8L39 24L56 26L43 38L47 55L32 46L17 55L21 38L8 26L25 24Z"/>',
+};
+
+let stickerCount = 0;
+const STICKERS = {
+  stamp: ({ color = 'green', top = 'FIRST BREW', big = '10% OFF', small = 'ON YOUR FIRST ORDER' }) => `
+    <svg width="190" height="116" viewBox="0 0 190 116">
+      <path d="${perforatedPath(190, 116, 5)}" ${paint(color)} ${dieCut}/>
+      <g text-anchor="middle" style="fill:${inkFor(color)}">
+        <text class="dm" x="95" y="32" font-size="11" letter-spacing="1.6">${top}</text>
+        <text x="95" y="74" font-size="${fit(big, 160, 40)}" letter-spacing="-1">${big}</text>
+        <text class="dm" x="95" y="94" font-size="8.5" letter-spacing="1.1">${small}</text>
+      </g>
+    </svg>`,
+
+  plaque: ({ color = 'brown', line1 = 'SMALL RITUAL.', line2 = 'BIG MOOD.' }) => `
+    <svg width="240" height="130" viewBox="0 0 240 130">
+      <path d="M12 30Q12 18 24 18H80C95 18 100 0 120 0C140 0 145 18 160 18H216Q228 18 228 30V118Q228 130 216 130H24Q12 130 12 118Z" ${paint(color)} ${dieCut}/>
+      <g text-anchor="middle" style="fill:${inkFor(color)}">
+        <text x="120" y="21" font-size="15">✦</text>
+        <text x="120" y="63" font-size="${fit(line1, 190, 30)}" letter-spacing="-.6">${line1}</text>
+        <text x="120" y="104" font-size="${fit(line2, 196, 40)}" letter-spacing="-1.2">${line2}</text>
+      </g>
+    </svg>`,
+
+  seal: ({ color = 'blue', text = 'ROASTED LOUD|FRESH DAILY', center = 'bean' }) => {
+    const id = `seal-${stickerCount++}`;
+    const ink = inkFor(color);
+    return `
+    <svg width="160" height="160" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="76" ${paint(color)} ${dieCut}/>
+      <path id="${id}" d="M80 80m-59 0a59 59 0 1 1 118 0a59 59 0 1 1 -118 0" fill="none"/>
+      <text font-size="15" style="fill:${ink}"><textPath href="#${id}" textLength="366" lengthAdjust="spacing">${text.split('|').join(' ✦ ')} ✦</textPath></text>
+      ${center === 'bean' ? bean(80, 80, 1.3, ink, `var(--${color})`) : lineIcon(center, 80, 80, 1.05, ink)}
+    </svg>`;
+  },
+
+  flower: ({ color = 'green', lobes = '8', center = 'bean' }) => {
+    const ink = inkFor(color);
+    return `
+    <svg width="130" height="130" viewBox="0 0 130 130">
+      <path d="${flowerPath(65, 65, 56, Number(lobes))}" ${paint(color)} ${dieCut}/>
+      ${center === 'bean' ? bean(65, 65, 1.25, ink, `var(--${color})`) : lineIcon(center, 65, 65, 1.05, ink)}
+    </svg>`;
+  },
+
+  burst: ({ color = 'red', line1 = 'HOT', line2 = 'STUFF' }) => `
+    <svg width="150" height="150" viewBox="0 0 150 150">
+      <path d="${burstPath(75, 75, 73, 59, 14)}" ${paint(color)} ${dieCut}/>
+      <g text-anchor="middle" style="fill:${inkFor(color)}">
+        <text x="75" y="71" font-size="${fit(line1, 88, 32)}" letter-spacing="-1">${line1}</text>
+        <text x="75" y="100" font-size="${fit(line2, 92, 28)}" letter-spacing="-.8">${line2}</text>
+      </g>
+    </svg>`,
+
+  ticket: ({ color = 'mint', top = 'ADMIT ONE', big = 'ONE MORE CUP', icon = 'cup' }) => {
+    const ink = inkFor(color);
+    return `
+    <svg width="220" height="96" viewBox="0 0 220 96">
+      <path d="M0 0H54a10 10 0 0 0 20 0H220V96H74a10 10 0 0 0 -20 0H0Z" ${paint(color)} ${dieCut}/>
+      <path d="M64 16V80" fill="none" style="stroke:${ink}" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
+      ${lineIcon(icon, 33, 48, .72, ink)}
+      <g text-anchor="middle" style="fill:${ink}">
+        <text class="dm" x="143" y="36" font-size="10" letter-spacing="1.6">${top}</text>
+        <text x="143" y="67" font-size="${fit(big, 132, 26)}" letter-spacing="-.5">${big}</text>
+      </g>
+    </svg>`;
+  },
+
+  bubble: ({ color = 'blue', line1 = 'BUT FIRST,', line2 = 'COFFEE.' }) => `
+    <svg width="190" height="122" viewBox="0 0 190 122">
+      <path d="M24 0H166A24 24 0 0 1 190 24V72A24 24 0 0 1 166 96H72L46 120L50 96H24A24 24 0 0 1 0 72V24A24 24 0 0 1 24 0Z" ${paint(color)} ${dieCut}/>
+      <g text-anchor="middle" style="fill:${inkFor(color)}">
+        <text x="95" y="42" font-size="${fit(line1, 150, 26)}" letter-spacing="-.5">${line1}</text>
+        <text x="95" y="74" font-size="${fit(line2, 156, 30)}" letter-spacing="-.8">${line2}</text>
+      </g>
+    </svg>`,
+
+  combo: ({ color = 'green', icon = 'cup', tag = 'SECOND CUP', tagColor = 'red' }) => {
+    const width = tag.length * 10.4 + 26;
+    return `
+    <svg width="176" height="150" viewBox="0 0 176 150">
+      <path d="${blobPath(84, 64, 60)}" ${paint(color)} ${dieCut}/>
+      ${lineIcon(icon, 84, 60, 1.35, 'var(--brown)')}
+      <g transform="rotate(-6 88 124)">
+        <rect x="${88 - width / 2}" y="106" width="${width}" height="34" rx="8" ${paint(tagColor)} ${dieCut}/>
+        <text x="88" y="129" text-anchor="middle" font-size="17" letter-spacing="-.2" style="fill:${inkFor(tagColor)}">${tag}</text>
+      </g>
+    </svg>`;
+  },
+
+};
+
+/* Iconos de "Our vibe": [icono, color, x sin física, x desde la que caen] */
+const ICON_PIECES = [
+  ['bean', 'blue', 430, 260],
+  ['drop', 'mint', 522, 620],
+  ['cup', 'green', 614, 980],
+  ['sun', 'blue', 706, 1240],
+];
+
+function iconPiece([name, color, x, cx]) {
+  return `
+    <div class="pill pill--icon" data-w="84" data-h="84" data-cx="${cx}" data-round style="left:${x}px;top:72px" aria-hidden="true">
+      <svg width="84" height="84" viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round">
+        <g style="fill:var(--${color});stroke:var(--${color})" stroke-width="15">${ICON_SHAPES[name]}</g>
+        <g fill="none" style="stroke:var(--brown)" stroke-width="3">${ICON_SHAPES[name]}</g>
+      </svg>
+    </div>`;
+}
+
+/* Cápsulas e iconos intercalados, para que caigan mezclados */
+function vibePieces() {
+  const pieces = PILLS.map(pill);
+  ICON_PIECES.forEach((icon, i) => pieces.splice((i + 1) * 3 + i, 0, iconPiece(icon)));
+  return pieces.join('');
+}
 
 /* Eslóganes y hashtags de los banners */
 const BANNER_TEXT = {
@@ -132,33 +311,36 @@ const BANNER_TEXT = {
 };
 
 /* --- Ayudantes --- */
-function productCard({ img, l, t, w, h, isNew, r }, small) {
+/* El recorte de Figma se pasa a porcentajes para que la foto se adapte al tamaño de la tarjeta.
+   frame: medidas del marco de Figma sobre el que se definió el recorte */
+function productCard({ img, l, t, w, h, isNew, cat = '', size = '' }, frame = [270, 340]) {
+  const [fw, fh] = frame;
+  const pct = (value, base) => `${(value / base * 100).toFixed(3)}%`;
+  const crop = `left:${pct(l, fw)};top:${pct(t, fh)};width:${pct(w, fw)};height:${pct(h, fh)}`;
   return `
-    <article class="card${small ? ' card--sm' : ''}">
+    <article class="card" data-cat="${cat}" data-size="${size}">
       <div class="card__media">
-        <div class="card__frame"${r ? ` style="border-radius:${r}px"` : ''}><img src="${IMG}${img}.png" alt="Morning Fuel" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"></div>
+        <div class="card__frame"><img src="${IMG}${img}.png" alt="Morning Fuel" style="${crop}"></div>
         ${isNew ? '<span class="card__new">NEW</span>' : ''}
-        <button class="card__fav" type="button" aria-label="Añadir a favoritos"><img src="${ICON}${small ? 'heart-11' : 'heart-17'}.svg" alt=""></button>
+        <button class="card__fav" type="button" aria-label="Añadir a favoritos"><img src="${ICON}heart-17.svg" alt=""></button>
+        <button class="card__add" type="button" aria-label="Añadir a la cesta"><span class="card__plus" aria-hidden="true">+</span><span class="card__add-label" aria-hidden="true">Add to bag</span></button>
       </div>
       <div class="card__info">
-        <div>
-          <p class="card__cat">Coffee</p>
-          <h3 class="card__name">Morning Fuel</h3>
-          <p class="card__desc">Bla bla bla</p>
-        </div>
+        <p class="card__cat">Coffee</p>
         <div class="card__row">
+          <h3 class="card__name">Morning Fuel</h3>
           <p class="card__price">$14.00</p>
-          <button class="card__add" type="button" aria-label="Añadir a la cesta">+</button>
         </div>
+        <p class="card__desc">Bla bla bla</p>
       </div>
     </article>`;
 }
 
 const artText = () => `<div class="art__name">Studio Collab 01</div><div class="art__date">APR 2025</div>`;
 
-function art(col, row, layers, alt) {
+function art(col, row, layers, alt, type) {
   return `
-    <a class="art" href="${PAGES.collabs}" style="grid-column:${col};grid-row:${row}">
+    <a class="art" data-type="${type}" href="${PAGES.collabs}" style="grid-column:${col};grid-row:${row}">
       <div class="art__crop">${layers.map(([src, l, t, w, h]) => `<img src="${IMG}${src}.png" alt="${alt}" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px">`).join('')}</div>
       <div class="art__info">${artText()}</div>
     </a>`;
@@ -191,28 +373,28 @@ function pill([text, color, x, y, bw, bh, rot, extra]) {
 
 /* Recortes de imagen tal cual en Figma: x, y, ancho, alto */
 const HOME_PRODUCTS = [
-  { img: 'product-cup-hand', l: -3, t: -8, w: 296, h: 369, isNew: true, r: 22 },
+  { img: 'product-cup-hand', l: -3, t: -8, w: 296, h: 369, isNew: true },
   { img: 'product-iced-blue', l: 0, t: -8, w: 271, h: 383 },
   { img: 'product-red-bag', l: -29, t: -57, w: 349, h: 466 },
   { img: 'product-straw-cup', l: 11, t: -32, w: 281, h: 422 },
 ];
 
 const POPULAR_PRODUCTS = [
-  { img: 'shop-espresso', l: 0, t: -13.48, w: 276.522, h: 414.971, isNew: true, r: 22 },
+  { img: 'shop-espresso', l: 0, t: -13.48, w: 276.522, h: 414.971, isNew: true },
   { img: 'shop-party', l: 0, t: 0, w: 347, h: 347 },
   { img: 'shop-maji', l: 0, t: 0, w: 272, h: 340 },
   { img: 'shop-kindred', l: -51, t: -72, w: 371.614, h: 484.678 },
 ];
 
 const SHOP_PRODUCTS = [
-  { img: 'shop-party', l: 0, t: 0, w: 225.227, h: 225.534 },
-  { img: 'shop-crumb', l: 0, t: 0, w: 193.946, h: 242.433 },
-  { img: 'shop-espresso', l: 0, t: -8.76, w: 179.726, h: 269.711 },
-  { img: 'product-red-bag', l: -18.85, t: -37.05, w: 227.159, h: 302.878 },
-  { img: 'shop-twelve', l: -8.45, t: 0, w: 198.845, h: 264.226 },
-  { img: 'shop-maji', l: 0, t: 0, w: 176.656, h: 220.984 },
-  { img: 'bags-nebula', l: -8.45, t: 0, w: 198.077, h: 220.984 },
-  { img: 'shop-kindred', l: -33.15, t: -46.8, w: 241.532, h: 315.018 },
+  { img: 'shop-party', l: 0, t: 0, w: 225.227, h: 225.534, cat: 'Whole beans', size: '250g' },
+  { img: 'shop-crumb', l: 0, t: 0, w: 193.946, h: 242.433, cat: 'Ground', size: '500g' },
+  { img: 'shop-espresso', l: 0, t: -8.76, w: 179.726, h: 269.711, cat: 'Whole beans', size: '1kg' },
+  { img: 'product-red-bag', l: -18.85, t: -37.05, w: 227.159, h: 302.878, cat: 'Ground', size: '250g' },
+  { img: 'shop-twelve', l: -8.45, t: 0, w: 198.845, h: 264.226, cat: 'Capsules', size: '500g' },
+  { img: 'shop-maji', l: 0, t: 0, w: 176.656, h: 220.984, cat: 'Whole beans', size: '500g' },
+  { img: 'bags-nebula', l: -8.45, t: 0, w: 198.077, h: 220.984, cat: 'Instant', size: '250g' },
+  { img: 'shop-kindred', l: -33.15, t: -46.8, w: 241.532, h: 315.018, cat: 'Capsules', size: '1kg' },
 ];
 
 /* --- Monta las piezas en la página --- */

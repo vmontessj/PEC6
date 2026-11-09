@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Braah+One&family=Cousine:wght@700&family=DM+Sans:opsz,wght@9..40,100..1000&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/animations.css">
+  <script src="js/curtain.js"></script>
 </head>
 <body>
 <div class="page">
@@ -16,14 +17,14 @@
 
   <main>
     <section class="page-hero page-hero--blue">
-      <div class="page-hero__stack">
+      <div data-c="sticker" data-name="plaque" data-x="1090" data-y="80" data-rot="-6"></div><div data-c="sticker" data-name="ticket" data-x="800" data-y="228" data-rot="4" data-color="green" data-top="COME ALONG" data-big="BRING A FRIEND" data-icon="sun"></div><div class="page-hero__stack">
         <p class="eyebrow">Friends / Culture / Community</p>
         <h1 class="page-hero__title display">COLLABORATIONS</h1>
         <p class="page-hero__sub">Interesting people. Unexpected ideas. Really good coffee.</p>
       </div>
     </section>
 
-    <section class="collabs">
+    <section class="collabs"><div data-c="sticker" data-name="combo" data-x="1130" data-y="-34" data-rot="7" data-color="mint" data-icon="drop" data-tag="DRIP DRIP" data-tag-color="brown"></div>
       <div class="chips">
         <button class="chip chip--on" type="button">All</button>
         <button class="chip" type="button">Collabs</button>
@@ -36,7 +37,7 @@
     <div data-c="marquee" data-color="green" data-x="-1100.27" data-left="-28.8"></div>
 
     <section class="collab-cta">
-      <div class="collab-cta__left">
+      <div data-c="sticker" data-name="seal" data-x="835" data-y="60" data-rot="-10" data-color="mint" data-text="SIP LOUD|STAY CURIOUS" data-center="cup"></div><div data-c="sticker" data-name="flower" data-x="1250" data-y="34" data-rot="-9" data-color="green" data-lobes="6" data-center="star"></div><div class="collab-cta__left">
         <p class="eyebrow">Have a wild idea?</p>
         <h2 class="collab-cta__title serifless">Want to collaborate<br>with us?</h2>
       </div>
@@ -51,5 +52,6 @@
 </div>
 <script src="js/components.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/interactions.js"></script>
 </body>
 </html>

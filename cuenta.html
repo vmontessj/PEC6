@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Braah+One&family=Cousine:wght@700&family=DM+Sans:opsz,wght@9..40,100..1000&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/animations.css">
+  <script src="js/curtain.js"></script>
 </head>
 <body>
 <div class="page">
@@ -16,7 +17,7 @@
 
   <main>
     <section class="page-hero page-hero--red">
-      <div class="page-hero__stack">
+      <div data-c="sticker" data-name="seal" data-x="1190" data-y="100" data-rot="8" data-color="blue" data-text="BREW CREW|EST 2026" data-center="star"></div><div data-c="sticker" data-name="flower" data-x="1040" data-y="186" data-rot="-14" data-color="green"></div><div data-c="sticker" data-name="ticket" data-x="790" data-y="130" data-rot="-5" data-color="mint" data-top="BREW PASS" data-big="MEMBER 0128" data-icon="star"></div><div class="page-hero__stack">
         <p class="eyebrow">My space</p>
         <h1 class="page-hero__title display">HOLA , ALEX</h1>
         <p class="page-hero__sub">Good to have you back.</p>
@@ -24,7 +25,7 @@
     </section>
 
     <div class="account">
-      <nav class="side" aria-label="Account">
+      <nav class="side" aria-label="Account"><div data-c="sticker" data-name="stamp" data-x="24" data-y="600" data-rot="5" data-color="green" data-top="GOOD MOOD" data-big="GUARANTEED" data-small="SERVED HOT SINCE 2026"></div><div data-c="sticker" data-name="combo" data-x="34" data-y="400" data-rot="-6" data-color="blue" data-icon="cup" data-tag="SECOND CUP" data-tag-color="red"></div>
         <button class="side__item" type="button">Profile <img src="assets/icons/arrow-brown-17.svg" alt="" width="17" height="17"></button>
         <button class="side__item" type="button">Orders <img src="assets/icons/arrow-brown-17.svg" alt="" width="17" height="17"></button>
         <button class="side__item" type="button">Wishlist <img src="assets/icons/arrow-brown-17.svg" alt="" width="17" height="17"></button>
@@ -56,10 +57,10 @@
                 <div class="stamp"><img src="assets/icons/star-81.svg" alt="Sello conseguido" width="81" height="81"></div>
                 <div class="stamp"><img src="assets/icons/star-81.svg" alt="Sello conseguido" width="81" height="81"></div>
                 <div class="stamp"><img src="assets/icons/star-81.svg" alt="Sello conseguido" width="81" height="81"></div>
-                <div class="stamp stamp--empty">7</div>
-                <div class="stamp stamp--empty">8</div>
-                <div class="stamp stamp--empty">9</div>
-                <div class="stamp stamp--empty">10</div>
+                <button class="stamp stamp--empty" type="button" aria-label="Add stamp">7</button>
+                <button class="stamp stamp--empty" type="button" aria-label="Add stamp">8</button>
+                <button class="stamp stamp--empty" type="button" aria-label="Add stamp">9</button>
+                <button class="stamp stamp--empty" type="button" aria-label="Add stamp">10</button>
               </div>
             </div>
             <div class="loyalty__bottom">
@@ -141,5 +142,6 @@
 </div>
 <script src="js/components.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/interactions.js"></script>
 </body>
 </html>

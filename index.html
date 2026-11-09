@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Braah+One&family=Cousine:wght@700&family=DM+Sans:opsz,wght@9..40,100..1000&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/animations.css">
+  <script src="js/curtain.js"></script>
 </head>
 <body>
 <div class="page">
@@ -16,7 +17,7 @@
 
   <main>
     <section class="hero">
-      <div class="hero__bg"><img class="hero__image" src="assets/img/hero.png" alt="Interior de la cafetería con lámparas rojas"></div>
+      <div data-c="sticker" data-name="combo" data-x="110" data-y="486" data-rot="-8" data-color="green" data-icon="sun" data-tag="SUNNY SIP" data-tag-color="red"></div><div data-c="sticker" data-name="burst" data-x="1190" data-y="500" data-rot="10" data-color="red" data-line1="HOT" data-line2="STUFF"></div><div class="hero__bg"><img class="hero__image" src="assets/img/hero.png" alt="Interior de la cafetería con lámparas rojas"></div>
       <div class="hero__card">
         <p class="eyebrow">Coffee / Culture / Good times</p>
         <h1 class="hero__title display">BIG COFFEE.<br>BIGGER ENERGY.</h1>
@@ -34,7 +35,7 @@
       <div data-c="marquee" data-color="red" data-x="-417.83"></div>
 
       <section class="block">
-        <div class="block__head">
+        <div data-c="sticker" data-name="stamp" data-x="820" data-y="-6" data-rot="-7"></div><div class="block__head">
           <h2 class="section-title display">Your favourites !</h2>
           <a class="see-all" href="tienda.html">See all products <img src="assets/icons/arrow-brown-18.svg" alt="" width="18" height="18"></a>
         </div>
@@ -44,7 +45,7 @@
       <div data-c="marquee" data-color="green" data-x="-1100.27" data-left="-28.8"></div>
 
       <section class="home-collabs">
-        <div class="home-collabs__head"><h2 class="section-title display">Collabs &amp; events</h2></div>
+        <div data-c="sticker" data-name="ticket" data-x="640" data-y="-26" data-rot="-4" data-color="mint"></div><div class="home-collabs__head"><h2 class="section-title display">Collabs &amp; events</h2></div>
         <div class="home-collabs__body">
           <div data-c="gallery"></div>
           <a class="btn btn--mint" href="collabs.html">See all collaborations <span class="btn__arrow"></span></a>
@@ -59,7 +60,7 @@
             <h2 class="section-title display">Shop highlights</h2>
             <a class="see-all" href="tienda.html">See all products <img src="assets/icons/arrow-brown-18.svg" alt="" width="18" height="18"></a>
           </div>
-          <div class="highlights">
+          <div class="highlights"><div data-c="sticker" data-name="bubble" data-x="620" data-y="-132" data-rot="-5" data-color="blue"></div>
             <div class="highlight">
               <div class="highlight__frame"><img src="assets/img/bags-nebula.png" alt="Bolsas de café Nebula Noir y Cosmic Velvet" style="left:-1.6px;top:-120.6px;width:662px;height:739px"></div>
               <a class="btn btn--mint" href="collabs.html">See all collaborations <span class="btn__arrow"></span></a>
@@ -78,7 +79,7 @@
         </div>
       </div>
 
-      <section class="products-band products-band--green" aria-label="Most popular"><div data-c="products" data-set="popular"></div></section>
+      <section class="products-band products-band--green" aria-label="Most popular"><div data-c="sticker" data-name="flower" data-x="980" data-y="-92" data-rot="-12" data-color="red"></div><div data-c="products" data-set="popular"></div></section>
     </div>
 
     <div data-c="vibe"></div>
@@ -89,5 +90,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
 <script src="js/components.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/interactions.js"></script>
 </body>
 </html>

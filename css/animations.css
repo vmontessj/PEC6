@@ -53,9 +53,11 @@ a.logo:hover .logo__mark { rotate: 360deg; scale: 1.1; }
 .card__fav:active { scale: .9; }
 .card__fav.on { background: var(--red); }
 .card__fav.on img { filter: brightness(0) invert(1); }
-.card__add { transition: background-color .2s ease, rotate .4s var(--spring), scale .28s var(--spring); }
-.card__add:hover { background: var(--red); rotate: 90deg; scale: 1.08; }
-.card__add:active { scale: .88; }
+.card__add { transition: background-color .2s ease, scale .2s var(--smooth); }
+.card__add:hover { background: var(--red); }
+.card__add:active { scale: .94; }
+.card__add-label { transition: max-width .3s var(--smooth), margin-left .3s var(--smooth), opacity .2s ease; }
+.card:hover .card__add-label, .card__add:focus-visible .card__add-label { max-width: 90px; margin-left: 8px; opacity: 1; }
 
 /* --- Galería de collabs: zoom en hover --- */
 .art > img, .art__crop img { transition: transform .7s var(--smooth); }
@@ -76,7 +78,7 @@ a.logo:hover .logo__mark { rotate: 360deg; scale: 1.1; }
 .hero__cta { gap: 10px; }
 .hero__more { background: #fff; border-color: #fff; color: var(--brown); opacity: 0; visibility: hidden; scale: .8; transition: opacity .25s ease, scale .35s var(--spring), visibility .25s, background-color .2s ease, color .2s ease, border-color .2s ease, translate .28s var(--spring), filter .2s ease; }
 
-.hero__card:hover, .hero__card:focus-within { background: var(--brown); border-color: var(--brown); filter: drop-shadow(14px 14px 0 var(--red)); }
+.hero__card:hover, .hero__card:focus-within { background: var(--brown); border-color: var(--brown); filter: drop-shadow(10px 10px 0 var(--red)); }
 .hero__card:hover .eyebrow, .hero__card:focus-within .eyebrow,
 .hero__card:hover .hero__title, .hero__card:focus-within .hero__title,
 .hero__card:hover .hero__text, .hero__card:focus-within .hero__text { color: #fff; }
@@ -89,10 +91,13 @@ a.logo:hover .logo__mark { rotate: 360deg; scale: 1.1; }
 /* --- Colecciones de botones pequeños (variantes de Figma) --- */
 .chip { transition: background-color .2s ease, border-color .2s ease, color .2s ease, translate .25s var(--spring); }
 .chip:not(.chip--on):hover { background: var(--mint); border-color: #000; color: #000; translate: 0 -3px; }
-.pager__arrow { transition: background-color .2s ease, border-color .2s ease, color .2s ease, scale .25s var(--spring); }
-.pager__arrow:hover { background: #fff; border: 1.3px solid #000; color: #000; scale: 1.1; }
-.pager__num { transition: background-color .2s ease, color .2s ease, border-color .2s ease, scale .25s var(--spring); }
-.pager__num:not(.pager__num--on):hover { background: var(--red); border-color: #fff; color: #fff; scale: 1.13; }
+.filters { transition: grid-template-rows .35s var(--smooth); }
+.toolbar__toggle { transition: background-color .2s ease, translate .25s var(--smooth); }
+.toolbar__toggle:hover { background: var(--green); translate: 0 -2px; }
+.toolbar__plus { transition: rotate .3s var(--smooth); }
+.toolbar__toggle[aria-expanded="true"] .toolbar__plus { rotate: 45deg; }
+.check { transition: background-color .2s ease, color .2s ease, translate .2s var(--smooth); }
+.check:hover { translate: 0 -2px; }
 .reward__use { transition: translate .25s var(--spring), filter .2s ease, background-color .2s ease, color .2s ease; }
 .reward__use:hover { background: #fff; color: var(--green); translate: -1px -1px; filter: drop-shadow(2.6px 2.6px 0 #000); }
 .side__item { transition: padding .28s var(--spring), background-color .2s ease; }
@@ -104,7 +109,7 @@ a.logo:hover .logo__mark { rotate: 360deg; scale: 1.1; }
 
 /* --- Cápsulas --- */
 .pill { transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
-.pill:hover { background: #fff !important; border-color: #000; color: #000; }
+.pill:not(.pill--icon):hover { background: #fff !important; border-color: #000; color: #000; }
 
 /* ==========================================================================
    Movimiento (solo con html.anim)
@@ -151,8 +156,40 @@ html.anim .art__play::after { content: ''; position: absolute; inset: -1.6px; bo
 html.physics .vibe { touch-action: pan-y; }
 html.physics .vibe__title { z-index: 0; }
 html.physics .pill { left: 0 !important; top: 0 !important; z-index: 1; will-change: transform; cursor: grab; user-select: none; touch-action: none; filter: none !important; box-shadow: 0 4px 0 #000; }
+html.physics .pill--icon { box-shadow: none; }
 html.physics .pill.drag { cursor: grabbing; z-index: 2; }
 html.physics .vibe:not(.live) .pill { visibility: hidden; }
+
+/* Cortina entre páginas */
+.curtain { position: fixed; inset: 0; z-index: 1000; animation: curtain-up .2s cubic-bezier(.4, 0, .2, 1) forwards; }
+html.curtain-in::before { content: ''; position: fixed; inset: 0; z-index: 1000; background: var(--curtain); }
+html.curtain-out::before { animation: curtain-off .24s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes curtain-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes curtain-off { to { transform: translateY(-100%); } }
+
+/* "+1" que vuela hacia la cesta */
+.fly { position: fixed; z-index: 900; display: grid; place-items: center; min-width: 38px; height: 26px; padding: 0 9px; background: var(--red); border: 2px solid #fff; border-radius: 100px; color: #fff; font: 900 12px/16px 'DM Sans', sans-serif; pointer-events: none; }
+
+/* Sellos de fidelidad */
+button.stamp--empty { cursor: pointer; transition: border-color .2s ease, color .2s ease, scale .25s var(--smooth); }
+button.stamp--empty:hover { border-color: var(--red); color: var(--red); scale: 1.04; }
+.stamp:not(.stamp--empty) { cursor: default; }
+.stamp--just { animation: stamp-press .34s cubic-bezier(.3, 0, .2, 1); }
+@keyframes stamp-press { 0% { scale: 1.7; opacity: 0; } 60% { scale: .95; opacity: 1; } 100% { scale: 1; } }
+
+/* Filtros de Collabs */
+html.anim .art.reveal.done, .art { transition: opacity .35s ease, filter .35s ease; }
+.art--off { opacity: .16; filter: grayscale(1); pointer-events: none; }
+
+/* Cronología */
+.milestone__num { transition: scale .35s var(--soft), opacity .25s ease; }
+html.anim .milestone__num:not(.lit) { scale: .55; opacity: .35; }
+
+/* Polaroids */
+.polaroid { cursor: grab; touch-action: pan-y; user-select: none; }
+.polaroid img { pointer-events: none; }
+html.anim .polaroid.reveal.done { transition: translate .55s var(--spring); }
+html.anim .polaroid.polaroid--held.reveal, html.anim .polaroid.polaroid--held.reveal.done { transition: none; z-index: 5; cursor: grabbing; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }

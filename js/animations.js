@@ -1,9 +1,8 @@
 /* ==========================================================================
    BREW&CO — animaciones con JavaScript
-   1. Página actual en la navegación   5. Banners que reaccionan al scroll
-   2. Favoritos y cesta                6. Cápsulas que caen con física
-   3. Títulos letra a letra
-   4. Aparición al hacer scroll
+   1. Página actual en la navegación   4. Banners y cronología con el scroll
+   2. Títulos letra a letra            5. Cápsulas que caen con física
+   3. Aparición al hacer scroll
    ========================================================================== */
 
 const root = document.documentElement;
@@ -16,20 +15,6 @@ const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 const here = location.pathname.split('/').pop() || 'index.html';
 const currentLink = document.querySelector(`.nav__link[href="${here}"]`);
 if (currentLink) currentLink.setAttribute('aria-current', 'page');
-
-/* --- 2. Favoritos y cesta --- */
-const badge = document.querySelector('.tool__badge');
-document.addEventListener('click', e => {
-  const fav = e.target.closest('.card__fav');
-  if (fav) fav.classList.toggle('on');
-
-  if (e.target.closest('.card__add') && badge) {
-    badge.textContent = Number(badge.textContent) + 1;
-    badge.classList.remove('bump');
-    void badge.offsetWidth; // reinicia la animación
-    badge.classList.add('bump');
-  }
-});
 
 if (canAnimate) {
   /* --- 3. Títulos letra a letra --- */
@@ -102,11 +87,24 @@ if (canAnimate) {
     return { band, animation };
   });
 
+  // La línea de la cronología se dibuja con el scroll y enciende cada hito al llegar
+  const timelineLine = document.querySelector('.timeline__line');
+  const timelineDots = [...document.querySelectorAll('.milestone__num')];
+  function drawTimeline() {
+    if (!timelineLine) return;
+    const top = timelineLine.getBoundingClientRect().top;
+    const progress = clamp((innerHeight * .95 - top) / (innerHeight * .35), 0, 1);
+    timelineLine.style.clipPath = `inset(-2px ${(1 - progress) * 100}% -2px 0)`;
+    timelineDots.forEach((dot, i) => dot.classList.toggle('lit', progress >= i / (timelineDots.length - 1) * .98));
+  }
+  drawTimeline();
+
   let lastY = scrollY;
   let velocity = 0;
   function onFrame() {
     const delta = scrollY - lastY;
     lastY = scrollY;
+    if (delta) drawTimeline();
     velocity += (delta - velocity) * .12;
     bands.forEach(({ band, animation }) => {
       if (animation) animation.playbackRate = clamp(1 + velocity * .35, -8, 10);
@@ -138,26 +136,27 @@ function startVibe(section) {
 
   // Cada cápsula es un cuerpo físico; el HTML solo copia su posición
   const items = [...section.querySelectorAll('.pill')].map(el => {
-    const w = Number(el.dataset.w), h = Number(el.dataset.h);
-    const body = Bodies.rectangle(Number(el.dataset.cx), -200, w, h, {
-      chamfer: { radius: h / 2 - 1 },
-      restitution: .36, friction: .55, frictionAir: .011, density: .0024,
-    });
-    return { el, body, w, h };
+    const w = Number(el.dataset.w), h = Number(el.dataset.h), cx = Number(el.dataset.cx);
+    const round = 'round' in el.dataset;
+    const material = { restitution: .36, friction: .55, frictionAir: .011, density: .0024 };
+    const body = round
+      ? Bodies.circle(cx, -200, w / 2, material)
+      : Bodies.rectangle(cx, -200, w, h, { ...material, chamfer: { radius: h / 2 - 1 } });
+    return { el, body, w, h, round };
   });
 
   function paint() {
-    items.forEach(({ el, body, w, h }) => {
+    items.forEach(({ el, body, w, h, round }) => {
       el.style.transform = `translate(${body.position.x - w / 2}px, ${body.position.y - h / 2}px) rotate(${body.angle}rad)`;
       // La sombra gira con la cápsula: se compensa para que siempre caiga hacia abajo
-      el.style.boxShadow = `${4 * Math.sin(body.angle)}px ${4 * Math.cos(body.angle)}px 0 #000`;
+      if (!round) el.style.boxShadow = `${4 * Math.sin(body.angle)}px ${4 * Math.cos(body.angle)}px 0 #000`;
     });
   }
 
   // Coloca las cápsulas por encima de la sección, separadas para que caigan una a una
   function drop() {
     items.forEach(({ body }, i) => {
-      Body.setPosition(body, { x: body.position.x, y: -140 - i * 150 });
+      Body.setPosition(body, { x: body.position.x, y: -140 - i * 125 });
       Body.setAngle(body, (Math.random() - .5) * 1.4);
       Body.setVelocity(body, { x: (Math.random() - .5) * 4, y: 4 });
       Body.setAngularVelocity(body, (Math.random() - .5) * .14);
@@ -170,6 +169,7 @@ function startVibe(section) {
   // Bucle con paso fijo: solo corre mientras la sección se ve
   let visible = false, dropped = false, last = 0, pending = 0;
   const STEP = 1000 / 60;
+  const MAX_SPEED = 34;
   function tick(now) {
     if (!visible) return;
     pending += Math.min(now - last, 50);
@@ -178,6 +178,17 @@ function startVibe(section) {
       // Lastre: en el aire tienden a enderezarse para aterrizar con el texto legible
       items.forEach(({ body }) => {
         if (body.speed > 2.5) Body.setAngularVelocity(body, body.angularVelocity - Math.sin(body.angle) * .0065);
+        // Límite de velocidad: un lanzamiento fuerte no puede atravesar las paredes
+        if (body.speed > MAX_SPEED) {
+          const slow = MAX_SPEED / body.speed;
+          Body.setVelocity(body, { x: body.velocity.x * slow, y: body.velocity.y * slow });
+        }
+        if (Math.abs(body.angularVelocity) > .5) Body.setAngularVelocity(body, Math.sign(body.angularVelocity) * .5);
+        // Si alguna pieza se escapa de la zona, vuelve a caer desde arriba
+        if (body.position.x < -80 || body.position.x > W + 80 || body.position.y > H + 150) {
+          Body.setPosition(body, { x: clamp(body.position.x, 120, W - 120), y: -120 });
+          Body.setVelocity(body, { x: 0, y: 2 });
+        }
       });
       Engine.update(engine, STEP);
       pending -= STEP;

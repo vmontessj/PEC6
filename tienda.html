@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Braah+One&family=Cousine:wght@700&family=DM+Sans:opsz,wght@9..40,100..1000&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/animations.css">
+  <script src="js/curtain.js"></script>
 </head>
 <body>
 <div class="page">
@@ -16,14 +17,21 @@
 
   <main>
     <section class="page-hero page-hero--red shop-hero">
-      <div class="page-hero__stack">
-        <p class="eyebrow">Fuel your day</p>
+      <div data-c="sticker" data-name="stamp" data-x="680" data-y="30" data-rot="-5" data-top="FRESH ROAST" data-big="LOUD BEANS" data-small="SMALL BATCH, BIG NOISE"></div><div data-c="sticker" data-name="burst" data-x="885" data-y="12" data-rot="8" data-color="mint" data-line1="WOW" data-line2="BEANS"></div><div class="shop-hero__row">
         <h1 class="page-hero__title display">SHOP COFFEE</h1>
-        <p class="page-hero__sub">Beans, grounds, capsules and more good stuff.</p>
+        <div class="shop-hero__note">
+          <p class="eyebrow">Fuel your day</p>
+          <p class="page-hero__sub">Beans, grounds, capsules and more good stuff.</p>
+        </div>
       </div>
     </section>
 
     <div class="toolbar">
+      <button class="toolbar__toggle" type="button" aria-expanded="false" aria-controls="filters">
+        <span class="toolbar__plus" aria-hidden="true">+</span>
+        Filters
+        <span class="toolbar__badge" hidden>0</span>
+      </button>
       <label class="search">
         <img src="assets/icons/search-18.svg" alt="" width="18" height="18">
         <input type="search" placeholder="Search coffee..." aria-label="Search coffee">
@@ -42,46 +50,37 @@
       </div>
     </div>
 
-    <div class="shop-body">
-      <aside class="filters" aria-label="Filters">
-        <div class="filters__head">
-          <p class="filters__title">FILTERS</p>
-          <button class="filters__clear underlined" type="reset">Clear all</button>
-        </div>
-        <div class="filter">
-          <div class="filter__head"><span>Category</span><span>−</span></div>
-          <div class="filter__list">
-            <label class="check"><input type="checkbox"> Whole beans</label>
-            <label class="check"><input type="checkbox"> Ground</label>
-            <label class="check"><input type="checkbox"> Capsules</label>
-            <label class="check"><input type="checkbox"> Instant</label>
-          </div>
-        </div>
-        <div class="filter">
-          <div class="filter__head"><span>Size</span><span>−</span></div>
-          <div class="filter__list">
-            <label class="check"><input type="checkbox"> 250g</label>
-            <label class="check"><input type="checkbox"> 500g</label>
-            <label class="check"><input type="checkbox"> 1kg</label>
-          </div>
-        </div>
-      </aside>
-
-      <div class="shop-main">
-        <div class="shop-main__stack">
-          <div class="shop-grid"><div data-c="shopGrid"></div></div>
-          <div class="shop-more">
-            <button class="btn btn--green" type="button">Load more <span class="btn__arrow"></span></button>
-            <div class="pager">
-              <button class="pager__arrow" type="button" aria-label="Anterior">←</button>
-              <div class="pager__nums">
-                <button class="pager__num pager__num--on" type="button">1</button>
-                <button class="pager__num" type="button">2</button>
-                <button class="pager__num" type="button">3</button>
-              </div>
-              <button class="pager__arrow" type="button" aria-label="Siguiente"><span style="display:block;transform:rotate(180deg)">←</span></button>
+    <aside class="filters" id="filters" aria-label="Filters" inert>
+      <div class="filters__clip">
+        <div class="filters__inner">
+          <div class="filter">
+            <p class="filter__name">Category</p>
+            <div class="filter__list">
+              <label class="check"><input type="checkbox"> Whole beans</label>
+              <label class="check"><input type="checkbox"> Ground</label>
+              <label class="check"><input type="checkbox"> Capsules</label>
+              <label class="check"><input type="checkbox"> Instant</label>
             </div>
           </div>
+          <div class="filter">
+            <p class="filter__name">Size</p>
+            <div class="filter__list">
+              <label class="check"><input type="checkbox"> 250g</label>
+              <label class="check"><input type="checkbox"> 500g</label>
+              <label class="check"><input type="checkbox"> 1kg</label>
+            </div>
+          </div>
+          <button class="filters__clear underlined" type="button">Clear all</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="shop-main">
+      <div class="shop-main__stack">
+        <div class="shop-grid"><div data-c="shopGrid"></div></div>
+        <p class="shop-empty serifless" hidden>Nothing brewing with those filters. <button class="underlined" type="button">Clear all</button></p>
+        <div class="shop-more"><div data-c="sticker" data-name="plaque" data-x="1050" data-y="-16" data-rot="5" data-color="mint" data-line1="BEANS FIRST." data-line2="WORDS LATER."></div><div data-c="sticker" data-name="combo" data-x="70" data-y="-24" data-rot="-6" data-color="green" data-icon="drop" data-tag="DRIP DRIP" data-tag-color="red"></div>
+          <button class="btn btn--green" type="button">Load more <span class="btn__arrow"></span></button>
         </div>
       </div>
     </div>
@@ -91,5 +90,6 @@
 </div>
 <script src="js/components.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/interactions.js"></script>
 </body>
 </html>

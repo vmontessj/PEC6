@@ -47,6 +47,7 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 - HTML, CSS y JavaScript puros: el equipo no tiene Node ni Python.
 - `css/styles.css`: todos los estilos. `js/components.js`: cabecera, pie, bandas, tarjetas y galería, que se repiten.
+- `js/interactions.js`: favoritos, cesta, sellos, filtros y polaroids. `js/curtain.js`: cortina de color entre páginas, se carga en el `<head>`.
 - `assets/icons` y `assets/img`: recursos con nombres legibles.
 - Ver la web: configuración `web` de `.claude/launch.json`, en http://localhost:8420. Abrir los HTML con doble clic también debería funcionar.
 - `js/components.js` escala el lienzo de 1440 px al ancho de la ventana con `zoom`. Aún no hay versión móvil propia.
@@ -65,7 +66,13 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Registro de decisiones
 
-- 2026-11-09: fase 1 aplicada: imagen del hero fija, aparición y títulos más limpios, hover de productos reducido y Most popular con productos propios. Plan pendiente: fase 2 (limpieza visual con color), fase 3 (pegatinas) y fase 4 (momentos creativos).
+- 2026-11-09: inicio con menos pegatinas. En "Our vibe" no hay pegatinas fijas, y los cuatro iconos caen e interactúan junto a las cápsulas (única excepción a "pegatinas sin animación").
+- 2026-11-09: cortina entre páginas acelerada (0,2 s al salir y 0,24 s al entrar). Colección de pegatinas ampliada con estallido, ticket, bocadillo y combinación de icono y etiqueta, y textos y colores variables mediante atributos `data-` (repartidas por las cinco páginas y el pie, sin animación ni tapar tarjetas).
+- 2026-11-09: fase 4 aplicada: cortina de color al cambiar de página, "+1" que vuela a la cesta, sellos estampables (no se guardan al recargar), filtros reales en tienda (categorías y tamaños de ejemplo en `SHOP_PRODUCTS`) y en Collabs (atenúan para no romper el mosaico), cronología que se dibuja con el scroll y polaroids que se mueven y vuelven a su sitio. Las pegatinas siguen sin animación.
+- 2026-11-09: fase 3 aplicada: pegatinas SVG propias (sello troquelado, placa, sello circular, flor con grano e iconos) en `STICKERS` de `js/components.js`, colocadas con `data-c="sticker"` y coordenadas en cada HTML. Máximo unas dos por pantalla, sin animación y sin tapar tarjetas ni fotos (decisión de la autora). Faltan las ilustraciones con personas, a dibujar por la autora en Figma. Siguiente: fase 4.
+- 2026-11-09: tarjeta de producto rediseñada (foto a sangre, nombre y precio en una línea, "+" que se despliega en "Add to bag"). Tienda con cabecera compacta, filtros en un panel que se abre con un botón y cuatro columnas a todo el ancho; se quita la paginación por redundante con "Load more". Los filtros aún no filtran productos.
+- 2026-11-09: fase 2 aplicada en código (Figma ya no coincide): fotos con esquinas rectas o casi rectas, bordes más finos y sombras duras solo en botones, cápsulas y piezas tipo pegatina (tarjeta del hero, cita). Mapa de About a todo el ancho, sin franja verde. Plan pendiente: fase 3 (pegatinas) y fase 4 (momentos creativos).
+- 2026-11-09: fase 1 aplicada: imagen del hero fija, aparición y títulos más limpios, hover de productos reducido y Most popular con productos propios.
 - 2026-11-08: añadidos hover de Figma, zoom en collabs, banners con eslóganes en movimiento y cápsulas con física.
 - 2026-11-08: web maquetada en código fiel a Figma, cinco páginas enlazadas y sin animaciones. Siguiente paso: proponer animaciones por sección.
 - 2026-11-08: creada la memoria académica como documento editable.
