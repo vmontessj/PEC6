@@ -89,8 +89,8 @@ const components = {
       </div>`;
   },
 
-  /* Filas de productos de la página de inicio */
-  products: () => HOME_PRODUCTS.map(p => productCard(p)).join(''),
+  /* Filas de productos de la página de inicio. data-set="popular" muestra Most popular */
+  products: ({ set }) => (set === 'popular' ? POPULAR_PRODUCTS : HOME_PRODUCTS).map(p => productCard(p)).join(''),
 
   /* Rejilla de la tienda */
   shopGrid: () => [SHOP_PRODUCTS.slice(0, 4), SHOP_PRODUCTS.slice(4)]
@@ -195,6 +195,13 @@ const HOME_PRODUCTS = [
   { img: 'product-iced-blue', l: 0, t: -8, w: 271, h: 383 },
   { img: 'product-red-bag', l: -29, t: -57, w: 349, h: 466 },
   { img: 'product-straw-cup', l: 11, t: -32, w: 281, h: 422 },
+];
+
+const POPULAR_PRODUCTS = [
+  { img: 'shop-espresso', l: 0, t: -13.48, w: 276.522, h: 414.971, isNew: true, r: 22 },
+  { img: 'shop-party', l: 0, t: 0, w: 347, h: 347 },
+  { img: 'shop-maji', l: 0, t: 0, w: 272, h: 340 },
+  { img: 'shop-kindred', l: -51, t: -72, w: 371.614, h: 484.678 },
 ];
 
 const SHOP_PRODUCTS = [

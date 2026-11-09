@@ -1,8 +1,8 @@
 /* ==========================================================================
    BREW&CO — animaciones con JavaScript
    1. Página actual en la navegación   5. Banners que reaccionan al scroll
-   2. Favoritos y cesta                6. Parallax de la portada
-   3. Títulos letra a letra            7. Cápsulas que caen con física
+   2. Favoritos y cesta                6. Cápsulas que caen con física
+   3. Títulos letra a letra
    4. Aparición al hacer scroll
    ========================================================================== */
 
@@ -68,7 +68,7 @@ if (canAnimate) {
     entries.forEach(({ isIntersecting, target }) => {
       if (!isIntersecting) return;
       target.classList.add('in');
-      setTimeout(() => target.classList.add('done'), target.dataset.letters * 24 + 900);
+      setTimeout(() => target.classList.add('done'), target.dataset.letters * 18 + 700);
       titleObserver.unobserve(target);
     });
   }, { threshold: .2 });
@@ -79,7 +79,7 @@ if (canAnimate) {
   const stamps = document.querySelectorAll('.stamp');
   [...items, ...stamps].forEach(el => {
     const siblings = [...el.parentElement.children];
-    el.style.setProperty('--d', `${Math.min(siblings.indexOf(el), 8) * 80}ms`);
+    el.style.setProperty('--d', `${Math.min(siblings.indexOf(el), 6) * 60}ms`);
     el.classList.add('reveal');
   });
   stamps.forEach(s => s.classList.add('reveal--pop'));
@@ -88,7 +88,7 @@ if (canAnimate) {
     entries.forEach(({ isIntersecting, target }) => {
       if (!isIntersecting) return;
       target.classList.add('in');
-      setTimeout(() => target.classList.add('done'), 1700);
+      setTimeout(() => target.classList.add('done'), 1300);
       revealObserver.unobserve(target);
     });
   }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
@@ -117,28 +117,7 @@ if (canAnimate) {
   }
   requestAnimationFrame(onFrame);
 
-  /* --- 6. Parallax de la portada --- */
-  const hero = document.querySelector('.hero');
-  if (hero) {
-    const bg = hero.querySelector('.hero__bg');
-    const card = hero.querySelector('.hero__card');
-    let tx = 0, ty = 0, x = 0, y = 0;
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width - .5;
-      ty = (e.clientY - r.top) / r.height - .5;
-    });
-    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
-    (function parallax() {
-      x += (tx - x) * .08;
-      y += (ty - y) * .08;
-      bg.style.transform = `scale(1.04) translate(${x * -22}px, ${y * -16}px)`;
-      card.style.transform = `translate(${x * 16}px, ${y * 12}px)`;
-      requestAnimationFrame(parallax);
-    })();
-  }
-
-  /* --- 7. Cápsulas de "Our vibe" con física (Matter.js) --- */
+  /* --- 6. Cápsulas de "Our vibe" con física (Matter.js) --- */
   const vibe = document.querySelector('.vibe');
   if (vibe && window.Matter) startVibe(vibe);
 }

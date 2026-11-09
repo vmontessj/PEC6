@@ -35,7 +35,8 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Animaciones
 
-- Estilo buscado: moderno, juguetón y llamativo, con la página principal muy viva. Referencia: bumaga.digital.
+- Dirección actual (2026-11-09): marca divertida, creativa y colorida, sin predominio del blanco y negro, con un aspecto algo más limpio. Personalidad con etiquetas y pegatinas, y sin redondear todas las esquinas. Se depuran animaciones, no se eliminan en bloque.
+- Se quedan: insignia que oscila, flor que gira, aparición con scroll (más limpia) y los tres banners. La imagen del hero es totalmente estática, también en el hover de la tarjeta, y la tarjeta no sigue al ratón. El hover de productos debe ser más reducido.
 - Los estados hover están en la página "UI KIT IA (ASSETS)" de Figma (nodo 2-2) como variantes de color. No tienen datos de animación: los tiempos los decide la IA.
 - `css/animations.css`: hover y keyframes. `js/animations.js`: títulos letra a letra, aparición con scroll, banners y física.
 - Las cápsulas de "Our vibe" usan Matter.js 0.20.0 desde cdnjs. Sin conexión se quedan en su posición de Figma.
@@ -64,6 +65,7 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Registro de decisiones
 
+- 2026-11-09: fase 1 aplicada: imagen del hero fija, aparición y títulos más limpios, hover de productos reducido y Most popular con productos propios. Plan pendiente: fase 2 (limpieza visual con color), fase 3 (pegatinas) y fase 4 (momentos creativos).
 - 2026-11-08: añadidos hover de Figma, zoom en collabs, banners con eslóganes en movimiento y cápsulas con física.
 - 2026-11-08: web maquetada en código fiel a Figma, cinco páginas enlazadas y sin animaciones. Siguiente paso: proponer animaciones por sección.
 - 2026-11-08: creada la memoria académica como documento editable.
