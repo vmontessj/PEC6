@@ -91,7 +91,7 @@ const components = {
   },
 
   /* Filas de productos de la página de inicio. data-set="popular" muestra Most popular */
-  products: ({ set }) => (set === 'popular' ? POPULAR_PRODUCTS : HOME_PRODUCTS).map(p => productCard(p)).join(''),
+  products: ({ set }) => (set === 'favs' ? FAV_PRODUCTS : HOME_PRODUCTS).map(p => productCard(p)).join(''),
 
   /* Rejilla de la tienda */
   shopGrid: () => SHOP_PRODUCTS.map(p => productCard(p, [175.487, 220.984])).join(''),
@@ -324,7 +324,7 @@ const STICKERS = {
 const ICON_PIECES = [
   ['bean', 'blue', 430, 260],
   ['drop', 'mint', 522, 620],
-  ['cup', 'green', 614, 980],
+  ['cup', 'base', 614, 980],
   ['sun', 'blue', 706, 1240],
 ];
 
@@ -390,14 +390,14 @@ function art(col, row, layers, alt, type) {
 
 /* Cápsulas de "Our vibe": [texto, color, x, y, ancho caja, alto caja, giro, grande|pequeña] */
 const PILLS = [
-  ['freshbrew', 'green', 199, 291, 220, 78, 0],
+  ['freshbrew', 'base', 199, 291, 220, 78, 0],
   ['#SipSipHooray', 'red', 691, 239, 220, 78, 0, 'font-size:17px;line-height:25.5px;letter-spacing:-.34px'],
   ['#muglife', 'blue', 549.85, 471.72, 232.294, 128.555, -13.9],
   ['NEW DROP', 'red', 1029.29, 222.41, 233.418, 147.18, -19.57],
   ['2X1', 'mint', 1200, 412, 220, 78, 0],
   ['FREE STICKER', 'blue', 404, 136, 231.948, 125.789, 13.08],
-  ['GOOD MOOD', 'green', 718, 38, 233.414, 145.921, 19.17],
-  ['#BREWCREW', 'green', 926.15, 471.58, 233.07, 136.922, -16.39],
+  ['GOOD MOOD', 'base', 718, 38, 233.414, 145.921, 19.17],
+  ['#BREWCREW', 'base', 926.15, 471.58, 233.07, 136.922, -16.39],
   ['STAY CURIOUS', 'mint', 447, 362, 227.948, 104.569, -7.09],
   ['HOT STUFF', 'red', 54.6, 489.56, 202.801, 112.815, -14.11, 'small'],
   ['DAILYRITUAL', 'mint', 78, 189, 231.316, 121.435, -11.83],
@@ -418,16 +418,17 @@ function pill([text, color, x, y, bw, bh, rot, extra]) {
 /* Recortes de imagen tal cual en Figma: x, y, ancho, alto */
 const HOME_PRODUCTS = [
   { img: 'product-cup-hand', l: -3, t: -8, w: 296, h: 369, isNew: true },
+  { img: 'shop-espresso', l: 0, t: -13.48, w: 276.522, h: 414.971 },
   { img: 'product-iced-blue', l: 0, t: -8, w: 271, h: 383 },
-  { img: 'product-red-bag', l: -29, t: -57, w: 349, h: 466 },
-  { img: 'product-straw-cup', l: 11, t: -32, w: 281, h: 422 },
+  { img: 'shop-maji', l: 0, t: 0, w: 272, h: 340 },
 ];
 
-const POPULAR_PRODUCTS = [
-  { img: 'shop-espresso', l: 0, t: -13.48, w: 276.522, h: 414.971, isNew: true },
-  { img: 'shop-party', l: 0, t: 0, w: 347, h: 347 },
-  { img: 'shop-maji', l: 0, t: 0, w: 272, h: 340 },
+/* Favoritos de los clientes, en la tienda */
+const FAV_PRODUCTS = [
   { img: 'shop-kindred', l: -51, t: -72, w: 371.614, h: 484.678 },
+  { img: 'product-straw-cup', l: 11, t: -32, w: 281, h: 422 },
+  { img: 'shop-party', l: 0, t: 0, w: 347, h: 347 },
+  { img: 'product-red-bag', l: -29, t: -57, w: 349, h: 466 },
 ];
 
 const SHOP_PRODUCTS = [

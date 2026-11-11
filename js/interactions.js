@@ -108,6 +108,7 @@
       countText.textContent = active ? `${shown.length} ${shown.length === 1 ? 'product' : 'products'}` : allProducts;
       empty.hidden = shown.length > 0;
       document.querySelector('.shop-more').hidden = active > 0;
+      document.querySelector('.shop-favs').hidden = active > 0; // al filtrar solo queda la rejilla
 
       if (reduceMotion) return;
       // Cada tarjeta se desliza desde donde estaba hasta su nuevo sitio
