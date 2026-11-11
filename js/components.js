@@ -35,7 +35,7 @@ const components = {
 
   footer: () => `
     <footer class="footer">
-      ${components.sticker(FOOTER_STICKERS[location.pathname.split('/').pop() || 'index.html'] || FOOTER_STICKERS['index.html'])}
+      ${footerSticker()}
       <div class="footer__top">
         <div>
           ${logo(true)}
@@ -176,11 +176,16 @@ const fit = (text, width, max) => Math.min(max, width / (text.length * .58)).toF
 
 const FOOTER_STICKERS = {
   'index.html': { name: 'combo', x: 400, y: 62, rot: -7, color: 'mint', icon: 'cup', tag: 'SECOND CUP', tagColor: 'red' },
-  'tienda.html': { name: 'bubble', x: 410, y: 76, rot: 5, color: 'green', line1: 'PSST!', line2: 'TRY THE MUG.' },
   'collabs.html': { name: 'burst', x: 430, y: 66, rot: -8, color: 'blue', line1: 'WOW', line2: 'BEANS' },
   'cuenta.html': { name: 'flower', x: 440, y: 76, rot: 10, color: 'mint', lobes: '6', center: 'star' },
   'about.html': { name: 'ticket', x: 395, y: 92, rot: -5, color: 'blue', top: 'BREW PASS', big: 'SEE YOU SOON', icon: 'sun' },
 };
+
+/* Pegatina del pie según la página; la tienda no lleva */
+function footerSticker() {
+  const options = FOOTER_STICKERS[location.pathname.split('/').pop() || 'index.html'];
+  return options ? components.sticker(options) : '';
+}
 
 function bean(x, y, size, color, crease) {
   return `<g transform="translate(${x} ${y}) scale(${size}) rotate(35)"><ellipse rx="16" ry="22" style="fill:${color}"/><path d="M-1 -21C8 -8 -8 8 1 21" fill="none" style="stroke:${crease}" stroke-width="3" stroke-linecap="round"/></g>`;
