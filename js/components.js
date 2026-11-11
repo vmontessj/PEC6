@@ -39,7 +39,7 @@ const components = {
       <div class="footer__top">
         <div>
           ${logo(true)}
-          <p class="footer__tagline">Good coffee, loud ideas, and objects worth keeping. Placeholder brand text goes here.</p>
+          <p class="footer__tagline">Good coffee, loud ideas, and objects worth keeping. Brewed with friends since 2026.</p>
         </div>
         <div class="footer__right">
           <div class="footer__cols">
@@ -55,7 +55,7 @@ const components = {
             <div class="footer__col">
               <p class="footer__title">Come say hi</p>
               <ul class="footer__list">
-                <li>hello@brand.com</li>
+                <li>hello@brewandco.com</li>
                 <li>+00 123 456 789</li>
                 <li>123 Coffee Street, City</li>
               </ul>
@@ -73,7 +73,7 @@ const components = {
         </div>
       </div>
       <div class="footer__bottom">
-        <p>© 2025 BRAND NAME</p>
+        <p>© 2026 BREW&amp;CO</p>
         <div class="footer__legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
         <p>MADE WITH CAFFEINE</p>
       </div>
@@ -100,21 +100,21 @@ const components = {
     <div class="gallery">
       <a class="art" data-type="collabs" href="${PAGES.collabs}" style="grid-column:1/span 6;grid-row:1/span 4">
         <img src="${IMG}collab-crowd.png" alt="Gente tomando café a la puerta de una cafetería" width="656" height="468">
-        <div class="art__info art__info--wide">${artText()}</div>
+        <div class="art__info art__info--wide">${artText('Pop-up opening night', 'MAR 2026')}</div>
       </a>
-      ${art('10/span 3', '1/span 2', [['collab-table', 0, -196.6, 317.4, 564.5]], 'Personas en un taller de café', 'events')}
+      ${art('10/span 3', '1/span 2', [['collab-table', 0, -196.6, 317.4, 564.5]], 'Personas en un taller de café', 'events', 'Latte art workshop', 'MAY 2026')}
       <a class="art art--round" data-type="events" href="${PAGES.collabs}" style="grid-column:10/span 3;grid-row:3/span 2">
         <div class="art__clip"><div class="art__crop"><img src="${IMG}collab-iced.png" alt="Dos cafés con hielo" style="left:-14.6px;top:-89.6px;width:329px;height:541px"></div></div>
         <div class="art__label">Coffee Block Party</div>
       </a>
       <a class="art" data-type="videos" href="${PAGES.collabs}" style="grid-column:1/span 6;grid-row:5/span 2">
         <div class="art__crop"><img src="${IMG}collab-bags.png" alt="Bolsas de café de colores" style="left:-19.6px;top:.4px;width:704px;height:469px"></div>
-        <div class="art__info art__info--wide">${artText()}</div>
+        <div class="art__info art__info--wide">${artText('Colour roast series', 'JUN 2026')}</div>
         <span class="art__play"><img src="${ICON}play-32.svg" alt="Reproducir" width="32" height="32"></span>
       </a>
-      ${art('10/span 3', '5/span 2', [['collab-espresso-blend', 0, -41.6, 324.4, 295.3]], 'Mano sujetando una bolsa de café', 'collabs')}
-      ${art('7/span 3', '1/span 3', [['collab-pink-bag', -15.6, -60.6, 330, 495]], 'Bolsa de café rosa junto a cafés con hielo', 'collabs')}
-      ${art('7/span 3', '4/span 3', [['collab-overhead', -19.6, -60.6, 392, 523]], 'Vista desde arriba de una cafetería llena', 'events')}
+      ${art('10/span 3', '5/span 2', [['collab-espresso-blend', 0, -41.6, 324.4, 295.3]], 'Mano sujetando una bolsa de café', 'collabs', 'Espresso Blend launch', 'JUL 2026')}
+      ${art('7/span 3', '1/span 3', [['collab-pink-bag', -15.6, -60.6, 330, 495]], 'Bolsa de café rosa junto a cafés con hielo', 'collabs', 'Pink edition', 'AUG 2026')}
+      ${art('7/span 3', '4/span 3', [['collab-overhead', -19.6, -60.6, 392, 523]], 'Vista desde arriba de una cafetería llena', 'events', 'Sunday market takeover', 'SEP 2026')}
     </div>`,
 
   /* Mancha menta detrás del vaso del hero */
@@ -355,14 +355,14 @@ const BANNER_TEXT = {
 /* --- Ayudantes --- */
 /* El recorte de Figma se pasa a porcentajes para que la foto se adapte al tamaño de la tarjeta.
    frame: medidas del marco de Figma sobre el que se definió el recorte */
-function productCard({ img, l, t, w, h, isNew, cat = '', size = '' }, frame = [270, 340]) {
+function productCard({ img, l, t, w, h, isNew, cat = '', size = '', name, desc, price }, frame = [270, 340]) {
   const [fw, fh] = frame;
   const pct = (value, base) => `${(value / base * 100).toFixed(3)}%`;
   const crop = `left:${pct(l, fw)};top:${pct(t, fh)};width:${pct(w, fw)};height:${pct(h, fh)}`;
   return `
     <article class="card" data-cat="${cat}" data-size="${size}">
       <div class="card__media">
-        <div class="card__frame"><img src="${IMG}${img}.png" alt="Morning Fuel" style="${crop}"></div>
+        <div class="card__frame"><img src="${IMG}${img}.png" alt="${name}" style="${crop}"></div>
         ${isNew ? '<span class="card__new">NEW</span>' : ''}
         <button class="card__fav" type="button" aria-label="Añadir a favoritos"><img src="${ICON}heart-17.svg" alt=""></button>
         <button class="card__add" type="button" aria-label="Añadir a la cesta"><span class="card__plus" aria-hidden="true">+</span><span class="card__add-label" aria-hidden="true">Add to bag</span></button>
@@ -370,21 +370,21 @@ function productCard({ img, l, t, w, h, isNew, cat = '', size = '' }, frame = [2
       <div class="card__info">
         <p class="card__cat">${cat || 'Coffee'}</p>
         <div class="card__row">
-          <h3 class="card__name">Morning Fuel</h3>
-          <p class="card__price">$14.00</p>
+          <h3 class="card__name">${name}</h3>
+          <p class="card__price">$${price}</p>
         </div>
-        <p class="card__desc">Bla bla bla</p>
+        <p class="card__desc">${desc}</p>
       </div>
     </article>`;
 }
 
-const artText = () => `<div class="art__name">Studio Collab 01</div><div class="art__date">APR 2025</div>`;
+const artText = (name, date) => `<div class="art__name">${name}</div><div class="art__date">${date}</div>`;
 
-function art(col, row, layers, alt, type) {
+function art(col, row, layers, alt, type, name, date) {
   return `
     <a class="art" data-type="${type}" href="${PAGES.collabs}" style="grid-column:${col};grid-row:${row}">
       <div class="art__crop">${layers.map(([src, l, t, w, h]) => `<img src="${IMG}${src}.png" alt="${alt}" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px">`).join('')}</div>
-      <div class="art__info">${artText()}</div>
+      <div class="art__info">${artText(name, date)}</div>
     </a>`;
 }
 
@@ -417,29 +417,29 @@ function pill([text, color, x, y, bw, bh, rot, extra]) {
 
 /* Recortes de imagen tal cual en Figma: x, y, ancho, alto */
 const HOME_PRODUCTS = [
-  { img: 'product-cup-hand', l: -3, t: -8, w: 296, h: 369, isNew: true },
-  { img: 'shop-espresso', l: 0, t: -13.48, w: 276.522, h: 414.971 },
-  { img: 'product-iced-blue', l: 0, t: -8, w: 271, h: 383 },
-  { img: 'shop-maji', l: 0, t: 0, w: 272, h: 340 },
+  { cat: 'Drinks', name: 'Iced Caramel Latte', desc: 'Espresso, oat milk, salted caramel', price: '5.50', img: 'product-cup-hand', l: -3, t: -8, w: 296, h: 369, isNew: true },
+  { cat: 'Whole beans', name: 'Espresso Blend', desc: 'Dark chocolate, hazelnut, toffee', price: '16.00', img: 'shop-espresso', l: 0, t: -13.48, w: 276.522, h: 414.971 },
+  { cat: 'Drinks', name: 'Blue Velvet Latte', desc: 'Butterfly pea, vanilla, oat milk', price: '6.00', img: 'product-iced-blue', l: 0, t: -8, w: 271, h: 383 },
+  { cat: 'Whole beans', name: 'Maji Kenya', desc: 'Blackcurrant, grapefruit, honey', price: '18.50', img: 'shop-maji', l: 0, t: 0, w: 272, h: 340 },
 ];
 
 /* Favoritos de los clientes, en la tienda */
 const FAV_PRODUCTS = [
-  { img: 'shop-kindred', l: -51, t: -72, w: 371.614, h: 484.678 },
-  { img: 'product-straw-cup', l: 11, t: -32, w: 281, h: 422 },
-  { img: 'shop-party', l: 0, t: 0, w: 347, h: 347 },
-  { img: 'product-red-bag', l: -29, t: -57, w: 349, h: 466 },
+  { cat: 'Whole beans', name: 'Kindred House', desc: 'Cocoa, cherry, almond', price: '15.00', img: 'shop-kindred', l: -51, t: -72, w: 371.614, h: 484.678 },
+  { cat: 'Drinks', name: 'Mango Cold Brew', desc: 'Mango, passion fruit', price: '6.50', img: 'product-straw-cup', l: 11, t: -32, w: 281, h: 422 },
+  { cat: 'Whole beans', name: 'Roasting Party', desc: 'Toffee, red apple, cocoa', price: '14.50', img: 'shop-party', l: 0, t: 0, w: 347, h: 347 },
+  { cat: 'Ground', name: 'Pepper Colombia', desc: 'Panela, orange, black tea', price: '17.00', img: 'product-red-bag', l: -29, t: -57, w: 349, h: 466 },
 ];
 
 const SHOP_PRODUCTS = [
-  { img: 'shop-party', l: 0, t: 0, w: 225.227, h: 225.534, cat: 'Whole beans', size: '250g' },
-  { img: 'shop-crumb', l: 0, t: 0, w: 193.946, h: 242.433, cat: 'Ground', size: '500g' },
-  { img: 'shop-espresso', l: 0, t: -8.76, w: 179.726, h: 269.711, cat: 'Whole beans', size: '1kg' },
-  { img: 'product-red-bag', l: -18.85, t: -37.05, w: 227.159, h: 302.878, cat: 'Ground', size: '250g' },
-  { img: 'shop-twelve', l: -8.45, t: 0, w: 198.845, h: 264.226, cat: 'Capsules', size: '500g' },
-  { img: 'shop-maji', l: 0, t: 0, w: 176.656, h: 220.984, cat: 'Whole beans', size: '500g' },
-  { img: 'bags-nebula', l: -8.45, t: 0, w: 198.077, h: 220.984, cat: 'Instant', size: '250g' },
-  { img: 'shop-kindred', l: -33.15, t: -46.8, w: 241.532, h: 315.018, cat: 'Capsules', size: '1kg' },
+  { name: 'Roasting Party', desc: 'Toffee, red apple, cocoa', price: '14.50', img: 'shop-party', l: 0, t: 0, w: 225.227, h: 225.534, cat: 'Whole beans', size: '250g' },
+  { name: 'Crumb & Brew', desc: 'Caramel, walnut, smooth body', price: '13.00', img: 'shop-crumb', l: 0, t: 0, w: 193.946, h: 242.433, cat: 'Ground', size: '500g' },
+  { name: 'Espresso Blend', desc: 'Dark chocolate, hazelnut, toffee', price: '16.00', img: 'shop-espresso', l: 0, t: -8.76, w: 179.726, h: 269.711, cat: 'Whole beans', size: '1kg' },
+  { name: 'Pepper Colombia', desc: 'Panela, orange, black tea', price: '17.00', img: 'product-red-bag', l: -18.85, t: -37.05, w: 227.159, h: 302.878, cat: 'Ground', size: '250g' },
+  { name: 'Twelve Capsules', desc: 'Bold, nutty, crema-rich', price: '9.50', img: 'shop-twelve', l: -8.45, t: 0, w: 198.845, h: 264.226, cat: 'Capsules', size: '500g' },
+  { name: 'Maji Kenya', desc: 'Blackcurrant, grapefruit, honey', price: '18.50', img: 'shop-maji', l: 0, t: 0, w: 176.656, h: 220.984, cat: 'Whole beans', size: '500g' },
+  { name: 'Nebula Noir', desc: 'Instant, dark cocoa, molasses', price: '11.00', img: 'bags-nebula', l: -8.45, t: 0, w: 198.077, h: 220.984, cat: 'Instant', size: '250g' },
+  { name: 'Kindred Pods', desc: 'Milk chocolate, cherry, almond', price: '10.50', img: 'shop-kindred', l: -33.15, t: -46.8, w: 241.532, h: 315.018, cat: 'Capsules', size: '1kg' },
 ];
 
 /* --- Monta las piezas en la página --- */
