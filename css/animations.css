@@ -137,6 +137,9 @@ html.anim .reveal.reveal--pop:not(.in) { translate: 0 0; scale: .75; }
 
 /* Portada */
 html.anim .hero__card { animation: card-in .6s var(--smooth) both .1s; }
+html.anim .hero__shape { transform-origin: center; animation: blob-in .9s var(--smooth) both .2s; }
+html.anim .hero__cup { animation: cup-in .9s var(--smooth) both .35s; }
+html.anim .hero__cup-float { animation: cup-float 6s ease-in-out infinite 1.3s; }
 html.anim .hero__badge { animation: badge-swing 2.6s ease-in-out infinite; }
 html.anim .hero__flower { animation: spin 9s linear infinite; }
 html.anim .hero__card:hover .hero__flower { animation-duration: 2.5s; }
@@ -146,6 +149,9 @@ html.anim .art__play::after { content: ''; position: absolute; inset: -1.6px; bo
 
 @keyframes bump { 40% { scale: 1.7; rotate: -14deg; } }
 @keyframes card-in { from { opacity: 0; translate: 0 20px; } }
+@keyframes blob-in { from { opacity: 0; scale: .9; } }
+@keyframes cup-in { from { opacity: 0; translate: 0 40px; } }
+@keyframes cup-float { 50% { translate: 0 -5px; } }
 @keyframes badge-swing { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(13deg) translateY(-3px); } }
 @keyframes spin { from { transform: rotate(9deg); } to { transform: rotate(369deg); } }
 @keyframes sticker-rock { 0%, 100% { transform: rotate(4.5deg) scale(1); } 50% { transform: rotate(8.5deg) scale(1.04); } }

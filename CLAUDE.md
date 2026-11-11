@@ -66,6 +66,14 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Registro de decisiones
 
+- 2026-11-11: hero: el recorte verde pasa a ser un círculo opaco de 480 px detrás del vaso, la flecha se redibuja con curvas continuas y el logo vuelve al centro del vaso aunque la tarjeta lo tape en parte (decisión de la autora).
+
+- 2026-11-11: hero ajustado: recorte verde translúcido (opacidad 0,72, sin sombra; `mix-blend-mode` no se pintaba sobre la foto), tarjeta en left 300 / top 200 montada unos 160 px sobre el vaso, y logo del vaso desplazado a la zona visible.
+
+- 2026-11-11: hero rehecho para que parezca una sola pieza: tarjeta más pequeña (560 px, título 60 px), vaso ladeado 9° sobre un recorte verde poligonal con sombra marrón, logo impreso en el vaso con texto curvado y fusión multiply, y trazos blancos (flecha de la tarjeta al vaso, destellos y líneas de movimiento). Sustituye a la mancha menta y la etiqueta redonda.
+
+- 2026-11-11: hero con vaso de iced latte (`assets/img/hero-latte.png`, recortado de una foto aportada por la autora), mancha menta, etiqueta con el logo y velo marrón al 35 % sobre la foto. La tarjeta pasa a left 260 px para que tarjeta y vaso queden centrados; el vaso entra tras la tarjeta y flota despacio. Se quitan las pegatinas "Sunny sip" y "Hot stuff" del hero.
+
 - 2026-11-11: "Our vibe" pasa de 650 a 520 px de alto (CSS y constante H de la física), para reducir el espacio en blanco.
 
 - 2026-11-11: los banners avanzan siempre a velocidad constante y con su inclinación fija; ya no aceleran, frenan ni se inclinan con el scroll.
