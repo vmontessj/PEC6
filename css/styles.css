@@ -118,12 +118,31 @@ h1, h2, h3 { font: inherit; }
 .art__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--red); border: 1.6px solid var(--brown); filter: drop-shadow(2px 2px 0 var(--brown)); }
 
 /* --- Cabeceras de color de las páginas interiores --- */
-.page-hero { padding: 80px var(--gutter); color: #fff; }
-.page-hero__stack { display: flex; flex-direction: column; gap: 38px; }
+/* Todas las páginas interiores comparten cabecera: misma altura, título abajo a la izquierda
+   y el color de la cortina de esa página. Texto blanco solo sobre rojo; en colores claros, tinta */
+.page-hero { position: relative; display: flex; align-items: flex-end; height: 400px; padding: 0 var(--gutter) 64px; border-bottom: .8px solid var(--ink); color: var(--ink); }
+.page-hero__stack { display: flex; flex-direction: column; gap: 24px; }
 .page-hero__title { font-size: 112px; line-height: 87.36px; letter-spacing: -8.96px; white-space: nowrap; }
 .page-hero__sub { font-size: 16px; line-height: 24px; white-space: nowrap; }
-.page-hero--red { background: var(--red); }
+.page-hero--red { background: var(--red); color: #fff; }
 .page-hero--blue { background: var(--blue); }
+.page-hero--mint { background: var(--mint); }
+.page-hero--green { background: var(--green); }
+.page-hero--base { background: var(--base); }
+/* Hueco opcional a la derecha para una foto (About) */
+.page-hero__media { position: absolute; right: var(--gutter); top: 32px; bottom: 32px; width: 380px; }
+.page-hero__photo { width: 100%; height: 100%; overflow: hidden; background: var(--blue); border: 2px solid var(--ink); border-radius: 100px 0 100px 0; }
+.page-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.page-hero__tag { position: absolute; z-index: 2; }
+/* Cabecera destacada (About): mismo esquema, pero con el protagonismo del hero del inicio.
+   La foto se apoya en un círculo verde, igual que el vaso del inicio */
+.page-hero--feature { height: 690px; padding-bottom: 88px; }
+.page-hero--feature .page-hero__title { font-size: 150px; line-height: 117px; letter-spacing: -9px; }
+.page-hero--feature .page-hero__sub { font-weight: 800; font-size: 22px; line-height: 28px; }
+.page-hero--feature .page-hero__media { top: 64px; bottom: 64px; width: 500px; right: 96px; }
+.page-hero__photo { position: relative; z-index: 1; }
+.page-hero__shape { position: absolute; left: -170px; top: 30px; width: 560px; height: 560px; border-radius: 50%; background: var(--green); }
+.page-hero__spark { position: absolute; z-index: 2; color: #fff; line-height: 1; }
 
 /* --- Pie --- */
 .footer { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 40px var(--gutter); background: var(--brown); border-top: .8px solid var(--ink); color: #fff; }
@@ -192,9 +211,6 @@ h1, h2, h3 { font: inherit; }
 /* ==========================================================================
    TIENDA
    ========================================================================== */
-.shop-hero { padding: 72px var(--gutter); }
-.shop-hero__row { display: flex; align-items: flex-end; justify-content: space-between; }
-.shop-hero__note { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 
 .toolbar { display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 20px var(--gutter); background: var(--base); border-top: .8px solid var(--ink); border-bottom: .8px solid var(--ink); }
 .toolbar__toggle { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; background: var(--mint); border: 1.6px solid var(--ink); border-radius: 100px; color: var(--ink); font-weight: 900; font-size: 11px; line-height: 16.5px; letter-spacing: .88px; text-transform: uppercase; white-space: nowrap; }
@@ -311,16 +327,7 @@ h1, h2, h3 { font: inherit; }
 /* ==========================================================================
    ABOUT US
    ========================================================================== */
-.about-hero { position: relative; height: 877px; background: transparent; overflow: hidden; }
 .box { position: absolute; display: flex; align-items: center; justify-content: center; }
-.about-hero__square { width: 160px; height: 160px; background: var(--blue); transform: rotate(-9deg); }
-.about-hero__photo { position: absolute; left: 832px; top: 82px; width: 560px; height: 575px; overflow: hidden; background: var(--blue); border-radius: 140px 0 140px 0; }
-.about-hero__photo img { position: absolute; left: -93px; top: -239px; width: 718px; height: 963px; object-fit: cover; max-width: none; }
-.about-hero__copy { position: absolute; left: var(--gutter); top: 309px; display: flex; flex-direction: column; gap: 38px; color: var(--brown); }
-.about-hero__title { font-size: 158.4px; line-height: 120.384px; white-space: nowrap; }
-.about-hero__sub { font-weight: 800; font-size: 22px; line-height: 26.4px; white-space: nowrap; }
-.about-hero__star { display: grid; place-items: center; width: 58px; height: 58px; color: #fff; white-space: nowrap; }
-.about-hero .marquee { position: absolute; left: 0; top: 771px; width: 1440px; }
 .tag { display: flex; align-items: center; justify-content: center; color: #fff; letter-spacing: -.42px; text-transform: uppercase; white-space: nowrap; }
 
 .about-body { display: flex; flex-direction: column; align-items: center; padding-bottom: var(--space-3); }

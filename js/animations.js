@@ -46,7 +46,7 @@ if (canAnimate) {
     el.classList.add('split');
     el.dataset.letters = i;
   }
-  const titles = document.querySelectorAll('.section-title, .page-hero__title, .hero__title, .about-hero__title, .timeline__title, .vibe__title, .collab-cta__title');
+  const titles = document.querySelectorAll('.section-title, .page-hero__title, .hero__title, .timeline__title, .vibe__title, .collab-cta__title');
   titles.forEach(splitTitle);
 
   const titleObserver = new IntersectionObserver(entries => {

@@ -126,7 +126,8 @@ html.anim .marquee__band--green .marquee__track { animation-direction: reverse; 
 html.anim .split:not(.in) .ch { translate: 0 .5em; opacity: 0; }
 .split.done .ch { transition-duration: .22s, .3s, .18s; transition-delay: 0s; }
 .split.done .ch:hover { translate: 0 -.06em; color: var(--red); }
-.page-hero__title.done .ch:hover { color: var(--brown); }
+.page-hero__title.done .ch:hover { color: var(--red); }
+.page-hero--red .page-hero__title.done .ch:hover { color: var(--brown); }
 .hero__card:hover .hero__title.done .ch:hover { color: var(--mint); }
 
 /* Aparición al hacer scroll */
