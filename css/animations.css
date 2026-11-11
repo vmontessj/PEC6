@@ -43,9 +43,9 @@ a.logo:hover .logo__mark { rotate: 360deg; scale: 1.1; }
 .see-all:hover img { translate: 6px 0; }
 
 /* --- Tarjetas de producto --- */
-.card { transition: transform .3s var(--smooth); }
+.card, html.anim .card.reveal.done { transition: transform .7s cubic-bezier(.25, .1, .25, 1); }
 .card:hover { transform: translateY(-4px); }
-.card__frame img { transition: transform .6s var(--smooth); }
+.card__frame img { transition: transform 1.2s cubic-bezier(.25, .1, .25, 1); }
 .card:hover .card__frame img { transform: scale(1.03); }
 .card__fav { transition: scale .28s var(--spring), background-color .2s ease; }
 .card__fav img { transition: filter .2s ease; }
@@ -56,7 +56,7 @@ a.logo:hover .logo__mark { rotate: 360deg; scale: 1.1; }
 .card__add { transition: background-color .2s ease, scale .2s var(--smooth); }
 .card__add:hover { background: var(--red); }
 .card__add:active { scale: .94; }
-.card__add-label { transition: max-width .3s var(--smooth), margin-left .3s var(--smooth), opacity .2s ease; }
+.card__add-label { transition: max-width .5s var(--smooth), margin-left .5s var(--smooth), opacity .35s ease; }
 .card:hover .card__add-label, .card__add:focus-visible .card__add-label { max-width: 90px; margin-left: 8px; opacity: 1; }
 
 /* --- Galería de collabs: zoom en hover --- */
@@ -108,13 +108,12 @@ a.logo:hover .logo__mark { rotate: 360deg; scale: 1.1; }
 .footer__list a:hover, .footer__legal a:hover { opacity: .6; }
 
 /* --- Cápsulas --- */
-.pill { transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
-.pill:not(.pill--icon):hover { background: #fff !important; border-color: #000; color: #000; }
+.pill { transition: background-color .3s ease, color .3s ease; }
+.pill:not(.pill--icon):hover { background: #fff !important; color: var(--brown) !important; }
 
 /* ==========================================================================
    Movimiento (solo con html.anim)
    ========================================================================== */
-html.anim .marquee__band { transform: rotate(calc(var(--a) + var(--tilt, 0deg))); }
 .marquee__band--red, .marquee__band--mauve { --a: -1.1deg; }
 .marquee__band--green { --a: 1.1deg; }
 html.anim .marquee__track { width: max-content; animation: marquee 56s linear infinite; }
@@ -155,7 +154,7 @@ html.anim .art__play::after { content: ''; position: absolute; inset: -1.6px; bo
 /* Cápsulas con física */
 html.physics .vibe { touch-action: pan-y; }
 html.physics .vibe__title { z-index: 0; }
-html.physics .pill { left: 0 !important; top: 0 !important; z-index: 1; will-change: transform; cursor: grab; user-select: none; touch-action: none; filter: none !important; box-shadow: 0 4px 0 #000; }
+html.physics .pill { left: 0 !important; top: 0 !important; z-index: 1; will-change: transform; cursor: grab; user-select: none; touch-action: none; filter: none !important; box-shadow: 0 3px 0 var(--brown); }
 html.physics .pill--icon { box-shadow: none; }
 html.physics .pill.drag { cursor: grabbing; z-index: 2; }
 html.physics .vibe:not(.live) .pill { visibility: hidden; }

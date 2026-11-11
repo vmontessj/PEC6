@@ -79,12 +79,11 @@ if (canAnimate) {
   }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-  /* --- 5. Banners: aceleran y se inclinan con el scroll --- */
-  const bands = [...document.querySelectorAll('.marquee__band')].map(band => {
-    const animation = band.querySelector('.marquee__track').getAnimations()[0];
-    // Se empieza muy avanzado para poder retroceder al subir por la página
-    if (animation) animation.currentTime = 56000 * 400 + Math.random() * 56000;
-    return { band, animation };
+  /* --- 5. Banners: avanzan siempre a la misma velocidad, sin depender del scroll --- */
+  document.querySelectorAll('.marquee__track').forEach(track => {
+    const animation = track.getAnimations()[0];
+    // Cada banner empieza en un punto distinto para que no vayan sincronizados
+    if (animation) animation.currentTime = Math.random() * 56000;
   });
 
   // La línea de la cronología se dibuja con el scroll y enciende cada hito al llegar
@@ -100,16 +99,10 @@ if (canAnimate) {
   drawTimeline();
 
   let lastY = scrollY;
-  let velocity = 0;
   function onFrame() {
     const delta = scrollY - lastY;
     lastY = scrollY;
     if (delta) drawTimeline();
-    velocity += (delta - velocity) * .12;
-    bands.forEach(({ band, animation }) => {
-      if (animation) animation.playbackRate = clamp(1 + velocity * .35, -8, 10);
-      band.style.setProperty('--tilt', `${clamp(velocity * .05, -1.3, 1.3)}deg`);
-    });
     if (window.vibeScrollKick) window.vibeScrollKick(delta);
     requestAnimationFrame(onFrame);
   }
@@ -122,10 +115,10 @@ if (canAnimate) {
 
 function startVibe(section) {
   const { Engine, Bodies, Body, Composite, Constraint } = Matter;
-  const W = 1440, H = 650;
+  const W = 1440, H = 520; // medidas de la sección "Our vibe"
   root.classList.add('physics');
 
-  const engine = Engine.create({ gravity: { x: 0, y: 1.7 } });
+  const engine = Engine.create({ gravity: { x: 0, y: 1 } });
 
   const solid = { isStatic: true, friction: .8 };
   Composite.add(engine.world, [
@@ -138,7 +131,7 @@ function startVibe(section) {
   const items = [...section.querySelectorAll('.pill')].map(el => {
     const w = Number(el.dataset.w), h = Number(el.dataset.h), cx = Number(el.dataset.cx);
     const round = 'round' in el.dataset;
-    const material = { restitution: .36, friction: .55, frictionAir: .011, density: .0024 };
+    const material = { restitution: .18, friction: .6, frictionAir: .022, density: .0024 };
     const body = round
       ? Bodies.circle(cx, -200, w / 2, material)
       : Bodies.rectangle(cx, -200, w, h, { ...material, chamfer: { radius: h / 2 - 1 } });
@@ -149,17 +142,17 @@ function startVibe(section) {
     items.forEach(({ el, body, w, h, round }) => {
       el.style.transform = `translate(${body.position.x - w / 2}px, ${body.position.y - h / 2}px) rotate(${body.angle}rad)`;
       // La sombra gira con la cápsula: se compensa para que siempre caiga hacia abajo
-      if (!round) el.style.boxShadow = `${4 * Math.sin(body.angle)}px ${4 * Math.cos(body.angle)}px 0 #000`;
+      if (!round) el.style.boxShadow = `${3 * Math.sin(body.angle)}px ${3 * Math.cos(body.angle)}px 0 var(--brown)`;
     });
   }
 
   // Coloca las cápsulas por encima de la sección, separadas para que caigan una a una
   function drop() {
     items.forEach(({ body }, i) => {
-      Body.setPosition(body, { x: body.position.x, y: -140 - i * 125 });
+      Body.setPosition(body, { x: body.position.x, y: -140 - i * 150 });
       Body.setAngle(body, (Math.random() - .5) * 1.4);
-      Body.setVelocity(body, { x: (Math.random() - .5) * 4, y: 4 });
-      Body.setAngularVelocity(body, (Math.random() - .5) * .14);
+      Body.setVelocity(body, { x: (Math.random() - .5) * 1.5, y: 1 });
+      Body.setAngularVelocity(body, (Math.random() - .5) * .05);
       Composite.add(engine.world, body);
     });
     section.classList.add('live');
@@ -169,7 +162,7 @@ function startVibe(section) {
   // Bucle con paso fijo: solo corre mientras la sección se ve
   let visible = false, dropped = false, last = 0, pending = 0;
   const STEP = 1000 / 60;
-  const MAX_SPEED = 34;
+  const MAX_SPEED = 24;
   function tick(now) {
     if (!visible) return;
     pending += Math.min(now - last, 50);
@@ -218,7 +211,7 @@ function startVibe(section) {
       const constraint = Constraint.create({
         pointA: p, bodyB: item.body,
         pointB: { x: p.x - item.body.position.x, y: p.y - item.body.position.y },
-        length: 0, stiffness: .1, damping: .08,
+        length: 0, stiffness: .04, damping: .12,
       });
       Composite.add(engine.world, constraint);
       grab = { constraint, item, sx: e.clientX, sy: e.clientY, moved: false };
@@ -234,8 +227,8 @@ function startVibe(section) {
       if (!grab || grab.item !== item) return;
       Composite.remove(engine.world, grab.constraint);
       if (!grab.moved) {
-        Body.setVelocity(item.body, { x: (Math.random() - .5) * 8, y: -22 });
-        Body.setAngularVelocity(item.body, (Math.random() - .5) * .35);
+        Body.setVelocity(item.body, { x: (Math.random() - .5) * 3, y: -11 });
+        Body.setAngularVelocity(item.body, (Math.random() - .5) * .12);
       }
       item.el.classList.remove('drag');
       grab = null;
@@ -250,12 +243,12 @@ function startVibe(section) {
     const p = toLocal(e);
     if (prev && !grab) {
       const speed = Math.hypot(p.x - prev.x, p.y - prev.y);
-      if (speed > 6) items.forEach(({ body }) => {
+      if (speed > 9) items.forEach(({ body }) => {
         const dx = body.position.x - p.x, dy = body.position.y - p.y;
         const d = Math.hypot(dx, dy) || 1;
-        if (d > 190) return;
-        const push = (1 - d / 190) * Math.min(speed * .28, 9);
-        Body.setVelocity(body, { x: body.velocity.x + dx / d * push, y: body.velocity.y + dy / d * push - 1 });
+        if (d > 150) return;
+        const push = (1 - d / 150) * Math.min(speed * .09, 3);
+        Body.setVelocity(body, { x: body.velocity.x + dx / d * push, y: body.velocity.y + dy / d * push - .3 });
       });
     }
     prev = p;
@@ -266,11 +259,11 @@ function startVibe(section) {
   let cooldown = 0;
   window.vibeScrollKick = delta => {
     if (cooldown > 0) cooldown--;
-    if (!visible || !dropped || cooldown || Math.abs(delta) < 45) return;
+    if (!visible || !dropped || cooldown || Math.abs(delta) < 70) return;
     cooldown = 28;
     items.forEach(({ body }) => {
-      Body.setVelocity(body, { x: body.velocity.x + (Math.random() - .5) * 5, y: body.velocity.y - clamp(Math.abs(delta) * .16, 6, 15) });
-      Body.setAngularVelocity(body, body.angularVelocity + (Math.random() - .5) * .16);
+      Body.setVelocity(body, { x: body.velocity.x + (Math.random() - .5) * 2, y: body.velocity.y - clamp(Math.abs(delta) * .06, 3, 7) });
+      Body.setAngularVelocity(body, body.angularVelocity + (Math.random() - .5) * .06);
     });
   };
 }

@@ -79,7 +79,7 @@ h1, h2, h3 { font: inherit; }
 .card__media { position: relative; }
 .card__frame { position: relative; aspect-ratio: 270 / 340; overflow: hidden; }
 .card__frame img { position: absolute; object-fit: cover; max-width: none; }
-.card__new { position: absolute; left: 12px; top: 12px; padding: 6px 11px; background: #fff; border: 1.5px solid var(--red); border-radius: 18px; filter: drop-shadow(2px 2px 0 var(--red)); color: var(--red); font-weight: 900; font-size: 9px; line-height: 12px; letter-spacing: .9px; }
+.card__new { position: absolute; left: 14px; top: 14px; padding: 7px 14px; background: var(--red); border: 2px solid #fff; border-radius: 100px; filter: drop-shadow(2px 2px 0 var(--brown)); color: #fff; font-weight: 900; font-size: 12px; line-height: 16px; letter-spacing: 1.2px; }
 .card__fav { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; }
 .card__fav img { width: 15px; height: 15px; }
 .card__add { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 22px; background: #000; color: #fff; }
@@ -175,9 +175,9 @@ h1, h2, h3 { font: inherit; }
 .highlight__sticker { position: absolute; left: 385px; top: -19px; width: 311.319px; height: 97.472px; display: flex; align-items: center; justify-content: center; }
 .highlight__sticker span { padding: 8.941px 17.882px; background: var(--red); border: 2.682px solid #fff; border-radius: 17.882px; filter: drop-shadow(3.576px 3.576px 0 var(--brown)); transform: rotate(6.5deg); color: #fff; font-size: 43.81px; line-height: 39.43px; letter-spacing: -2.94px; text-transform: uppercase; white-space: pre; }
 
-.vibe { position: relative; height: 650px; background: #fff; overflow: hidden; }
+.vibe { position: relative; height: 520px; background: #fff; overflow: hidden; }
 .vibe__title { position: absolute; left: 48px; top: 79px; font-size: 80px; line-height: 72px; letter-spacing: -5.2px; text-transform: uppercase; color: #000; white-space: nowrap; }
-.pill { position: absolute; display: flex; align-items: center; justify-content: center; width: 220px; height: 78px; padding: 0 30px; border: 3px solid #fff; border-radius: 100px; filter: drop-shadow(0 4px 0 #000); color: #fff; font-size: 21px; line-height: 31.5px; letter-spacing: -.42px; text-transform: uppercase; white-space: nowrap; }
+.pill { position: absolute; display: flex; align-items: center; justify-content: center; width: 220px; height: 78px; padding: 0 30px; border: 2px solid var(--brown); border-radius: 100px; filter: drop-shadow(0 3px 0 var(--brown)); color: var(--brown); font-size: 21px; line-height: 31.5px; letter-spacing: -.42px; text-transform: uppercase; white-space: nowrap; }
 
 /* ==========================================================================
    TIENDA

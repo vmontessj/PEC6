@@ -66,6 +66,10 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Registro de decisiones
 
+- 2026-11-11: "Our vibe" pasa de 650 a 520 px de alto (CSS y constante H de la física), para reducir el espacio en blanco.
+
+- 2026-11-11: los banners avanzan siempre a velocidad constante y con su inclinación fija; ya no aceleran, frenan ni se inclinan con el scroll.
+- 2026-11-11: cápsulas de "Our vibe" con relleno de color, borde y sombra marrones y texto marrón salvo en rojo. Los iconos conservan su recorte de color original, sin borde ni sombra (decisión de la autora). Caída y empuje del ratón más suaves y lentos. Etiqueta NEW más grande, en rojo, y hover de tarjetas más pausado (elevación 0,7 s y zoom 1,2 s).
 - 2026-11-09: inicio con menos pegatinas. En "Our vibe" no hay pegatinas fijas, y los cuatro iconos caen e interactúan junto a las cápsulas (única excepción a "pegatinas sin animación").
 - 2026-11-09: cortina entre páginas acelerada (0,2 s al salir y 0,24 s al entrar). Colección de pegatinas ampliada con estallido, ticket, bocadillo y combinación de icono y etiqueta, y textos y colores variables mediante atributos `data-` (repartidas por las cinco páginas y el pie, sin animación ni tapar tarjetas).
 - 2026-11-09: fase 4 aplicada: cortina de color al cambiar de página, "+1" que vuela a la cesta, sellos estampables (no se guardan al recargar), filtros reales en tienda (categorías y tamaños de ejemplo en `SHOP_PRODUCTS`) y en Collabs (atenúan para no romper el mosaico), cronología que se dibuja con el scroll y polaroids que se mueven y vuelven a su sitio. Las pegatinas siguen sin animación.

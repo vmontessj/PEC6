@@ -366,9 +366,11 @@ function pill([text, color, x, y, bw, bh, rot, extra]) {
   const small = extra === 'small';
   const w = small ? 192 : 220, h = small ? 68.073 : 78;
   const size = small
-    ? `width:${w}px;height:${h}px;padding:0 26.182px;border-width:2.618px;border-radius:87.273px;filter:drop-shadow(0 3.491px 0 #000);font-size:18.33px;line-height:27.491px;`
+    ? `width:${w}px;height:${h}px;padding:0 26.182px;border-radius:87.273px;font-size:18.33px;line-height:27.491px;`
     : (extra || '');
-  return `<div class="pill display" data-w="${w}" data-h="${h}" data-cx="${x + bw / 2}" style="left:${x + (bw - w) / 2}px;top:${y + (bh - h) / 2}px;background:var(--${color});transform:rotate(${rot}deg);${size}">${text}</div>`;
+  // Texto blanco solo sobre rojo; en los colores claros, marrón para que se lea mejor
+  const ink = color === 'red' ? '#fff' : 'var(--brown)';
+  return `<div class="pill display" data-w="${w}" data-h="${h}" data-cx="${x + bw / 2}" style="left:${x + (bw - w) / 2}px;top:${170 + (y + (bh - h) / 2) * .45}px;background:var(--${color});color:${ink};transform:rotate(${rot}deg);${size}">${text}</div>`;
 }
 
 /* Recortes de imagen tal cual en Figma: x, y, ancho, alto */
