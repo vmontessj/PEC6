@@ -15,7 +15,7 @@
 
   /* Sistema base: las reglas comunes que dan armonía a todas las páginas */
   --ink: var(--brown);   /* una sola tinta para textos, bordes, iconos y sombras */
-  --base: #f4f3f0;       /* fondo cálido común; el color de marca va en bloques */
+  --base: #faf8f4;       /* fondo cálido común; el color de marca va en bloques */
   --gutter: 48px;        /* margen lateral único: el contenido mide 1344 px */
   --space-1: 32px;       /* del título a su contenido */
   --space-2: 64px;       /* relleno de una sección */
