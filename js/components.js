@@ -368,7 +368,7 @@ function productCard({ img, l, t, w, h, isNew, cat = '', size = '' }, frame = [2
         <button class="card__add" type="button" aria-label="Añadir a la cesta"><span class="card__plus" aria-hidden="true">+</span><span class="card__add-label" aria-hidden="true">Add to bag</span></button>
       </div>
       <div class="card__info">
-        <p class="card__cat">Coffee</p>
+        <p class="card__cat">${cat || 'Coffee'}</p>
         <div class="card__row">
           <h3 class="card__name">Morning Fuel</h3>
           <p class="card__price">$14.00</p>

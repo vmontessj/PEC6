@@ -84,7 +84,7 @@ h1, h2, h3 { font: inherit; }
 .marquee__track { position: absolute; top: 0; display: flex; height: 44px; padding: 11px 0 10px; font-size: 15px; line-height: 22.5px; letter-spacing: .9px; white-space: pre; }
 
 /* --- Tarjeta de producto: la foto manda y la información va en una línea --- */
-.card { display: flex; flex-direction: column; background: #fff; border-radius: var(--r-box); overflow: hidden; }
+.card { display: flex; flex-direction: column; background: #fff; border-radius: var(--r-box); box-shadow: 0 0 0 1px rgba(84, 57, 40, .12); overflow: hidden; }
 .products-band .card { width: 310px; }
 .card__media { position: relative; }
 .card__frame { position: relative; aspect-ratio: 270 / 340; overflow: hidden; }
@@ -95,9 +95,10 @@ h1, h2, h3 { font: inherit; }
 .card__add { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 22px; background: var(--ink); color: #fff; }
 .card__plus { width: 16px; font-weight: 800; font-size: 20px; line-height: 20px; text-align: center; }
 .card__add-label { max-width: 0; overflow: hidden; opacity: 0; font-weight: 900; font-size: 10px; line-height: 15px; letter-spacing: .9px; text-transform: uppercase; white-space: nowrap; }
-.card__info { padding: 14px 16px 16px; }
-.card__cat { color: var(--red); font-weight: 800; font-size: 9px; line-height: 13.5px; letter-spacing: 1.08px; text-transform: uppercase; }
-.card__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 3px; }
+.card__info { padding: 16px 18px 18px; color: var(--ink); }
+/* La categoría es una etiqueta, como las notas de sabor de una bolsa de café */
+.card__cat { display: inline-flex; align-items: center; height: 24px; padding: 1px 10px 0; border: 1.6px solid var(--ink); border-radius: 100px; font-weight: 800; font-size: 10px; line-height: 1; letter-spacing: .8px; text-transform: uppercase; }
+.card__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 10px; }
 .card__name { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 18px; line-height: 24px; white-space: nowrap; }
 .card__price { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 18px; line-height: 24px; }
 .card__desc { margin-top: 2px; font-family: 'Inter', sans-serif; font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
@@ -107,14 +108,14 @@ h1, h2, h3 { font: inherit; }
 .art { position: relative; display: block; background: var(--green); border: 2px solid var(--brown); overflow: hidden; }
 .art__crop { position: relative; height: 468.8px; overflow: hidden; background: var(--blue); }
 .art__crop img { position: absolute; object-fit: cover; max-width: none; }
-.art__info { position: absolute; left: 50%; bottom: 19px; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; gap: 120px; height: 38px; padding: 8px 11px; background: #fff; border-radius: var(--r-ctrl); }
-.art__info--wide { justify-content: space-between; gap: 0; width: 632.8px; }
-.art__name { width: 91.675px; height: 15px; overflow: hidden; color: var(--brown); font-weight: 700; font-size: 10px; line-height: 15px; text-transform: uppercase; white-space: nowrap; }
-.art__date { color: var(--brown); font-weight: 800; font-size: 8px; line-height: 12px; letter-spacing: .8px; white-space: nowrap; }
+/* Pie de foto: franja crema pegada al borde inferior, en vez de una chapa flotante */
+.art__info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; background: var(--base); border-top: 2px solid var(--brown); }
+.art__name { color: var(--brown); font-weight: 800; font-size: 13px; line-height: 18px; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap; }
+.art__date { color: var(--brown); font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: .8px; white-space: nowrap; }
 .art--round { overflow: hidden; }
 .art--round .art__crop { height: 100%; }
 .art--round .art__clip { height: 100%; overflow: hidden; }
-.art__label { position: absolute; left: 8px; right: 8px; top: 180.8px; display: flex; align-items: center; height: 32px; padding: 6px 8px; background: #fff; border-radius: var(--r-ctrl); color: var(--brown); font-weight: 700; font-size: 9px; line-height: 13.5px; text-transform: uppercase; white-space: nowrap; }
+.art__label { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 12px 16px; background: var(--base); border-top: 2px solid var(--brown); color: var(--brown); font-weight: 800; font-size: 13px; line-height: 18px; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap; }
 .art__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--red); border: 1.6px solid var(--brown); filter: drop-shadow(2px 2px 0 var(--brown)); }
 
 /* --- Cabeceras de color de las páginas interiores --- */
@@ -399,7 +400,7 @@ h1, h2, h3 { font: inherit; }
 .sticker svg { display: block; overflow: visible; }
 .sticker text { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-variation-settings: 'opsz' 96, 'wdth' 100; }
 .sticker text.dm { font-family: 'DM Sans', sans-serif; font-weight: 900; font-variation-settings: 'opsz' 14; }
-.side, .footer, .timeline, .collabs, .shop-more { position: relative; }
+.side, .footer, .timeline, .collabs, .shop-more, .loyalty { position: relative; }
 .pill--icon { display: block; width: 84px; height: 84px; padding: 0; background: none; border: 0; border-radius: 50%; filter: none; }
 .pill--icon svg { display: block; overflow: visible; }
 
