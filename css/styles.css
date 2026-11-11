@@ -53,10 +53,11 @@ h1, h2, h3 { font: inherit; }
 .header { height: 78px; background: var(--base); border-bottom: .8px solid var(--ink); }
 .header__inner { display: grid; grid-template-columns: 224px 896px 224px; height: 77.2px; width: 1344px; margin: 0 auto; }
 
-.logo { display: flex; align-items: center; gap: 10px; }
-.logo__mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 50%; background: var(--red); border: .8px solid var(--brown); filter: drop-shadow(3px 3px 0 var(--brown)); color: #fff; font-weight: 900; font-size: 14px; line-height: 14px; letter-spacing: -.24px; }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo__mark { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--red); border: .8px solid var(--brown); filter: drop-shadow(3px 3px 0 var(--brown)); color: #fff; font-weight: 900; font-size: 14px; line-height: 14px; letter-spacing: -.24px; }
 .logo__word { font-family: 'Braah One', sans-serif; font-size: 25.968px; line-height: 23.371px; letter-spacing: -1.5581px; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
 .logo--light .logo__word { color: #fff; }
+.logo__mark svg { display: block; width: 38px; height: 38px; }
 
 .nav { display: flex; align-items: center; justify-content: center; gap: 31px; }
 .nav__link { position: relative; padding: 28px 0; color: var(--brown); font-weight: 800; font-size: 13px; line-height: 18px; letter-spacing: .72px; text-transform: uppercase; white-space: nowrap; }

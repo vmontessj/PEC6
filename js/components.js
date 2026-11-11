@@ -11,9 +11,12 @@ const arrow = (name = 'arrow-white-18') => `<img src="${ICON}${name}.svg" alt=""
 /* Enlaces de toda la web */
 const PAGES = { home: 'index.html', shop: 'tienda.html', collabs: 'collabs.html', about: 'about.html', account: 'cuenta.html' };
 
+/* Logo: grano de café formado por las letras B y C (también en assets/icons/logo-bean.svg) */
+const LOGO_MARK = `<svg viewBox="10 10 140 140" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-18 80 80)"><path d="M81 36 C75 58 91 102 81 124"/><path d="M84 22 C108 22 122 40 120 62 C119 74 110 80 95 80"/><path d="M95 80 C114 80 124 98 120 114 C116 132 100 140 82 138"/><path d="M71 25 C50 30 38 52 38 80 C38 108 50 130 71 135"/></g></svg>`;
+
 const logo = (light) => `
   <a class="logo${light ? ' logo--light' : ''}" href="${PAGES.home}" aria-label="Brew&Co, inicio">
-    <span class="logo__mark">X</span><span class="logo__word">Brew&amp;Co</span>
+    <span class="logo__mark">${LOGO_MARK}</span><span class="logo__word">Brew&amp;Co</span>
   </a>`;
 
 const components = {
@@ -130,8 +133,7 @@ const components = {
   cupPrint: () => `
     <svg class="hero__cup-print" width="392" height="560" viewBox="0 0 392 560" aria-hidden="true">
       <path id="cup-arc" d="M86 410Q196 432 306 410" fill="none"/>
-      <circle cx="196" cy="370" r="15" style="fill:var(--red)"/>
-      <text x="196" y="375.5" text-anchor="middle" font-size="15" fill="#fff">X</text>
+      <g transform="translate(200 340) scale(.62) translate(-80 -80)" fill="none" style="stroke:var(--red)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-18 80 80)"><path d="M81 36 C75 58 91 102 81 124"/><path d="M84 22 C108 22 122 40 120 62 C119 74 110 80 95 80"/><path d="M95 80 C114 80 124 98 120 114 C116 132 100 140 82 138"/><path d="M71 25 C50 30 38 52 38 80 C38 108 50 130 71 135"/></g></g>
       <text class="wordmark" text-anchor="middle" font-size="36" letter-spacing="-1.6" style="fill:var(--brown)"><textPath href="#cup-arc" startOffset="50%">BREW&amp;CO</textPath></text>
       <text x="196" y="448" text-anchor="middle" font-size="9" letter-spacing="2.6" style="fill:var(--brown)">ICED LATTE</text>
     </svg>`,
