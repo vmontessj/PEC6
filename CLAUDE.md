@@ -66,6 +66,8 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Registro de decisiones
 
+- 2026-11-11: fase 1 de armonía visual (sistema base): variables `--ink` (marrón, sustituye a todo el negro puro), `--base` (#f4f3f0, fondo común), `--gutter` (48 px, contenido de 1344 px), `--space-1/2/3` (32/64/96 px) y `--r-box`/`--r-ctrl` (10/6 px; fotos rectas). Todos los títulos en Bricolage gruesa (se acaban los títulos finos) con H2 a 64 px. Botones: rojo principal y blanco con contorno secundario (desaparecen los menta y verde). Plan pendiente: fase 2 ritmo del inicio, fase 3 cabeceras de página, fase 4 componentes, fase 5 legibilidad y contenido.
+
 - 2026-11-11: tienda sin pegatinas (tampoco en el pie; `FOOTER_STICKERS` sin entrada para `tienda.html`), fondo de productos gris claro #f4f3f0 en vez de azul y más aire: cabecera 72 px de relleno, márgenes laterales de 64 px y separación entre tarjetas de 32 × 48 px.
 
 - 2026-11-11: hero: el recorte verde pasa a ser un círculo opaco de 480 px detrás del vaso, la flecha se redibuja con curvas continuas y el logo vuelve al centro del vaso aunque la tarjeta lo tape en parte (decisión de la autora).

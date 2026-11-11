@@ -63,7 +63,7 @@ const components = {
           </div>
           <form class="news" onsubmit="return false">
             <p class="news__eyebrow">Get the good stuff</p>
-            <h3 class="news__title serifless">News, drops &amp; free coffee?</h3>
+            <h3 class="news__title display">News, drops &amp; free coffee?</h3>
             <div class="news__field">
               <input type="email" placeholder="Your email address" aria-label="Your email address">
               <button type="submit" aria-label="Enviar"><img src="${ICON}arrow-black-20.svg" alt="" width="20" height="20"></button>
@@ -156,7 +156,7 @@ const components = {
 
   vibe: () => `
     <section class="vibe">
-      <h2 class="vibe__title serifless">Our vibe.</h2>
+      <h2 class="vibe__title display">Our vibe.</h2>
       ${vibePieces()}
     </section>`,
 

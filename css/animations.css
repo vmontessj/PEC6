@@ -21,9 +21,9 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 9H14.25'/%3E%3Cpath d='M10.5 5.25L14.25 9L10.5 12.75'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 9H14.25'/%3E%3Cpath d='M10.5 5.25L14.25 9L10.5 12.75'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.btn:hover, .btn:focus-visible { background: #fff; border-color: var(--c); color: var(--c); translate: -2px -2px; filter: drop-shadow(5px 5px 0 #000); }
+.btn:hover, .btn:focus-visible { background: #fff; border-color: var(--c); color: var(--c); translate: -2px -2px; filter: drop-shadow(5px 5px 0 var(--ink)); }
 .btn:hover .btn__arrow { translate: 6px 0; }
-.btn:active { translate: 3px 3px; filter: drop-shadow(0 0 0 #000); }
+.btn:active { translate: 3px 3px; filter: drop-shadow(0 0 0 var(--ink)); }
 /* El botón blanco no tiene hover en Figma: se invierte */
 .btn--white:hover, .btn--white:focus-visible { background: var(--brown); border-color: var(--brown); color: #fff; }
 
@@ -90,7 +90,7 @@ a.logo:hover .logo__mark { rotate: 360deg; scale: 1.1; }
 
 /* --- Colecciones de botones pequeños (variantes de Figma) --- */
 .chip { transition: background-color .2s ease, border-color .2s ease, color .2s ease, translate .25s var(--spring); }
-.chip:not(.chip--on):hover { background: var(--mint); border-color: #000; color: #000; translate: 0 -3px; }
+.chip:not(.chip--on):hover { background: var(--mint); border-color: var(--ink); color: var(--ink); translate: 0 -3px; }
 .filters { transition: grid-template-rows .35s var(--smooth); }
 .toolbar__toggle { transition: background-color .2s ease, translate .25s var(--smooth); }
 .toolbar__toggle:hover { background: var(--green); translate: 0 -2px; }
@@ -99,7 +99,7 @@ a.logo:hover .logo__mark { rotate: 360deg; scale: 1.1; }
 .check { transition: background-color .2s ease, color .2s ease, translate .2s var(--smooth); }
 .check:hover { translate: 0 -2px; }
 .reward__use { transition: translate .25s var(--spring), filter .2s ease, background-color .2s ease, color .2s ease; }
-.reward__use:hover { background: #fff; color: var(--green); translate: -1px -1px; filter: drop-shadow(2.6px 2.6px 0 #000); }
+.reward__use:hover { background: #fff; color: var(--green); translate: -1px -1px; filter: drop-shadow(2.6px 2.6px 0 var(--ink)); }
 .side__item { transition: padding .28s var(--spring), background-color .2s ease; }
 .side__item:not(.side__item--on):hover { padding-left: 12px; background: rgba(149, 198, 230, .25); }
 .panel__link, .account__how, .filters__clear, .side__out { transition: color .2s ease; }
