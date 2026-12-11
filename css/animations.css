@@ -52,7 +52,7 @@ a.logo:hover .logo__mark { rotate: -10deg; }
 .card__fav.on { background: var(--red); }
 .card__fav.on img { filter: brightness(0) invert(1); }
 .card__add { transition: background-color .2s ease, scale .2s var(--smooth); }
-.card__add:hover { background: var(--red); }
+.card__add:hover { background: #a51d30; }
 .card__add:active { scale: .94; }
 .card__add-label { transition: max-width .5s var(--smooth), margin-left .5s var(--smooth), opacity .35s ease; }
 .card:hover .card__add-label, .card__add:focus-visible .card__add-label { max-width: 90px; margin-left: 8px; opacity: 1; }

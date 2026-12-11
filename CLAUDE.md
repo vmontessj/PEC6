@@ -65,6 +65,8 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Registro de decisiones
 
+- 2026-12-11: el botón "+ Añadir" de las tarjetas (café y bebidas) pasa a rojo siempre, a petición de la autora; al pasar el ratón se oscurece a #a51d30.
+
 - 2026-12-11: la versión de móvil (hero apilado, tarjetas a 2 columnas) entra ahora bajo 560 px y no bajo 768 px, a petición de la autora: como la página va a escala, una ventana de 760 px tiene sitio para unos 1100 px de contenido y el hero apilado quedaba con la tarjeta estirada y vacía. Entre 560 y 899 px se ve el hero con tarjeta y vaso lado a lado; bajo 700 px los pedidos de la cuenta van en formato compacto y la galería a 2 columnas; en móvil la tarjeta del hero no pasa de 460 px de ancho.
 
 - 2026-12-11: el diseño de escritorio se ve desde 900 px de ventana (antes 1024), a petición de la autora: con el escalado de Windows y el zoom del navegador su ventana completa mide menos de 1024 px y salía la versión de tableta. Ahora hay un solo cambio, en 900 px, el mismo punto en que el menú pasa a botón (antes había dos saltos). Arreglos: la decisión usa el ancho con barra de scroll, igual que el CSS, y la escala se recalcula al aparecer la barra (la cesta se salía 15 px por la derecha porque se dibuja después de cargar).
