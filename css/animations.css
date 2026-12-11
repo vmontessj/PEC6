@@ -99,7 +99,7 @@ a.logo:hover .logo__mark { rotate: 360deg; scale: 1.1; }
 .check { transition: background-color .2s ease, color .2s ease, translate .2s var(--smooth); }
 .check:hover { translate: 0 -2px; }
 .reward__use { transition: translate .25s var(--spring), filter .2s ease, background-color .2s ease, color .2s ease; }
-.reward__use:hover { background: #fff; color: var(--green); translate: -1px -1px; filter: drop-shadow(2.6px 2.6px 0 var(--ink)); }
+.reward__use:hover { background: #fff; color: var(--red); translate: -1px -1px; filter: drop-shadow(2.6px 2.6px 0 var(--ink)); }
 .side__item { transition: padding .28s var(--spring), background-color .2s ease; }
 .side__item:not(.side__item--on):hover { padding-left: 12px; background: rgba(149, 198, 230, .25); }
 .panel__link, .account__how, .filters__clear, .side__out { transition: color .2s ease; }
@@ -177,11 +177,12 @@ html.curtain-out::before { animation: curtain-off .24s cubic-bezier(.4, 0, .2, 1
 .fly { position: fixed; z-index: 900; display: grid; place-items: center; min-width: 38px; height: 26px; padding: 0 9px; background: var(--red); border: 2px solid #fff; border-radius: 100px; color: #fff; font: 900 12px/16px 'DM Sans', sans-serif; pointer-events: none; }
 
 /* Sellos de fidelidad */
-button.stamp--empty { cursor: pointer; transition: border-color .2s ease, color .2s ease, scale .25s var(--smooth); }
-button.stamp--empty:hover { border-color: var(--red); color: var(--red); scale: 1.04; }
-.stamp:not(.stamp--empty) { cursor: default; }
-.stamp--just { animation: stamp-press .34s cubic-bezier(.3, 0, .2, 1); }
-@keyframes stamp-press { 0% { scale: 1.7; opacity: 0; } 60% { scale: .95; opacity: 1; } 100% { scale: 1; } }
+/* Sellos que caen en cascada al aparecer la tarjeta (js/interactions.js) */
+html.anim .stamp--wait { opacity: 0; }
+.stamp--drop { animation: stamp-drop .42s cubic-bezier(.3, 0, .2, 1) var(--delay, 0s) both; }
+@keyframes stamp-drop { 0% { opacity: 0; scale: 1.8; translate: 0 -14px; } 55% { opacity: 1; scale: .92; translate: 0 0; } 78% { scale: 1.04; } 100% { scale: 1; } }
+.stamp--next { animation: stamp-next .9s ease-out var(--delay, 0s) both; }
+@keyframes stamp-next { 0%, 100% { scale: 1; } 40% { scale: 1.1; border-color: var(--red); color: var(--red); } }
 
 /* Filtros de Collabs */
 html.anim .art.reveal.done, .art { transition: opacity .35s ease, filter .35s ease; }

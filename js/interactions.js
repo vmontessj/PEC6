@@ -1,7 +1,7 @@
 /* ==========================================================================
    BREW&CO — interacciones
    1. Favoritos y cesta          4. Filtros de Collabs
-   2. Sellos de fidelidad        5. Polaroids que se pueden mover
+   2. Tarjeta de sellos        5. Polaroids que se pueden mover
    3. Filtros de la tienda
    ========================================================================== */
 (function () {
@@ -56,26 +56,69 @@
     }
   });
 
-  /* --- 2. Sellos de fidelidad: al hacer clic se estampa el siguiente --- */
-  const emptyStamps = document.querySelectorAll('.stamp--empty');
-  if (emptyStamps.length) {
-    const star = document.querySelector('.stamp img');
-    const total = document.querySelectorAll('.stamp').length;
-    const countText = document.querySelector('.loyalty__count');
-    const nextText = document.querySelector('.loyalty__next');
+  /* --- 2. Tarjeta de sellos ---
+     Los sellos no se pulsan: los da cada compra. Aquí se dibujan a partir de
+     data-stamps y, al aparecer la tarjeta, caen en cascada como un tampón. */
+  const stampsBox = document.querySelector('.stamps[data-stamps]');
+  if (stampsBox) {
+    const got = Number(stampsBox.dataset.stamps);
+    const total = Number(stampsBox.dataset.total);
+    const num = document.querySelector('.progress__num');
+    const fill = document.querySelector('.progress__fill');
+    const left = document.querySelector('[data-left]');
+    const tilts = [-8, 6, -4, 9, -6, 4, -9, 7, -3, 5];
 
-    emptyStamps.forEach(button => button.addEventListener('click', () => {
-      if (!button.classList.contains('stamp--empty')) return;
-      const next = document.querySelector('.stamp--empty');
-      next.classList.remove('stamp--empty');
-      next.classList.add('stamp--just');
-      next.textContent = '';
-      next.append(star.cloneNode());
+    const filled = [];
+    let next = null;
+    for (let i = 1; i <= total; i++) {
+      const stamp = document.createElement('div');
+      if (i <= got) {
+        stamp.className = 'stamp';
+        stamp.style.setProperty('--r', `${tilts[i - 1]}deg`);
+        stamp.innerHTML = '<img src="assets/icons/star-81.svg" alt="">';
+        filled.push(stamp);
+      } else {
+        stamp.className = 'stamp stamp--empty';
+        stamp.textContent = i;
+        if (!next) next = stamp;
+      }
+      stampsBox.append(stamp);
+    }
+    stampsBox.setAttribute('role', 'img');
+    stampsBox.setAttribute('aria-label', `${got} de ${total} sellos`);
 
-      const filled = document.querySelectorAll('.stamp:not(.stamp--empty)').length;
-      countText.textContent = `${filled}/${total} STAMPS`;
-      if (filled === total) nextText.textContent = 'Free drink unlocked!';
-    }));
+    const remaining = total - got;
+    left.textContent = remaining === 0
+      ? '¡Tu próxima bebida es gratis!'
+      : `Te ${remaining === 1 ? 'queda 1 sello' : `quedan ${remaining} sellos`} para tu bebida gratis`;
+
+    const show = count => {
+      num.textContent = count;
+      fill.style.width = `${count / total * 100}%`;
+    };
+
+    if (reduceMotion || !document.documentElement.classList.contains('anim')) {
+      show(got);
+    } else {
+      show(0);
+      filled.forEach(stamp => stamp.classList.add('stamp--wait'));
+      const step = 110;   // ms entre un sello y el siguiente
+      const start = 250;  // pequeña pausa antes del primero
+      const watcher = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        watcher.disconnect();
+        filled.forEach((stamp, i) => {
+          stamp.style.setProperty('--delay', `${start + i * step}ms`);
+          stamp.classList.replace('stamp--wait', 'stamp--drop');
+          setTimeout(() => show(i + 1), start + i * step + 220); // cuenta cuando el sello "golpea"
+        });
+        if (next) {
+          next.style.setProperty('--delay', `${start + got * step + 150}ms`);
+          next.classList.add('stamp--next');
+        }
+      }, { threshold: .5 });
+      watcher.observe(stampsBox);
+    }
   }
 
   /* --- 3. Filtros de la tienda --- */
