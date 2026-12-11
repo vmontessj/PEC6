@@ -79,9 +79,9 @@ const components = {
         </div>
       </div>
       <div class="footer__bottom">
-        <p>© 2026 BREW&amp;CO</p>
+        <p>© 2026 Brew&amp;Co</p>
         <div class="footer__legal"><a href="#">Privacidad</a><a href="#">Condiciones</a><a href="#">Cookies</a></div>
-        <p>HECHO CON CAFEÍNA</p>
+        <p>Hecho con cafeína</p>
       </div>
     </footer>`,
 
@@ -167,10 +167,9 @@ const inkFor = color => (['brown', 'red'].includes(color) ? '#fff' : 'var(--brow
 const fit = (text, width, max) => Math.min(max, width / (text.length * .58)).toFixed(1);
 
 const FOOTER_STICKERS = {
-  'index.html': { name: 'combo', x: 400, y: 62, rot: -7, color: 'mint', icon: 'cup', tag: 'OTRA TAZA', tagColor: 'red' },
-  'collabs.html': { name: 'burst', x: 430, y: 66, rot: -8, color: 'blue', line1: 'MENUDO', line2: 'GRANO' },
-  'cuenta.html': { name: 'flower', x: 440, y: 76, rot: 10, color: 'mint', lobes: '6', center: 'star' },
-  'about.html': { name: 'ticket', x: 395, y: 92, rot: -5, color: 'blue', top: 'PASE BREW', big: 'HASTA PRONTO', icon: 'sun' },
+  'index.html': { name: 'combo', x: 372, y: 70, rot: -7, color: 'mint', icon: 'cup', tag: 'OTRA TAZA', tagColor: 'red' },
+  'collabs.html': { name: 'burst', x: 372, y: 70, rot: -8, color: 'blue', line1: 'MENUDO', line2: 'GRANO' },
+  'cuenta.html': { name: 'flower', x: 372, y: 70, rot: 10, color: 'mint', lobes: '6', center: 'star' },
 };
 
 /* Pegatina del pie según la página; la tienda no lleva */
