@@ -9,7 +9,7 @@ const IMG = 'assets/img/';
 const arrow = (name = 'arrow-white-18') => `<img src="${ICON}${name}.svg" alt="" width="18" height="18">`;
 
 /* Enlaces de toda la web */
-const PAGES = { home: 'index.html', shop: 'tienda.html', collabs: 'collabs.html', about: 'about.html', account: 'cuenta.html', togo: 'para-llevar.html' };
+const PAGES = { home: 'index.html', shop: 'tienda.html', collabs: 'collabs.html', about: 'about.html', account: 'cuenta.html', togo: 'para-llevar.html', cart: 'cesta.html' };
 
 /* Logo: grano de café formado por las letras B y C (también en assets/icons/logo-bean.svg) */
 const LOGO_MARK = `<svg viewBox="10 10 140 140" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-18 80 80)"><path d="M81 36 C75 58 91 102 81 124"/><path d="M84 22 C108 22 122 40 120 62 C119 74 110 80 95 80"/><path d="M95 80 C114 80 124 98 120 114 C116 132 100 140 82 138"/><path d="M71 25 C50 30 38 52 38 80 C38 108 50 130 71 135"/></g></svg>`;
@@ -34,7 +34,7 @@ const components = {
         <div class="tools">
           <button class="tool" type="button" aria-label="Buscar"><img src="${ICON}search-20.svg" alt="" width="20" height="20"></button>
           <a class="tool" href="${PAGES.account}" aria-label="Mi cuenta"><img src="${ICON}user-20.svg" alt="" width="20" height="20"></a>
-          <button class="tool" type="button" aria-label="Cesta, 2 productos"><img src="${ICON}bag-20.svg" alt="" width="20" height="20"><span class="tool__badge">2</span></button>
+          <a class="tool" href="${PAGES.cart}" aria-label="Cesta"><img src="${ICON}bag-20.svg" alt="" width="20" height="20"><span class="tool__badge">2</span></a>
         </div>
       </div>
     </header>`,
@@ -362,6 +362,16 @@ const BANNER_TEXT = {
   mauve: ['#PRIMEROELCAFÉ', 'EXPRÉSATE CON UN EXPRESO', '#POSOSDEBUENROLLO', 'DESPIERTA, QUE HUELE A PLAN'],
 };
 
+/* Datos de una tarjeta para la cesta: nombre, foto, enlace, tipo, opciones por defecto y precio */
+function cartData(name, img, price, cat = '') {
+  const coffee = Boolean(COFFEES[slugOf(name)]);
+  const drink = DRINKS.find(d => d.name === name);
+  const options = coffee
+    ? [formatsFor(cat || 'Grano entero', price)[0][0], ...(['Grano entero', 'Molido', ''].includes(cat) ? [cat === 'Molido' ? 'V60 y filtro' : 'En grano'] : [])].join(' · ')
+    : `Normal${drink && NO_MILK.includes(drink.name) ? '' : ' · Entera'}`;
+  return `data-name="${name}" data-img="${img}" data-link="${productLink(name)}" data-kind="${coffee ? 'coffee' : 'drink'}" data-options="${options}" data-price="${Number(price)}"`;
+}
+
 /* --- Ayudantes --- */
 /* El recorte de Figma se pasa a porcentajes para que la foto se adapte al tamaño de la tarjeta.
    frame: medidas del marco de Figma sobre el que se definió el recorte */
@@ -370,7 +380,7 @@ function productCard({ img, l, t, w, h, isNew, cat = '', size = '', name, desc, 
   const pct = (value, base) => `${(value / base * 100).toFixed(3)}%`;
   const crop = `left:${pct(l, fw)};top:${pct(t, fh)};width:${pct(w, fw)};height:${pct(h, fh)}`;
   return `
-    <article class="card" data-cat="${cat}" data-size="${size}">
+    <article class="card" data-cat="${cat}" data-size="${size}" ${cartData(name, `${IMG}${img}.png`, price, cat)}>
       <a class="card__link" href="${productLink(name)}" aria-label="Ver ${name}"></a>
       <div class="card__media">
         <div class="card__frame"><img src="${IMG}${img}.png" alt="${name}" style="${crop}"></div>
@@ -510,7 +520,7 @@ function cupArt(d, i) {
 
 function drinkCard(d) {
   return `
-    <article class="card" data-type="${d.cat}">
+    <article class="card" data-type="${d.cat}" ${cartData(d.name, `${IMG}${d.photo}`, d.price)}>
       <a class="card__link" href="producto.html?b=${slugOf(d.name)}" aria-label="Ver ${d.name}"></a>
       <div class="card__media">
         <div class="card__frame"><img src="${IMG}${d.photo}" alt="${d.name}" style="left:0;top:0;width:100%;height:100%"></div>
@@ -617,7 +627,7 @@ function coffeePage(slug) {
   document.title = `${product.name} · Brew&Co`;
   return `
     <nav class="crumbs" aria-label="Estás aquí"><a href="${PAGES.shop}">Café</a><span aria-hidden="true">/</span><span>${cat}</span><span aria-hidden="true">/</span><span aria-current="page">${product.name}</span></nav>
-    <section class="product">
+    <section class="product" data-name="${product.name}" data-img="${IMG}${product.img}.png" data-link="producto.html?c=${slugOf(product.name)}" data-kind="coffee">
       <div class="product__photo">
         <img src="${IMG}${product.img}.png" alt="${product.name}">
         ${product.isNew ? '<span class="card__new">NUEVO</span>' : ''}
@@ -674,7 +684,7 @@ function drinkPage(d) {
   document.title = `${d.name} · Brew&Co`;
   return `
     <nav class="crumbs" aria-label="Estás aquí"><a href="${PAGES.togo}">Para llevar</a><span aria-hidden="true">/</span><span>${DRINK_TYPES[d.cat]}</span><span aria-hidden="true">/</span><span aria-current="page">${d.name}</span></nav>
-    <section class="product">
+    <section class="product" data-name="${d.name}" data-img="${IMG}${d.photo}" data-link="producto.html?b=${slugOf(d.name)}" data-kind="drink">
       ${d.photo ? `<div class="product__photo"><img src="${IMG}${d.photo}" alt="${d.name}"></div>` : `<div class="product__photo product__photo--art" style="background:var(--${d.bg})">${cupArt(d, `page-${index}`)}</div>`}
       <div class="product__buy">
         <header class="product__head">

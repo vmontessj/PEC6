@@ -207,3 +207,9 @@ html.anim .polaroid.polaroid--held.reveal, html.anim .polaroid.polaroid--held.re
 .product__photo--art:hover svg { rotate: -3deg; }
 .pairs { transition: box-shadow .3s ease; }
 .pairs:hover { box-shadow: 0 0 0 1.6px var(--ink); }
+
+/* --- Cesta --- */
+.cart-item__remove { transition: background-color .25s ease, color .25s ease; }
+.cart-item__remove:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.cart-item__img img { transition: scale 1.2s cubic-bezier(.25, .1, .25, 1); }
+.cart-item:hover .cart-item__img img { scale: 1.05; }

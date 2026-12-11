@@ -9,18 +9,47 @@
   const pageZoom = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
   const limit = (value, max) => Math.min(max, Math.max(-max, value));
 
-  /* --- 1. Favoritos y cesta --- */
+  /* --- 1. Favoritos y cesta ---
+     La cesta se guarda en el navegador (localStorage) para que se mantenga al cambiar de página.
+     Cada línea: { id, name, img, link, kind: coffee | drink, options, price (unidad), qty } */
   const badge = document.querySelector('.tool__badge');
+  const CART_KEY = 'brewco-cart';
+  const euro = n => `${n.toFixed(2).replace('.', ',')} €`;
+  let cart = null;
+  try { cart = JSON.parse(localStorage.getItem(CART_KEY)); } catch (error) { /* sin almacenamiento: cesta de ejemplo */ }
+  if (!Array.isArray(cart)) {
+    // Primera visita: la cesta empieza con dos productos de ejemplo, como el "2" del icono
+    cart = [
+      { id: 'maji-kenya|250 g · En grano', name: 'Maji Kenya', img: 'assets/img/shop-maji.png', link: 'producto.html?c=maji-kenya', kind: 'coffee', options: '250 g · En grano', price: 18.5, qty: 1 },
+      { id: 'iced-caramel-latte|Normal · Avena', name: 'Iced Caramel Latte', img: 'assets/img/drink-card-iced-caramel.jpg', link: 'producto.html?b=iced-caramel-latte', kind: 'drink', options: 'Normal · Avena', price: 5.8, qty: 1 },
+    ];
+  }
+  const saveCart = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (error) { /* se pierde al recargar */ } };
+  const cartCount = () => cart.reduce((sum, item) => sum + item.qty, 0);
+  const showCount = () => {
+    if (!badge) return;
+    badge.textContent = cartCount();
+    badge.hidden = cartCount() === 0;
+    badge.parentElement.setAttribute('aria-label', `Cesta, ${cartCount()} productos`);
+  };
+  showCount();
 
-  function addToBag(count = 1) {
-    badge.textContent = Number(badge.textContent) + count;
+  function addToCart(item, count) {
+    const line = cart.find(other => other.id === item.id);
+    if (line) line.qty += count;
+    else cart.push({ ...item, qty: count });
+    saveCart();
+  }
+
+  function bumpBadge() {
+    showCount();
     badge.classList.remove('bump');
     void badge.offsetWidth; // reinicia la animación
     badge.classList.add('bump');
   }
 
-  // Un "+1" sale del botón y vuela hasta el icono de la cesta
-  function flyToBag(button) {
+  // Un "+N" sale del botón y vuela hasta el icono de la cesta
+  function flyToBag(button, count) {
     const from = button.getBoundingClientRect();
     const to = badge.getBoundingClientRect();
     const x = from.left + from.width / 2;
@@ -30,7 +59,6 @@
 
     const tag = document.createElement('span');
     tag.className = 'fly';
-    const count = Number(button.dataset.qty || 1);
     tag.textContent = `+${count}`;
     tag.style.left = `${x}px`;
     tag.style.top = `${y}px`;
@@ -42,8 +70,22 @@
       { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.5)`, opacity: .5 },
     ], { duration: 620, easing: 'cubic-bezier(.4, 0, .2, 1)' }).finished.then(() => {
       tag.remove();
-      addToBag(count);
+      bumpBadge();
     });
+  }
+
+  // Qué se añade: desde una tarjeta (sus data-) o desde la ficha (con las opciones elegidas)
+  function itemFrom(button) {
+    const page = button.closest('.product');
+    if (page) {
+      const picked = [...page.querySelectorAll('.choice.is-on')].map(c => c.firstChild.textContent.trim());
+      const grind = page.querySelector('.product__grind select');
+      const options = [...picked, ...(grind ? [grind.value] : [])].join(' · ');
+      return { id: `${page.dataset.link}|${options}`, name: page.dataset.name, img: page.dataset.img, link: page.dataset.link, kind: page.dataset.kind, options, price: Number(button.dataset.unit) };
+    }
+    const card = button.closest('.card');
+    const { name, img, link, kind, options, price } = card.dataset;
+    return { id: `${link}|${options}`, name, img, link, kind, options, price: Number(price) };
   }
 
   document.addEventListener('click', event => {
@@ -52,10 +94,126 @@
 
     const add = event.target.closest('.card__add, .product__add');
     if (add && badge) {
-      if (reduceMotion) addToBag(Number(add.dataset.qty || 1));
-      else flyToBag(add);
+      const count = Number(add.dataset.qty || 1);
+      addToCart(itemFrom(add), count);
+      if (reduceMotion) bumpBadge();
+      else flyToBag(add, count);
     }
   });
+
+  /* --- 1b. Página de la cesta --- */
+  const cartRoot = document.getElementById('cart');
+  if (cartRoot) {
+    const FREE_SHIPPING = 30;
+    const SHIPPING = 3.9;
+    let discount = 0;
+    let message = '';
+
+    const row = item => `
+      <article class="cart-item">
+        <a class="cart-item__img" href="${item.link}"><img src="${item.img}" alt=""></a>
+        <div class="cart-item__info">
+          <a class="cart-item__name" href="${item.link}">${item.name}</a>
+          <p class="cart-item__opts">${item.options}</p>
+          <p class="cart-item__unit">${euro(item.price)} / ud.</p>
+        </div>
+        <div class="product__qty" role="group" aria-label="Cantidad de ${item.name}">
+          <button type="button" data-act="-1" data-id="${item.id}" aria-label="Quitar uno">−</button><output>${item.qty}</output><button type="button" data-act="1" data-id="${item.id}" aria-label="Añadir uno">+</button>
+        </div>
+        <p class="cart-item__total">${euro(item.price * item.qty)}</p>
+        <button class="cart-item__remove" type="button" data-act="remove" data-id="${item.id}" aria-label="Quitar ${item.name} de la cesta">×</button>
+      </article>`;
+
+    const group = (title, note, items) => items.length ? `
+      <section class="cart-group">
+        <header class="cart-group__head"><h2 class="cart-group__title display">${title}</h2><p>${note}</p></header>
+        ${items.map(row).join('')}
+      </section>` : '';
+
+    function render() {
+      const drinks = cart.filter(item => item.kind === 'drink');
+      const coffees = cart.filter(item => item.kind !== 'drink');
+      const sum = list => list.reduce((total, item) => total + item.price * item.qty, 0);
+      const subtotal = sum(cart);
+      const coffeeTotal = sum(coffees);
+      const shipping = coffees.length && coffeeTotal < FREE_SHIPPING ? SHIPPING : 0;
+      const off = subtotal * discount;
+      const total = subtotal - off + shipping;
+      const stamps = drinks.reduce((n, item) => n + item.qty, 0);
+      const missing = FREE_SHIPPING - coffeeTotal;
+      const units = cartCount();
+
+      if (!cart.length) {
+        cartRoot.innerHTML = `
+          <div class="cart-head"><p class="eyebrow">Tu pedido</p><h1 class="cart-title display">Tu cesta</h1></div>
+          <div class="cart-empty">
+            <p class="cart-empty__title display">Tu cesta está vacía</p>
+            <p>Llénala de buen café para casa o pide algo para llevar.</p>
+            <div class="cart-empty__actions">
+              <a class="btn btn--red" href="tienda.html">Ver cafés <span class="btn__arrow"></span></a>
+              <a class="btn btn--white" href="para-llevar.html">Pedir para llevar <span class="btn__arrow"></span></a>
+            </div>
+          </div>`;
+        return;
+      }
+
+      cartRoot.innerHTML = `
+        <div class="cart-head">
+          <p class="eyebrow">Tu pedido</p>
+          <h1 class="cart-title display">Tu cesta</h1>
+          <p class="cart-count">${units} ${units === 1 ? 'producto' : 'productos'}</p>
+        </div>
+        <div class="cart-layout">
+          <div class="cart-lists">
+            ${group('Para llevar', 'Recogida en Brew&amp;Co Centro · Lo antes posible (10 min)', drinks)}
+            ${group('Envío a casa', 'Tostamos esta semana y enviamos en 24–48 h', coffees)}
+          </div>
+          <aside class="cart-summary" aria-label="Resumen del pedido">
+            <h2 class="cart-summary__title display">Resumen</h2>
+            ${coffees.length ? `
+            <div class="cart-free">
+              <p>${missing > 0 ? `Te faltan <b>${euro(missing)}</b> en café para el envío gratis` : '<b>¡Tienes envío gratis!</b>'}</p>
+              <div class="progress__bar" aria-hidden="true"><div class="progress__fill" style="width:${Math.min(100, coffeeTotal / FREE_SHIPPING * 100)}%"></div></div>
+            </div>` : ''}
+            <dl class="cart-sums">
+              <dt>Subtotal</dt><dd>${euro(subtotal)}</dd>
+              ${discount ? `<dt>Descuento PRIMERCAFE</dt><dd>−${euro(off)}</dd>` : ''}
+              ${coffees.length ? `<dt>Envío</dt><dd>${shipping ? euro(shipping) : 'Gratis'}</dd>` : ''}
+              ${drinks.length ? '<dt>Recogida en tienda</dt><dd>Gratis</dd>' : ''}
+              <dt class="cart-sums__total">Total</dt><dd class="cart-sums__total">${euro(total)}</dd>
+            </dl>
+            ${stamps ? `<p class="cart-stamps">★ Con este pedido sumas <b>${stamps} ${stamps === 1 ? 'sello' : 'sellos'}</b> en tu tarjeta</p>` : ''}
+            <form class="cart-code" data-act="code">
+              <input type="text" placeholder="Código de descuento" aria-label="Código de descuento">
+              <button class="btn btn--white" type="submit">Aplicar</button>
+            </form>
+            <button class="btn btn--red cart-pay" type="button" data-act="pay">Finalizar compra <span class="btn__arrow"></span></button>
+            ${message ? `<p class="cart-msg" role="status">${message}</p>` : ''}
+            <p class="cart-safe">Pago seguro · Tarjeta, Bizum o PayPal</p>
+          </aside>
+        </div>`;
+    }
+
+    cartRoot.addEventListener('click', event => {
+      const button = event.target.closest('[data-act]');
+      if (!button || button.tagName === 'FORM') return;
+      const line = cart.find(item => item.id === button.dataset.id);
+      if (button.dataset.act === 'remove') cart = cart.filter(item => item !== line);
+      else if (button.dataset.act === 'pay') message = 'Esto es una demo: el pago no está activo.';
+      else if (line) line.qty = Math.max(1, Math.min(10, line.qty + Number(button.dataset.act)));
+      saveCart();
+      showCount();
+      render();
+    });
+    cartRoot.addEventListener('submit', event => {
+      event.preventDefault();
+      const code = event.target.querySelector('input').value.trim().toUpperCase();
+      discount = code === 'PRIMERCAFE' ? .1 : 0;
+      message = code === 'PRIMERCAFE' ? 'Código aplicado: 10 % de descuento en tu primer pedido.' : 'Ese código no existe. Prueba con PRIMERCAFE.';
+      render();
+    });
+    render();
+  }
 
   /* --- 2. Tarjeta de sellos ---
      Los sellos no se pulsan: los da cada compra. Aquí se dibujan a partir de
@@ -140,7 +298,6 @@
     const price = product.querySelector('.product__price');
     const qtyOut = product.querySelector('.product__qty output');
     const addButton = product.querySelector('.product__add');
-    const euro = n => `${n.toFixed(2).replace('.', ',')} €`;
     let qty = 1;
     const update = () => {
       const picked = [...product.querySelectorAll('.choice.is-on')];
@@ -150,6 +307,7 @@
       price.textContent = euro(unit * qty);
       qtyOut.textContent = qty;
       addButton.dataset.qty = qty;
+      addButton.dataset.unit = unit;
     };
     product.querySelectorAll('.choices').forEach(group => {
       const options = group.querySelectorAll('.choice');
@@ -167,6 +325,7 @@
       qty = Math.min(10, Math.max(1, qty + Number(step.dataset.step)));
       update();
     }));
+    update();
   }
 
   /* --- 3. Filtros de la tienda --- */

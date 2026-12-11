@@ -12,6 +12,7 @@
     'collabs.html': '#95c6e6',
     'about.html': '#c0d47f',
     'cuenta.html': '#8ad0bb',
+    'cesta.html': '#c7243a',
     'para-llevar.html': '#c0d47f',
   };
   const root = document.documentElement;

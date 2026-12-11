@@ -66,6 +66,8 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Registro de decisiones
 
+- 2026-12-11: página de cesta completa (`cesta.html`, a petición de la autora en vez de un panel lateral). La cesta se guarda en `localStorage` (`brewco-cart`) y empieza con dos productos de ejemplo; el icono de la cabecera es un enlace a la cesta y su número es el total real. Las tarjetas (`cartData()` en `js/components.js`) y las fichas (`data-` en `.product`) llevan nombre, foto, enlace, tipo, opciones y precio; desde la ficha se guardan las opciones elegidas. La página agrupa "Para llevar" (recogida) y "Envío a casa" (cafés), con cantidad, quitar, subtotal, envío 3,90 € o gratis desde 30 € en café con barra de progreso, recogida gratis, sellos que se suman, código PRIMERCAFE (10 %) y "Finalizar compra" como demo; con la cesta vacía muestra enlaces a Café y Para llevar.
+
 - 2026-12-11: las tarjetas de bebida usan el mismo diseño que las de café (`.card`: foto a sangre, favorito, "+" que se despliega en "Añadir", etiqueta de tipo, nombre y precio en una línea), a petición de la autora. El tamaño se elige en la ficha, no en la tarjeta. Los filtros de Para llevar usan `data-type`. Fuera los estilos `.drink*` antiguos.
 
 - 2026-12-11: fotos de bebidas normalizadas en `assets/img/drink-card-*.jpg` (600 × 750, fondo blanco puro, vaso centrado, de la misma altura y apoyado en la misma línea), generadas desde las originales con un script de la IA que mide el vaso de cada foto a mano. Las originales se conservan (las `product-*` siguen usándose en las tarjetas del inicio).
