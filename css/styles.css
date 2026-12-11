@@ -48,7 +48,7 @@ h1, h2, h3 { font: inherit; }
 .eyebrow { font-weight: 900; font-size: 11px; line-height: 10px; letter-spacing: 1.8px; text-transform: uppercase; white-space: nowrap; }
 
 /* --- Cabecera --- */
-.header { height: 78px; position: sticky; top: 0; z-index: 800; background: rgba(254, 254, 252, .9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(84, 57, 40, .14); }
+.header { height: 78px; position: sticky; top: 0; z-index: 800; background: var(--base); border-bottom: 1px solid rgba(84, 57, 40, .14); }
 .header__inner { display: grid; grid-template-columns: 224px 896px 224px; height: 77.2px; width: 1344px; margin: 0 auto; }
 
 .logo { display: flex; align-items: center; gap: 12px; }

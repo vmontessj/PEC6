@@ -65,6 +65,8 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Registro de decisiones
 
+- 2026-12-11: cabecera fija con fondo sólido (`--base`) en vez de translúcida con desenfoque, a petición de la autora: al pasar sobre las cabeceras de color (rojo en la tienda, azul en Colaboraciones…) se teñía de rosa o del color de debajo.
+
 - 2026-12-11: el botón "+ Añadir" de las tarjetas (café y bebidas) pasa a rojo siempre, a petición de la autora; al pasar el ratón se oscurece a #a51d30.
 
 - 2026-12-11: la versión de móvil (hero apilado, tarjetas a 2 columnas) entra ahora bajo 560 px y no bajo 768 px, a petición de la autora: como la página va a escala, una ventana de 760 px tiene sitio para unos 1100 px de contenido y el hero apilado quedaba con la tarjeta estirada y vacía. Entre 560 y 899 px se ve el hero con tarjeta y vaso lado a lado; bajo 700 px los pedidos de la cuenta van en formato compacto y la galería a 2 columnas; en móvil la tarjeta del hero no pasa de 460 px de ancho.
