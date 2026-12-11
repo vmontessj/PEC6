@@ -19,7 +19,8 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 9H14.25'/%3E%3Cpath d='M10.5 5.25L14.25 9L10.5 12.75'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 9H14.25'/%3E%3Cpath d='M10.5 5.25L14.25 9L10.5 12.75'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.btn:hover, .btn:focus-visible { background: #fff; border-color: var(--c); color: var(--c); translate: -2px -2px; filter: drop-shadow(5px 5px 0 var(--ink)); }
+.btn:hover, .btn:focus-visible { background: #fff; border-color: var(--c); color: var(--c); }
+.btn--red:hover, .btn--red:focus-visible { translate: -2px -2px; filter: drop-shadow(5px 5px 0 var(--ink)); }
 .btn:hover .btn__arrow { translate: 6px 0; }
 .btn:active { translate: 3px 3px; filter: drop-shadow(0 0 0 var(--ink)); }
 /* El botón blanco no tiene hover en Figma: se invierte */
@@ -70,8 +71,6 @@ a.logo:hover .logo__mark { rotate: -10deg; }
 .hero__card { transition: background-color .3s ease, border-color .3s ease, filter .3s ease; }
 .hero__card .eyebrow, .hero__title, .hero__text { transition: color .3s ease; }
 .hero__badge { transition: border-color .3s ease, color .3s ease, box-shadow .3s ease; }
-.hero__flower { transition: border-color .3s ease; }
-.hero__flower::after { transition: background-color .3s ease; }
 .hero__cta { gap: 10px; }
 .hero__more { background: #fff; border-color: #fff; color: var(--brown); opacity: 0; visibility: hidden; scale: .8; transition: opacity .25s ease, scale .35s var(--spring), visibility .25s, background-color .2s ease, color .2s ease, border-color .2s ease, translate .28s var(--spring), filter .2s ease; }
 
@@ -80,8 +79,6 @@ a.logo:hover .logo__mark { rotate: -10deg; }
 .hero__card:hover .hero__title, .hero__card:focus-within .hero__title,
 .hero__card:hover .hero__text, .hero__card:focus-within .hero__text { color: #fff; }
 .hero__card:hover .hero__badge, .hero__card:focus-within .hero__badge { border-color: var(--brown); color: var(--brown); box-shadow: 5px 5px 0 var(--brown); }
-.hero__card:hover .hero__flower, .hero__card:focus-within .hero__flower { border-color: var(--brown); }
-.hero__card:hover .hero__flower::after, .hero__card:focus-within .hero__flower::after { background: var(--brown); }
 .hero__card:hover .hero__more, .hero__card:focus-within .hero__more { opacity: 1; visibility: visible; scale: 1; }
 .hero__more:hover, .hero__more:focus-visible { background: var(--mint); border-color: #fff; color: var(--brown); }
 
@@ -113,7 +110,7 @@ a.logo:hover .logo__mark { rotate: -10deg; }
    ========================================================================== */
 .marquee__band--red, .marquee__band--mauve { --a: -1.1deg; }
 .marquee__band--green { --a: 1.1deg; }
-html.anim .marquee__track { width: max-content; animation: marquee 56s linear infinite; }
+html.anim .marquee__track { width: max-content; animation: marquee 80s linear infinite; }
 html.anim .marquee__band--green .marquee__track { animation-direction: reverse; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -138,8 +135,6 @@ html.anim .hero__shape { transform-origin: center; animation: blob-in .9s var(--
 html.anim .hero__cup { animation: cup-in .9s var(--smooth) both .35s; }
 html.anim .hero__cup-float { animation: cup-float 6s ease-in-out infinite 1.3s; }
 html.anim .hero__badge { animation: badge-swing 2.6s ease-in-out infinite; }
-html.anim .hero__flower { animation: spin 9s linear infinite; }
-html.anim .hero__card:hover .hero__flower { animation-duration: 2.5s; }
 html.anim .highlight__sticker span { animation: sticker-rock 2.2s ease-in-out infinite; }
 html.anim .highlight:hover .highlight__sticker span { animation-duration: .5s; }
 html.anim .art__play::after { content: ''; position: absolute; inset: -1.6px; border-radius: 50%; border: 2px solid var(--red); animation: ping 2s ease-out infinite; }

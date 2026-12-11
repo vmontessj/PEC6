@@ -146,24 +146,6 @@ const components = {
       <text x="196" y="448" text-anchor="middle" font-size="9" letter-spacing="2.6" style="fill:var(--brown)">ICED LATTE</text>
     </svg>`,
 
-  /* Trazos blancos: una flecha que va de la tarjeta al vaso, destellos y líneas de movimiento */
-  heroDoodles: () => {
-    const sparkle = (x, y, r, fill) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" style="fill:${fill}"/>`;
-    return `
-    <div class="hero__doodles" aria-hidden="true">
-      <svg width="1440" height="690" viewBox="0 0 1440 690" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M600 116C632 64 704 44 738 76C760 98 742 128 716 116C690 104 704 62 752 52C800 42 846 64 866 112"/>
-        <path d="M850.8 102.4L866 112L869.9 94.4"/>
-        <path d="M1180 296L1216 284M1182 324L1222 324M1180 352L1216 364"/>
-        <g stroke="none">
-          ${sparkle(1214, 132, 26, '#fff')}
-          ${sparkle(1190, 520, 16, 'var(--red)')}
-          ${sparkle(708, 596, 18, '#fff')}
-        </g>
-      </svg>
-    </div>`;
-  },
-
   vibe: () => `
     <section class="vibe">
       <h2 class="vibe__title display">Nuestro rollo.</h2>
