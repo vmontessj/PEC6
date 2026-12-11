@@ -50,13 +50,12 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 - `js/interactions.js`: favoritos, cesta, sellos, filtros y polaroids. `js/curtain.js`: cortina de color entre páginas, se carga en el `<head>`.
 - `assets/icons` y `assets/img`: recursos con nombres legibles.
 - Ver la web: configuración `web` de `.claude/launch.json`, en http://localhost:8420. Abrir los HTML con doble clic también debería funcionar.
-- `js/components.js` escala el lienzo de 1440 px al ancho de la ventana con `zoom`. Aún no hay versión móvil propia.
+- Web adaptable: desde 900 px de ventana `js/components.js` escala el lienzo de 1440 px con `zoom` (--z) y se ve el diseño de escritorio; por debajo (tabletas y móviles) la página es fluida, con escala de 0,625 a 0,9 sin saltos, y `css/responsive.css` recoloca cada sección (cortes en 899, 699, 559 y 399 px: como la página va a escala 0,6–0,9, la versión de móvil solo entra bajo 560 px). La escala se recalcula también cuando aparece la barra de scroll (`ResizeObserver`). Bajo 900 px el menú es un botón desplegable.
 - No hay sección de merch (se quitó del menú el 2026-12-11). Las bebidas se piden en `para-llevar.html`; la tienda solo vende café.
 
 ## Pendiente de decidir
 
 - Tecnología: si hay alguna obligatoria o se elige libremente.
-- Si tiene que verse bien en móvil.
 
 ## Memoria académica
 
@@ -65,6 +64,18 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 - Solo se escriben hechos reales del proyecto. Las conclusiones personales las aporta la autora.
 
 ## Registro de decisiones
+
+- 2026-12-11: la versión de móvil (hero apilado, tarjetas a 2 columnas) entra ahora bajo 560 px y no bajo 768 px, a petición de la autora: como la página va a escala, una ventana de 760 px tiene sitio para unos 1100 px de contenido y el hero apilado quedaba con la tarjeta estirada y vacía. Entre 560 y 899 px se ve el hero con tarjeta y vaso lado a lado; bajo 700 px los pedidos de la cuenta van en formato compacto y la galería a 2 columnas; en móvil la tarjeta del hero no pasa de 460 px de ancho.
+
+- 2026-12-11: el diseño de escritorio se ve desde 900 px de ventana (antes 1024), a petición de la autora: con el escalado de Windows y el zoom del navegador su ventana completa mide menos de 1024 px y salía la versión de tableta. Ahora hay un solo cambio, en 900 px, el mismo punto en que el menú pasa a botón (antes había dos saltos). Arreglos: la decisión usa el ancho con barra de scroll, igual que el CSS, y la escala se recalcula al aparecer la barra (la cesta se salía 15 px por la derecha porque se dibuja después de cargar).
+
+- 2026-12-11: el diseño de escritorio vuelve a verse desde 1024 px (a petición de la autora: en su portátil a pantalla completa, con el escalado de Windows, la ventana mide menos de 1200 px y salía la versión de tableta). Por debajo de 1024 px sigue la versión fluida, con escala continua (0,71 en 1024 px, 0,83 en 768 px y 0,9 en móvil).
+
+- 2026-12-11: márgenes cuidados en la web adaptable (a petición de la autora): todo el contenido respeta el mismo margen lateral (`--gutter`) y se alinea con el logo. En Nosotros los bloques de historia y visita ya no se encogen centrados (ocupan todo el ancho, y las polaroids van de dos en dos en tableta), y la foto de la cabecera se centra con sitio para sus etiquetas y destellos, que ya no se cortan en el borde. Comprobado de 320 a 1180 px en las diez páginas: nada roza ni se sale del borde salvo los banners, que van a sangre a propósito.
+
+- 2026-12-11: escala continua en todos los anchos (a petición de la autora, el contenido se veía demasiado grande al estrechar la ventana). Antes, por debajo de 1200 px la página pasaba de golpe de escala 0,83 a 1 y todo crecía; ahora `pageScale()` mantiene 0,83 hasta 768 px y sube poco a poco hasta 0,9 en móvil (480 px o menos), así nada da saltos. La ficha de producto en anchos medios usa foto cuadrada y columnas 5:6 para que la foto no domine. Probadas las diez páginas de 320 a 1200 px sin desbordes.
+
+- 2026-12-11: web totalmente adaptable (a petición de la autora, en vez de una versión móvil aparte). Desde 1200 px se mantiene el diseño de escritorio escalado; por debajo, `css/responsive.css` (enlazado en todas las páginas) lo vuelve fluido: menú en botón desplegable bajo 900 px, hero con el vaso arriba y la tarjeta debajo en móvil, tarjetas a 3 y 2 columnas, galería de collabs a 3, 2 y 1 columnas, destacados, historia, polaroids, cronología y visita de Nosotros en columna, cuenta con el menú lateral como fila de pastillas y carnés apilados, ficha, cesta y legal a una columna. Las pegatinas se ocultan fuera del escritorio (están colocadas con coordenadas de 1440 px). La física de "Nuestro rollo" mide la sección y encoge las cápsulas en pantallas estrechas. Probado de 320 a 1440 px sin desbordes.
 
 - 2026-12-11: cerrar huecos (bloque 1 del plan de mejoras). Buscador de la cabecera: la lupa (o la tecla "/") abre un `<dialog>` que busca en vivo en cafés (`SHOP_PRODUCTS`), bebidas (`DRINKS`) y páginas, sin tildes ni mayúsculas; Enter abre el primer resultado. Favoritos guardados en `localStorage` (`brewco-favs`, por nombre) en tarjetas y fichas, y listados en "Tus favoritos" de la cuenta con las mismas tarjetas. Cuenta: el menú lateral lleva a cada bloque, "Cómo funciona" despliega las reglas de los sellos y "Cerrar sesión" vuelve al inicio. Nueva `legal.html` (privacidad, condiciones y cookies, con aviso de que la marca es ficticia) enlazada desde el pie; "Hagamos algo" de Colaboraciones abre el correo. Nueva `404.html` ("Se nos ha caído el café"); el servidor local `.claude/serve.ps1` la sirve cuando una página no existe, igual que haría GitHub Pages.
 

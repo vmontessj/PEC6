@@ -9,6 +9,21 @@
   const pageZoom = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
   const limit = (value, max) => Math.min(max, Math.max(-max, value));
 
+  /* --- 00. Menú desplegable en pantallas estrechas --- */
+  const menuToggle = document.querySelector('.menu-toggle');
+  const header = document.querySelector('.header');
+  if (menuToggle && header) {
+    const setMenu = open => {
+      header.classList.toggle('is-open', open);
+      menuToggle.setAttribute('aria-expanded', open);
+      menuToggle.setAttribute('aria-label', open ? 'Cerrar el menú' : 'Abrir el menú');
+    };
+    menuToggle.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
+    header.querySelectorAll('.nav__link').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
+    addEventListener('resize', () => { if (innerWidth >= 900) setMenu(false); });
+  }
+
   /* --- 0. Buscador de la cabecera ---
      Busca en los cafés, las bebidas y las páginas mientras escribes. Se abre con la lupa o con la tecla "/". */
   const searchButton = document.querySelector('.tool[aria-label="Buscar"]');

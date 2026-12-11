@@ -27,11 +27,12 @@ const components = {
     <header class="header">
       <div class="header__inner">
         ${logo()}
-        <nav class="nav" aria-label="Principal">
+        <nav class="nav" id="nav" aria-label="Principal">
           ${[['Café', PAGES.shop], ['Para llevar', PAGES.togo], ['Colaboraciones', PAGES.collabs], ['Nosotros', PAGES.about]]
             .map(([t, h]) => `<a class="nav__link" href="${h}">${t}<span class="nav__line"></span></a>`).join('')}
         </nav>
         <div class="tools">
+          <button class="tool menu-toggle" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="nav"><span class="menu-toggle__bars" aria-hidden="true"></span></button>
           <button class="tool" type="button" aria-label="Buscar"><img src="${ICON}search-20.svg" alt="" width="20" height="20"></button>
           <a class="tool" href="${PAGES.account}" aria-label="Mi cuenta"><img src="${ICON}user-20.svg" alt="" width="20" height="20"></a>
           <a class="tool" href="${PAGES.cart}" aria-label="Cesta"><img src="${ICON}bag-20.svg" alt="" width="20" height="20"><span class="tool__badge">2</span></a>
@@ -701,9 +702,26 @@ document.querySelectorAll('[data-c]').forEach(el => {
   el.outerHTML = components[el.dataset.c](el.dataset);
 });
 
-/* --- Ajusta el lienzo de 1440 px al ancho de la ventana --- */
+/* --- Ajusta la página al ancho de la ventana ---
+   Desde 900 px (cualquier ventana de ordenador, aunque Windows o el navegador amplíen la página)
+   el lienzo de 1440 px se escala entero (--z = ancho / 1440), con el diseño de escritorio tal cual.
+   Por debajo (tabletas y móviles), la página es fluida (css/responsive.css recoloca cada sección)
+   y sigue a escala sin saltos: de 0,625 en 900 px sube poco a poco hasta 0,9 en 480 px.
+   --vw guarda el ancho de la ventana. */
+function pageScale(width, windowWidth = width) {
+  const desk = 900 / 1440, phone = .9;
+  // La decisión usa el ancho de la ventana con la barra de scroll (igual que las reglas @media);
+  // la escala, el ancho útil sin ella, para que el lienzo quepa justo.
+  if (windowWidth >= 900) return width / 1440;
+  if (width >= 480) return desk + (900 - width) / 420 * (phone - desk);
+  return phone;
+}
 function fitPage() {
-  document.documentElement.style.setProperty('--z', document.documentElement.clientWidth / 1440);
+  const width = document.documentElement.clientWidth;
+  document.documentElement.style.setProperty('--z', pageScale(width, innerWidth));
+  document.documentElement.style.setProperty('--vw', width);
 }
 fitPage();
 addEventListener('resize', fitPage);
+// También al aparecer la barra de scroll cuando la página crece después de cargar (por ejemplo, la cesta)
+if ('ResizeObserver' in window) new ResizeObserver(fitPage).observe(document.documentElement);

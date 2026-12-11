@@ -110,17 +110,30 @@ if (canAnimate) {
 
 function startVibe(section) {
   const { Engine, Bodies, Body, Composite, Constraint } = Matter;
-  const W = 1440, H = 520; // medidas de la sección "Our vibe"
+  // Mundo de la física: 1440 × 520 en escritorio. En pantallas estrechas se ensancha la sección
+  // a escala (s) para que las cápsulas quepan y se dibujan más pequeñas en la misma proporción.
+  let W = 1440, H = 520, s = 1;
+  const measure = () => {
+    const fluid = innerWidth < 900;
+    s = fluid ? Math.min(1, Math.max(.58, section.clientWidth / 1100)) : 1;
+    W = fluid ? section.clientWidth / s : 1440;
+    H = fluid ? section.clientHeight / s : 520;
+  };
+  measure();
   root.classList.add('physics');
 
   const engine = Engine.create({ gravity: { x: 0, y: 1 } });
 
   const solid = { isStatic: true, friction: .8 };
-  Composite.add(engine.world, [
-    Bodies.rectangle(W / 2, H + 60, W * 2, 120, solid),
-    Bodies.rectangle(-60, -H, 120, H * 6, solid),
-    Bodies.rectangle(W + 60, -H, 120, H * 6, solid),
-  ]);
+  const floor = Bodies.rectangle(W / 2, H + 60, 8000, 120, solid);
+  const leftWall = Bodies.rectangle(-60, 0, 120, 8000, solid);
+  const rightWall = Bodies.rectangle(W + 60, 0, 120, 8000, solid);
+  Composite.add(engine.world, [floor, leftWall, rightWall]);
+  addEventListener('resize', () => {
+    measure();
+    Body.setPosition(floor, { x: W / 2, y: H + 60 });
+    Body.setPosition(rightWall, { x: W + 60, y: 0 });
+  });
 
   // Cada cápsula es un cuerpo físico; el HTML solo copia su posición
   const items = [...section.querySelectorAll('.pill')].map(el => {
@@ -130,12 +143,12 @@ function startVibe(section) {
     const body = round
       ? Bodies.circle(cx, -200, w / 2, material)
       : Bodies.rectangle(cx, -200, w, h, { ...material, chamfer: { radius: h / 2 - 1 } });
-    return { el, body, w, h, round };
+    return { el, body, w, h, round, cx };
   });
 
   function paint() {
     items.forEach(({ el, body, w, h, round }) => {
-      el.style.transform = `translate(${body.position.x - w / 2}px, ${body.position.y - h / 2}px) rotate(${body.angle}rad)`;
+      el.style.transform = `translate(${body.position.x * s - w / 2}px, ${body.position.y * s - h / 2}px) rotate(${body.angle}rad)${s < 1 ? ` scale(${s})` : ''}`;
       // La sombra gira con la cápsula: se compensa para que siempre caiga hacia abajo
       if (!round) el.style.boxShadow = `${3 * Math.sin(body.angle)}px ${3 * Math.cos(body.angle)}px 0 var(--brown)`;
     });
@@ -143,8 +156,8 @@ function startVibe(section) {
 
   // Coloca las cápsulas por encima de la sección, separadas para que caigan una a una
   function drop() {
-    items.forEach(({ body }, i) => {
-      Body.setPosition(body, { x: body.position.x, y: -140 - i * 150 });
+    items.forEach(({ body, cx, w }, i) => {
+      Body.setPosition(body, { x: clamp(cx / 1440 * W, w / 2 + 10, W - w / 2 - 10), y: -140 - i * 150 });
       Body.setAngle(body, (Math.random() - .5) * 1.4);
       Body.setVelocity(body, { x: (Math.random() - .5) * 1.5, y: 1 });
       Body.setAngularVelocity(body, (Math.random() - .5) * .05);
