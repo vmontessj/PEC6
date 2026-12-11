@@ -470,3 +470,6 @@ h1, h2, h3 { font: inherit; }
 .rewards .reward__text { min-width: 0; flex: 1 1 calc(100% - 54px); }
 .rewards .reward__use, .rewards .reward__lock { margin-left: 54px; }
 .reward__name { white-space: nowrap; }
+
+/* El vaso lleva un contorno blanco de pegatina horneado en la imagen, con 18 px de margen a cada lado (a doble tamaño): se amplía y desplaza para que el vaso quede en el mismo sitio */
+.hero__cup img { width: calc(100% * 944 / 908); height: calc(100% * 1334 / 1298); margin: -7.77px 0 0 -7.77px; max-width: none; }
