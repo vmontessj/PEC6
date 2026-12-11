@@ -66,6 +66,8 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Registro de decisiones
 
+- 2026-12-11: cerrar huecos (bloque 1 del plan de mejoras). Buscador de la cabecera: la lupa (o la tecla "/") abre un `<dialog>` que busca en vivo en cafés (`SHOP_PRODUCTS`), bebidas (`DRINKS`) y páginas, sin tildes ni mayúsculas; Enter abre el primer resultado. Favoritos guardados en `localStorage` (`brewco-favs`, por nombre) en tarjetas y fichas, y listados en "Tus favoritos" de la cuenta con las mismas tarjetas. Cuenta: el menú lateral lleva a cada bloque, "Cómo funciona" despliega las reglas de los sellos y "Cerrar sesión" vuelve al inicio. Nueva `legal.html` (privacidad, condiciones y cookies, con aviso de que la marca es ficticia) enlazada desde el pie; "Hagamos algo" de Colaboraciones abre el correo. Nueva `404.html` ("Se nos ha caído el café"); el servidor local `.claude/serve.ps1` la sirve cuando una página no existe, igual que haría GitHub Pages.
+
 - 2026-12-11: fuera la aparición en cascada al hacer scroll (a petición de la autora, era demasiado): tarjetas, rejillas, cronología, paneles, tarjeta de sellos y polaroids aparecen ya colocadas. Solo los bloques grandes sueltos (`.highlight`, `.quote`, `.chapter`, `.visit__map`) entran con un fundido corto de 14 px, todos a la vez.
 
 - 2026-12-11: fotos de bebidas `drink-card-*.jpg` regeneradas con menos luz (a petición de la autora, se veían quemadas): el script ya no aclara toda la foto para dejar el fondo blanco, solo blanquea los píxeles parecidos al fondo (tomado de las dos esquinas más claras, para que una mano en la esquina no lo falsee) y el vaso conserva su luz original. Fuera la pegatina de bocadillo "Pero primero, café." de "Lo más destacado" del inicio.

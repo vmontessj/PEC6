@@ -589,3 +589,60 @@ h1, h2, h3 { font: inherit; }
 .card[data-kind="coffee"] .card__frame img,
 .product[data-kind="coffee"] .product__photo img,
 .shop-favs .card__frame img { filter: saturate(.88) contrast(1.04) brightness(1.03) sepia(.08); }
+
+/* ==========================================================================
+   BUSCADOR
+   ========================================================================== */
+.search-dlg { zoom: var(--z, 1); top: 96px; width: 720px; max-height: 70vh; margin: 0 auto; padding: 16px; overflow: auto; background: #fff; border: 0; border-radius: var(--r-box); box-shadow: 0 24px 60px rgba(84, 57, 40, .25); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+.search-dlg::backdrop { background: rgba(84, 57, 40, .35); backdrop-filter: blur(4px); }
+.search-dlg__box { display: flex; align-items: center; gap: 14px; height: 60px; padding: 0 12px 0 20px; background: var(--base); border-radius: var(--r-ctrl); }
+.search-dlg__box input { flex: 1; height: 100%; font-size: 18px; outline: none; }
+.search-dlg__box input::-webkit-search-cancel-button { display: none; }
+.search-dlg__close { height: 32px; padding: 0 12px; border: 1px solid rgba(84, 57, 40, .3); border-radius: var(--r-ctrl); font-size: 12px; font-weight: 700; }
+.search-dlg__hint { padding: 18px 8px 8px; font-size: 12px; font-weight: 700; opacity: .6; }
+.search-dlg__list { display: flex; flex-direction: column; }
+.search-hit { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 16px; padding: 8px; border-radius: 12px; }
+.search-hit:hover, .search-hit:focus-visible { background: var(--base); }
+.search-hit__img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: #fff; box-shadow: 0 0 0 1px rgba(84, 57, 40, .1); }
+.search-hit__img--page { display: grid; place-items: center; background: var(--green); font-weight: 800; font-size: 20px; }
+.search-hit__text { display: flex; flex-direction: column; gap: 2px; }
+.search-hit__text b { font-size: 16px; }
+.search-hit__text small { font-size: 13px; opacity: .65; }
+.search-hit__price { font-weight: 700; font-size: 15px; }
+.search-dlg__empty { padding: 16px 8px; font-size: 15px; line-height: 22px; }
+.search-dlg__empty button { text-decoration: underline; font-weight: 700; }
+
+/* ==========================================================================
+   CUENTA: "Cómo funciona" y favoritos
+   ========================================================================== */
+button.account__how { font-family: inherit; }
+.how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: -8px 0 24px; padding: 20px; background: #fff; border-radius: var(--r-box); box-shadow: 0 0 0 1px rgba(84, 57, 40, .12); }
+.how[hidden] { display: none; }
+.how__step { display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 20px; }
+.how__step b { font-size: 15px; }
+#favoritos { margin-top: 32px; }
+.fav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 32px; margin-top: 20px; }
+.fav-empty { grid-column: 1 / -1; padding: 24px 0; font-size: 15px; line-height: 22px; }
+.fav-empty a { font-weight: 700; }
+[id] { scroll-margin-top: 110px; }
+
+/* ==========================================================================
+   LEGAL
+   ========================================================================== */
+.legal { display: grid; grid-template-columns: 240px 1fr; gap: 96px; padding: var(--space-2) var(--gutter) var(--space-3); color: var(--ink); }
+.legal__nav { position: sticky; top: 110px; display: flex; flex-direction: column; gap: 14px; align-self: start; font-weight: 700; font-size: 16px; }
+.legal__nav a { padding-bottom: 12px; border-bottom: 1px solid rgba(84, 57, 40, .2); }
+.legal__body { display: flex; flex-direction: column; gap: 56px; max-width: 760px; }
+.legal__note { padding: 14px 18px; background: var(--green); border-radius: var(--r-box); font-size: 14px; line-height: 20px; }
+.legal__block { display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 26px; }
+.legal__title { margin-bottom: 6px; font-size: 40px; line-height: 40px; letter-spacing: -1px; text-transform: uppercase; }
+
+/* ==========================================================================
+   404
+   ========================================================================== */
+.lost { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 96px var(--gutter) var(--space-3); color: var(--ink); text-align: center; }
+.lost__code { display: flex; align-items: center; gap: 12px; font-size: 220px; line-height: 180px; letter-spacing: -6px; color: var(--red); }
+.lost__cup { display: inline-block; font-size: 150px; rotate: 100deg; }
+.lost__title { font-size: 56px; line-height: 56px; letter-spacing: -1.5px; }
+.lost__text { max-width: 480px; font-size: 18px; line-height: 27px; }
+.lost__actions { display: flex; gap: 12px; margin-top: 12px; }

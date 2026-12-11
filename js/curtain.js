@@ -13,6 +13,8 @@
     'about.html': '#c0d47f',
     'cuenta.html': '#8ad0bb',
     'cesta.html': '#c7243a',
+    'legal.html': '#543928',
+    '404.html': '#543928',
     'para-llevar.html': '#c0d47f',
   };
   const root = document.documentElement;

@@ -9,6 +9,136 @@
   const pageZoom = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
   const limit = (value, max) => Math.min(max, Math.max(-max, value));
 
+  /* --- 0. Buscador de la cabecera ---
+     Busca en los cafés, las bebidas y las páginas mientras escribes. Se abre con la lupa o con la tecla "/". */
+  const searchButton = document.querySelector('.tool[aria-label="Buscar"]');
+  if (searchButton && typeof SHOP_PRODUCTS !== 'undefined') {
+    const plain = text => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const seen = new Set();
+    const coffees = SHOP_PRODUCTS.filter(p => !seen.has(p.name) && seen.add(p.name)).map(p => ({
+      name: p.name, kind: `Café · ${p.cat}`, img: `${IMG}${p.img}.png`, link: productLink(p.name),
+      price: `${p.price.replace('.', ',')} €`, text: `${p.name} ${p.desc} ${p.cat} cafe grano molido capsulas`,
+    }));
+    const drinks = DRINKS.map(d => ({
+      name: d.name, kind: 'Para llevar', img: `${IMG}${d.photo}`, link: productLink(d.name),
+      price: `${d.price.toFixed(2).replace('.', ',')} €`, text: `${d.name} ${d.desc} ${d.cat} bebida para llevar`,
+    }));
+    const pages = [
+      ['Para llevar', PAGES.togo, 'Pide online y recoge sin colas'],
+      ['Colaboraciones', PAGES.collabs, 'Ediciones especiales, eventos y talleres'],
+      ['Nosotros', PAGES.about, 'Nuestra historia, el equipo y dónde estamos'],
+      ['Mi cuenta', PAGES.account, 'Tarjeta de sellos, pedidos y favoritos'],
+      ['Tu cesta', PAGES.cart, 'Lo que llevas en el pedido'],
+    ].map(([name, link, note]) => ({ name, kind: 'Página', link, note, text: `${name} ${note}` }));
+    const everything = [...coffees, ...drinks, ...pages];
+    const popular = [coffees[0], coffees[2], drinks[0], drinks[4], pages[0]].filter(Boolean);
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'search-dlg';
+    dialog.setAttribute('aria-label', 'Buscar en Brew&Co');
+    dialog.innerHTML = `
+      <form class="search-dlg__box" role="search">
+        <img src="assets/icons/search-20.svg" alt="" width="20" height="20">
+        <input type="search" placeholder="Busca un café, una bebida o una página…" aria-label="Qué buscas" autocomplete="off">
+        <button class="search-dlg__close" type="button" aria-label="Cerrar el buscador">Esc</button>
+      </form>
+      <p class="search-dlg__hint"></p>
+      <ul class="search-dlg__list"></ul>`;
+    document.body.append(dialog);
+    const input = dialog.querySelector('input');
+    const hint = dialog.querySelector('.search-dlg__hint');
+    const list = dialog.querySelector('.search-dlg__list');
+    let results = [];
+
+    const show = () => {
+      const words = plain(input.value.trim()).split(/\s+/).filter(Boolean);
+      results = words.length ? everything.filter(item => words.every(w => plain(item.text).includes(w))).slice(0, 7) : popular;
+      hint.textContent = !words.length ? 'Lo más buscado' : results.length ? `${results.length} ${results.length === 1 ? 'resultado' : 'resultados'}` : '';
+      list.innerHTML = results.length ? results.map(item => `
+        <li><a class="search-hit" href="${item.link}">
+          ${item.img ? `<img class="search-hit__img" src="${item.img}" alt="">` : '<span class="search-hit__img search-hit__img--page" aria-hidden="true">→</span>'}
+          <span class="search-hit__text"><b>${item.name}</b><small>${item.kind}${item.note ? ` · ${item.note}` : ''}</small></span>
+          ${item.price ? `<span class="search-hit__price">${item.price}</span>` : ''}
+        </a></li>`).join('')
+        : `<li class="search-dlg__empty">No encontramos «${input.value.trim().replace(/</g, '&lt;')}». Prueba con <button type="button">matcha</button> o <button type="button">Kenya</button>.</li>`;
+    };
+    const open = () => { input.value = ''; show(); dialog.showModal(); input.focus(); };
+
+    searchButton.addEventListener('click', open);
+    input.addEventListener('input', show);
+    dialog.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault();
+      if (results[0]) location.href = results[0].link;
+    });
+    dialog.querySelector('.search-dlg__close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close(); // clic fuera de la caja
+      const suggestion = event.target.closest('.search-dlg__empty button');
+      if (suggestion) { input.value = suggestion.textContent; show(); input.focus(); }
+    });
+    document.addEventListener('keydown', event => {
+      const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+      if (event.key === '/' && !typing && !dialog.open) { event.preventDefault(); open(); }
+    });
+  }
+
+  /* --- 0b. Favoritos: se guardan en el navegador por nombre de producto --- */
+  const FAV_KEY = 'brewco-favs';
+  let favs = [];
+  try { favs = JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch (error) { /* sin almacenamiento */ }
+  const favName = button => (button.closest('.card') || button.closest('.product'))?.dataset.name;
+  const paintFavs = (root = document) => root.querySelectorAll('.card__fav').forEach(button => {
+    const on = favs.includes(favName(button));
+    button.classList.toggle('on', on);
+    button.setAttribute('aria-pressed', on);
+    button.setAttribute('aria-label', on ? 'Quitar de favoritos' : 'Añadir a favoritos');
+  });
+  function toggleFav(button) {
+    const name = favName(button);
+    if (!name) return;
+    favs = favs.includes(name) ? favs.filter(other => other !== name) : [...favs, name];
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (error) { /* se pierde al recargar */ }
+    paintFavs();
+    renderFavs();
+  }
+
+  // En la cuenta, los favoritos guardados se dibujan con las mismas tarjetas de la web
+  const favBox = document.getElementById('fav-grid');
+  function renderFavs() {
+    if (!favBox) return;
+    const card = name => {
+      const drink = DRINKS.find(d => d.name === name);
+      if (drink) return drinkCard(drink);
+      const shop = SHOP_PRODUCTS.find(p => p.name === name);
+      if (shop) return productCard(shop, [175.487, 220.984]);
+      const other = [...FAV_PRODUCTS, ...HOME_PRODUCTS].find(p => p.name === name);
+      return other ? productCard(other) : '';
+    };
+    favBox.innerHTML = favs.length ? favs.map(card).join('')
+      : `<p class="fav-empty">Aún no tienes favoritos. Pulsa el corazón de un café o una bebida y aparecerá aquí. <a class="underlined" href="${PAGES.shop}">Ver cafés</a> · <a class="underlined" href="${PAGES.togo}">Ver bebidas</a></p>`;
+    paintFavs(favBox);
+  }
+  renderFavs();
+  paintFavs();
+
+  /* --- 0c. Cuenta: el menú lateral lleva a cada bloque y "Cómo funciona" despliega la explicación --- */
+  const sideItems = document.querySelectorAll('.side__item[data-go]');
+  sideItems.forEach(item => item.addEventListener('click', () => {
+    document.getElementById(item.dataset.go)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    sideItems.forEach(other => {
+      const on = other === item;
+      other.classList.toggle('side__item--on', on);
+      other.toggleAttribute('aria-current', on);
+      other.querySelector('img').src = `assets/icons/arrow-${on ? 'white' : 'brown'}-17.svg`;
+    });
+  }));
+  const how = document.querySelector('.account__how');
+  const howPanel = document.getElementById('how');
+  if (how && howPanel) how.addEventListener('click', () => {
+    howPanel.hidden = !howPanel.hidden;
+    how.setAttribute('aria-expanded', !howPanel.hidden);
+  });
+
   /* --- 1. Favoritos y cesta ---
      La cesta se guarda en el navegador (localStorage) para que se mantenga al cambiar de página.
      Cada línea: { id, name, img, link, kind: coffee | drink, options, price (unidad), qty } */
@@ -90,7 +220,7 @@
 
   document.addEventListener('click', event => {
     const fav = event.target.closest('.card__fav');
-    if (fav) fav.classList.toggle('on');
+    if (fav) toggleFav(fav);
 
     const add = event.target.closest('.card__add, .product__add');
     if (add && badge) {

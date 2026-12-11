@@ -17,7 +17,11 @@ while ($listener.IsListening) {
       $ctx.Response.ContentType = if ($types[$ext]) { $types[$ext] } else { 'application/octet-stream' }
       $ctx.Response.Headers.Add('Cache-Control', 'no-store')
       $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
-    } else { $ctx.Response.StatusCode = 404 }
+    } else {
+      $ctx.Response.StatusCode = 404
+      $missing = Join-Path $root '404.html'
+      if ($path -like '*.html' -and (Test-Path $missing)) { $bytes = [IO.File]::ReadAllBytes($missing); $ctx.Response.ContentType = 'text/html; charset=utf-8'; $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length) }
+    }
   } catch { $ctx.Response.StatusCode = 500 }
   $ctx.Response.Close()
 }

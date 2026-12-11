@@ -9,7 +9,7 @@ const IMG = 'assets/img/';
 const arrow = (name = 'arrow-white-18') => `<img src="${ICON}${name}.svg" alt="" width="18" height="18">`;
 
 /* Enlaces de toda la web */
-const PAGES = { home: 'index.html', shop: 'tienda.html', collabs: 'collabs.html', about: 'about.html', account: 'cuenta.html', togo: 'para-llevar.html', cart: 'cesta.html' };
+const PAGES = { home: 'index.html', shop: 'tienda.html', collabs: 'collabs.html', about: 'about.html', account: 'cuenta.html', togo: 'para-llevar.html', cart: 'cesta.html', legal: 'legal.html' };
 
 /* Logo: grano de café formado por las letras B y C (también en assets/icons/logo-bean.svg) */
 const LOGO_MARK = `<svg viewBox="10 10 140 140" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-18 80 80)"><path d="M81 36 C75 58 91 102 81 124"/><path d="M84 22 C108 22 122 40 120 62 C119 74 110 80 95 80"/><path d="M95 80 C114 80 124 98 120 114 C116 132 100 140 82 138"/><path d="M71 25 C50 30 38 52 38 80 C38 108 50 130 71 135"/></g></svg>`;
@@ -80,7 +80,7 @@ const components = {
       </div>
       <div class="footer__bottom">
         <p>© 2026 Brew&amp;Co</p>
-        <div class="footer__legal"><a href="#">Privacidad</a><a href="#">Condiciones</a><a href="#">Cookies</a></div>
+        <div class="footer__legal"><a href="${PAGES.legal}#privacidad">Privacidad</a><a href="${PAGES.legal}#condiciones">Condiciones</a><a href="${PAGES.legal}#cookies">Cookies</a></div>
         <p>Hecho con cafeína</p>
       </div>
     </footer>`,
