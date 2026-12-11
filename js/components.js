@@ -25,7 +25,7 @@ const components = {
       <div class="header__inner">
         ${logo()}
         <nav class="nav" aria-label="Principal">
-          ${[['Coffee', PAGES.shop], ['Merch', PAGES.shop], ['Collaborations', PAGES.collabs], ['About us', PAGES.about]]
+          ${[['Café', PAGES.shop], ['Merch', PAGES.shop], ['Colaboraciones', PAGES.collabs], ['Nosotros', PAGES.about]]
             .map(([t, h]) => `<a class="nav__link" href="${h}">${t}<span class="nav__line"></span></a>`).join('')}
         </nav>
         <div class="tools">
@@ -42,43 +42,43 @@ const components = {
       <div class="footer__top">
         <div>
           ${logo(true)}
-          <p class="footer__tagline">Good coffee, loud ideas, and objects worth keeping. Brewed with friends since 2026.</p>
+          <p class="footer__tagline">Buen café, ideas con ganas y objetos que merece la pena guardar. Hecho entre amigos desde 2026.</p>
         </div>
         <div class="footer__right">
           <div class="footer__cols">
             <div class="footer__col">
-              <p class="footer__title">Explore</p>
+              <p class="footer__title">Explora</p>
               <ul class="footer__list footer__list--bold">
-                <li><a href="${PAGES.shop}">Shop Coffee</a></li>
-                <li><a href="${PAGES.shop}">Shop Merch</a></li>
-                <li><a href="${PAGES.collabs}">Collaborations</a></li>
-                <li><a href="${PAGES.about}">About us</a></li>
+                <li><a href="${PAGES.shop}">Tienda de café</a></li>
+                <li><a href="${PAGES.shop}">Tienda de merch</a></li>
+                <li><a href="${PAGES.collabs}">Colaboraciones</a></li>
+                <li><a href="${PAGES.about}">Nosotros</a></li>
               </ul>
             </div>
             <div class="footer__col">
-              <p class="footer__title">Come say hi</p>
+              <p class="footer__title">Pásate a saludar</p>
               <ul class="footer__list">
                 <li>hello@brewandco.com</li>
-                <li>+00 123 456 789</li>
-                <li>123 Coffee Street, City</li>
+                <li>+34 912 345 678</li>
+                <li>Calle del Café 123, Ciudad</li>
               </ul>
             </div>
           </div>
           <form class="news" onsubmit="return false">
-            <p class="news__eyebrow">Get the good stuff</p>
-            <h3 class="news__title display">News, drops &amp; free coffee?</h3>
+            <p class="news__eyebrow">Lo bueno, a tu correo</p>
+            <h3 class="news__title display">¿Novedades, lanzamientos y café gratis?</h3>
             <div class="news__field">
-              <input type="email" placeholder="Your email address" aria-label="Your email address">
+              <input type="email" placeholder="Tu correo electrónico" aria-label="Tu correo electrónico">
               <button type="submit" aria-label="Enviar"><img src="${ICON}arrow-black-20.svg" alt="" width="20" height="20"></button>
             </div>
-            <p class="news__note">No spam. Just tasty updates.</p>
+            <p class="news__note">Sin spam. Solo novedades sabrosas.</p>
           </form>
         </div>
       </div>
       <div class="footer__bottom">
         <p>© 2026 BREW&amp;CO</p>
-        <div class="footer__legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
-        <p>MADE WITH CAFFEINE</p>
+        <div class="footer__legal"><a href="#">Privacidad</a><a href="#">Condiciones</a><a href="#">Cookies</a></div>
+        <p>HECHO CON CAFEÍNA</p>
       </div>
     </footer>`,
 
@@ -103,21 +103,21 @@ const components = {
     <div class="gallery">
       <a class="art" data-type="collabs" href="${PAGES.collabs}" style="grid-column:1/span 6;grid-row:1/span 4">
         <img src="${IMG}collab-crowd.png" alt="Gente tomando café a la puerta de una cafetería" width="656" height="468">
-        <div class="art__info art__info--wide">${artText('Pop-up opening night', 'MAR 2026')}</div>
+        <div class="art__info art__info--wide">${artText('Noche de apertura', 'MAR 2026')}</div>
       </a>
-      ${art('10/span 3', '1/span 2', [['collab-table', 0, -196.6, 317.4, 564.5]], 'Personas en un taller de café', 'events', 'Latte art workshop', 'MAY 2026')}
+      ${art('10/span 3', '1/span 2', [['collab-table', 0, -196.6, 317.4, 564.5]], 'Personas en un taller de café', 'events', 'Taller de latte art', 'MAY 2026')}
       <a class="art art--round" data-type="events" href="${PAGES.collabs}" style="grid-column:10/span 3;grid-row:3/span 2">
         <div class="art__clip"><div class="art__crop"><img src="${IMG}collab-iced.png" alt="Dos cafés con hielo" style="left:-14.6px;top:-89.6px;width:329px;height:541px"></div></div>
-        <div class="art__label">Coffee Block Party</div>
+        <div class="art__label">Fiesta cafetera de barrio</div>
       </a>
       <a class="art" data-type="videos" href="${PAGES.collabs}" style="grid-column:1/span 6;grid-row:5/span 2">
         <div class="art__crop"><img src="${IMG}collab-bags.png" alt="Bolsas de café de colores" style="left:-19.6px;top:.4px;width:704px;height:469px"></div>
-        <div class="art__info art__info--wide">${artText('Colour roast series', 'JUN 2026')}</div>
+        <div class="art__info art__info--wide">${artText('Serie de tuestes de color', 'JUN 2026')}</div>
         <span class="art__play"><img src="${ICON}play-32.svg" alt="Reproducir" width="32" height="32"></span>
       </a>
-      ${art('10/span 3', '5/span 2', [['collab-espresso-blend', 0, -41.6, 324.4, 295.3]], 'Mano sujetando una bolsa de café', 'collabs', 'Espresso Blend launch', 'JUL 2026')}
-      ${art('7/span 3', '1/span 3', [['collab-pink-bag', -15.6, -60.6, 330, 495]], 'Bolsa de café rosa junto a cafés con hielo', 'collabs', 'Pink edition', 'AUG 2026')}
-      ${art('7/span 3', '4/span 3', [['collab-overhead', -19.6, -60.6, 392, 523]], 'Vista desde arriba de una cafetería llena', 'events', 'Sunday market takeover', 'SEP 2026')}
+      ${art('10/span 3', '5/span 2', [['collab-espresso-blend', 0, -41.6, 324.4, 295.3]], 'Mano sujetando una bolsa de café', 'collabs', 'Lanzamiento de Espresso Blend', 'JUL 2026')}
+      ${art('7/span 3', '1/span 3', [['collab-pink-bag', -15.6, -60.6, 330, 495]], 'Bolsa de café rosa junto a cafés con hielo', 'collabs', 'Edición rosa', 'AGO 2026')}
+      ${art('7/span 3', '4/span 3', [['collab-overhead', -19.6, -60.6, 392, 523]], 'Vista desde arriba de una cafetería llena', 'events', 'Mercadillo del domingo', 'SEP 2026')}
     </div>`,
 
   /* Mancha menta detrás del vaso del hero */
@@ -158,7 +158,7 @@ const components = {
 
   vibe: () => `
     <section class="vibe">
-      <h2 class="vibe__title display">Our vibe.</h2>
+      <h2 class="vibe__title display">Nuestro rollo.</h2>
       ${vibePieces()}
     </section>`,
 
@@ -177,10 +177,10 @@ const inkFor = color => (['brown', 'red'].includes(color) ? '#fff' : 'var(--brow
 const fit = (text, width, max) => Math.min(max, width / (text.length * .58)).toFixed(1);
 
 const FOOTER_STICKERS = {
-  'index.html': { name: 'combo', x: 400, y: 62, rot: -7, color: 'mint', icon: 'cup', tag: 'SECOND CUP', tagColor: 'red' },
-  'collabs.html': { name: 'burst', x: 430, y: 66, rot: -8, color: 'blue', line1: 'WOW', line2: 'BEANS' },
+  'index.html': { name: 'combo', x: 400, y: 62, rot: -7, color: 'mint', icon: 'cup', tag: 'OTRA TAZA', tagColor: 'red' },
+  'collabs.html': { name: 'burst', x: 430, y: 66, rot: -8, color: 'blue', line1: 'MENUDO', line2: 'GRANO' },
   'cuenta.html': { name: 'flower', x: 440, y: 76, rot: 10, color: 'mint', lobes: '6', center: 'star' },
-  'about.html': { name: 'ticket', x: 395, y: 92, rot: -5, color: 'blue', top: 'BREW PASS', big: 'SEE YOU SOON', icon: 'sun' },
+  'about.html': { name: 'ticket', x: 395, y: 92, rot: -5, color: 'blue', top: 'PASE BREW', big: 'HASTA PRONTO', icon: 'sun' },
 };
 
 /* Pegatina del pie según la página; la tienda no lleva */
@@ -234,7 +234,7 @@ const ICON_SHAPES = {
 
 let stickerCount = 0;
 const STICKERS = {
-  stamp: ({ color = 'green', top = 'FIRST BREW', big = '10% OFF', small = 'ON YOUR FIRST ORDER' }) => `
+  stamp: ({ color = 'green', top = 'PRIMER CAFÉ', big = '10% DTO.', small = 'EN TU PRIMER PEDIDO' }) => `
     <svg width="190" height="116" viewBox="0 0 190 116">
       <path d="${perforatedPath(190, 116, 5)}" ${paint(color)} ${dieCut}/>
       <g text-anchor="middle" style="fill:${inkFor(color)}">
@@ -244,7 +244,7 @@ const STICKERS = {
       </g>
     </svg>`,
 
-  plaque: ({ color = 'brown', line1 = 'SMALL RITUAL.', line2 = 'BIG MOOD.' }) => `
+  plaque: ({ color = 'brown', line1 = 'PEQUEÑO RITUAL.', line2 = 'GRAN MOMENTO.' }) => `
     <svg width="240" height="130" viewBox="0 0 240 130">
       <path d="M12 30Q12 18 24 18H80C95 18 100 0 120 0C140 0 145 18 160 18H216Q228 18 228 30V118Q228 130 216 130H24Q12 130 12 118Z" ${paint(color)} ${dieCut}/>
       <g text-anchor="middle" style="fill:${inkFor(color)}">
@@ -254,7 +254,7 @@ const STICKERS = {
       </g>
     </svg>`,
 
-  seal: ({ color = 'blue', text = 'ROASTED LOUD|FRESH DAILY', center = 'bean' }) => {
+  seal: ({ color = 'blue', text = 'TUESTE CON GANAS|RECIÉN HECHO', center = 'bean' }) => {
     const id = `seal-${stickerCount++}`;
     const ink = inkFor(color);
     return `
@@ -275,7 +275,7 @@ const STICKERS = {
     </svg>`;
   },
 
-  burst: ({ color = 'red', line1 = 'HOT', line2 = 'STUFF' }) => `
+  burst: ({ color = 'red', line1 = 'QUE', line2 = 'QUEMA' }) => `
     <svg width="150" height="150" viewBox="0 0 150 150">
       <path d="${burstPath(75, 75, 73, 59, 14)}" ${paint(color)} ${dieCut}/>
       <g text-anchor="middle" style="fill:${inkFor(color)}">
@@ -284,7 +284,7 @@ const STICKERS = {
       </g>
     </svg>`,
 
-  ticket: ({ color = 'mint', top = 'ADMIT ONE', big = 'ONE MORE CUP', icon = 'cup' }) => {
+  ticket: ({ color = 'mint', top = 'ENTRADA', big = 'UNA TAZA MÁS', icon = 'cup' }) => {
     const ink = inkFor(color);
     return `
     <svg width="220" height="96" viewBox="0 0 220 96">
@@ -298,7 +298,7 @@ const STICKERS = {
     </svg>`;
   },
 
-  bubble: ({ color = 'blue', line1 = 'BUT FIRST,', line2 = 'COFFEE.' }) => `
+  bubble: ({ color = 'blue', line1 = 'PERO PRIMERO,', line2 = 'CAFÉ.' }) => `
     <svg width="190" height="122" viewBox="0 0 190 122">
       <path d="M24 0H166A24 24 0 0 1 190 24V72A24 24 0 0 1 166 96H72L46 120L50 96H24A24 24 0 0 1 0 72V24A24 24 0 0 1 24 0Z" ${paint(color)} ${dieCut}/>
       <g text-anchor="middle" style="fill:${inkFor(color)}">
@@ -307,7 +307,7 @@ const STICKERS = {
       </g>
     </svg>`,
 
-  combo: ({ color = 'green', icon = 'cup', tag = 'SECOND CUP', tagColor = 'red' }) => {
+  combo: ({ color = 'green', icon = 'cup', tag = 'OTRA TAZA', tagColor = 'red' }) => {
     const width = tag.length * 10.4 + 26;
     return `
     <svg width="176" height="150" viewBox="0 0 176 150">
@@ -349,9 +349,9 @@ function vibePieces() {
 
 /* Eslóganes y hashtags de los banners */
 const BANNER_TEXT = {
-  red: ['#BREWCREW', 'BIG COFFEE. BIGGER ENERGY.', '#SIPSIPHOORAY', 'SIP LOUD. STAY CURIOUS.'],
-  green: ['#MUGLIFE', 'GOOD BEANS. LOUD IDEAS.', '#DAILYRITUAL', 'LIFE’S TOO SHORT FOR BAD COFFEE'],
-  mauve: ['#BUTFIRSTBREW', 'ESPRESSO YOURSELF', '#GOODMOODGROUNDS', 'WAKE UP AND SMELL THE FUN'],
+  red: ['#BREWCREW', 'MUCHO CAFÉ. MÁS ENERGÍA.', '#SORBITOSFELICES', 'SORBE FUERTE. VIVE CURIOSO.'],
+  green: ['#VIDADETAZA', 'BUEN GRANO. GRANDES IDEAS.', '#RITUALDIARIO', 'LA VIDA ES DEMASIADO CORTA PARA UN MAL CAFÉ'],
+  mauve: ['#PRIMEROELCAFÉ', 'EXPRÉSATE CON UN EXPRESO', '#POSOSDEBUENROLLO', 'DESPIERTA, QUE HUELE A PLAN'],
 };
 
 /* --- Ayudantes --- */
@@ -365,15 +365,15 @@ function productCard({ img, l, t, w, h, isNew, cat = '', size = '', name, desc, 
     <article class="card" data-cat="${cat}" data-size="${size}">
       <div class="card__media">
         <div class="card__frame"><img src="${IMG}${img}.png" alt="${name}" style="${crop}"></div>
-        ${isNew ? '<span class="card__new">NEW</span>' : ''}
+        ${isNew ? '<span class="card__new">NUEVO</span>' : ''}
         <button class="card__fav" type="button" aria-label="Añadir a favoritos"><img src="${ICON}heart-17.svg" alt=""></button>
-        <button class="card__add" type="button" aria-label="Añadir a la cesta"><span class="card__plus" aria-hidden="true">+</span><span class="card__add-label" aria-hidden="true">Add to bag</span></button>
+        <button class="card__add" type="button" aria-label="Añadir a la cesta"><span class="card__plus" aria-hidden="true">+</span><span class="card__add-label" aria-hidden="true">Añadir</span></button>
       </div>
       <div class="card__info">
-        <p class="card__cat">${cat || 'Coffee'}</p>
+        <p class="card__cat">${cat || 'Café'}</p>
         <div class="card__row">
           <h3 class="card__name">${name}</h3>
-          <p class="card__price">$${price}</p>
+          <p class="card__price">${price.replace('.', ',')} €</p>
         </div>
         <p class="card__desc">${desc}</p>
       </div>
@@ -392,18 +392,18 @@ function art(col, row, layers, alt, type, name, date) {
 
 /* Cápsulas de "Our vibe": [texto, color, x, y, ancho caja, alto caja, giro, grande|pequeña] */
 const PILLS = [
-  ['freshbrew', 'base', 199, 291, 220, 78, 0],
-  ['#SipSipHooray', 'red', 691, 239, 220, 78, 0, 'font-size:17px;line-height:25.5px;letter-spacing:-.34px'],
-  ['#muglife', 'blue', 549.85, 471.72, 232.294, 128.555, -13.9],
-  ['NEW DROP', 'red', 1029.29, 222.41, 233.418, 147.18, -19.57],
+  ['recién hecho', 'base', 199, 291, 220, 78, 0],
+  ['#SorbitosFelices', 'red', 691, 239, 220, 78, 0, 'font-size:17px;line-height:25.5px;letter-spacing:-.34px'],
+  ['#vidadetaza', 'blue', 549.85, 471.72, 232.294, 128.555, -13.9],
+  ['NOVEDAD', 'red', 1029.29, 222.41, 233.418, 147.18, -19.57],
   ['2X1', 'mint', 1200, 412, 220, 78, 0],
-  ['FREE STICKER', 'blue', 404, 136, 231.948, 125.789, 13.08],
-  ['GOOD MOOD', 'base', 718, 38, 233.414, 145.921, 19.17],
+  ['PEGATINA GRATIS', 'blue', 404, 136, 231.948, 125.789, 13.08],
+  ['BUEN ROLLO', 'base', 718, 38, 233.414, 145.921, 19.17],
   ['#BREWCREW', 'base', 926.15, 471.58, 233.07, 136.922, -16.39],
-  ['STAY CURIOUS', 'mint', 447, 362, 227.948, 104.569, -7.09],
-  ['HOT STUFF', 'red', 54.6, 489.56, 202.801, 112.815, -14.11, 'small'],
-  ['DAILYRITUAL', 'mint', 78, 189, 231.316, 121.435, -11.83],
-  ['DAILYRITUAL', 'mint', 980, 15, 220, 78, 0],
+  ['VIVE CURIOSO', 'mint', 447, 362, 227.948, 104.569, -7.09],
+  ['QUE QUEMA', 'red', 54.6, 489.56, 202.801, 112.815, -14.11, 'small'],
+  ['#RITUALDIARIO', 'mint', 78, 189, 231.316, 121.435, -11.83],
+  ['#RITUALDIARIO', 'mint', 980, 15, 220, 78, 0],
 ];
 
 function pill([text, color, x, y, bw, bh, rot, extra]) {
@@ -412,36 +412,37 @@ function pill([text, color, x, y, bw, bh, rot, extra]) {
   const size = small
     ? `width:${w}px;height:${h}px;padding:0 26.182px;border-radius:87.273px;font-size:18.33px;line-height:27.491px;`
     : (extra || '');
+  const fitText = !extra && text.length > 12 ? `font-size:${(150 / (text.length * .6)).toFixed(1)}px;` : '';
   // Texto blanco solo sobre rojo; en los colores claros, marrón para que se lea mejor
   const ink = color === 'red' ? '#fff' : 'var(--brown)';
-  return `<div class="pill display" data-w="${w}" data-h="${h}" data-cx="${x + bw / 2}" style="left:${x + (bw - w) / 2}px;top:${170 + (y + (bh - h) / 2) * .45}px;background:var(--${color});color:${ink};transform:rotate(${rot}deg);${size}">${text}</div>`;
+  return `<div class="pill display" data-w="${w}" data-h="${h}" data-cx="${x + bw / 2}" style="left:${x + (bw - w) / 2}px;top:${170 + (y + (bh - h) / 2) * .45}px;background:var(--${color});color:${ink};transform:rotate(${rot}deg);${size}${fitText}">${text}</div>`;
 }
 
 /* Recortes de imagen tal cual en Figma: x, y, ancho, alto */
 const HOME_PRODUCTS = [
-  { cat: 'Drinks', name: 'Iced Caramel Latte', desc: 'Espresso, oat milk, salted caramel', price: '5.50', img: 'product-cup-hand', l: -3, t: -8, w: 296, h: 369, isNew: true },
-  { cat: 'Whole beans', name: 'Espresso Blend', desc: 'Dark chocolate, hazelnut, toffee', price: '16.00', img: 'shop-espresso', l: 0, t: -13.48, w: 276.522, h: 414.971 },
-  { cat: 'Drinks', name: 'Blue Velvet Latte', desc: 'Butterfly pea, vanilla, oat milk', price: '6.00', img: 'product-iced-blue', l: 0, t: -8, w: 271, h: 383 },
-  { cat: 'Whole beans', name: 'Maji Kenya', desc: 'Blackcurrant, grapefruit, honey', price: '18.50', img: 'shop-maji', l: 0, t: 0, w: 272, h: 340 },
+  { cat: 'Bebidas', name: 'Iced Caramel Latte', desc: 'Espresso, avena, caramelo salado', price: '5.50', img: 'product-cup-hand', l: -3, t: -8, w: 296, h: 369, isNew: true },
+  { cat: 'Grano entero', name: 'Espresso Blend', desc: 'Chocolate negro, avellana, toffee', price: '16.00', img: 'shop-espresso', l: 0, t: -13.48, w: 276.522, h: 414.971 },
+  { cat: 'Bebidas', name: 'Blue Velvet Latte', desc: 'Guisante azul, vainilla, avena', price: '6.00', img: 'product-iced-blue', l: 0, t: -8, w: 271, h: 383 },
+  { cat: 'Grano entero', name: 'Maji Kenya', desc: 'Grosella negra, pomelo, miel', price: '18.50', img: 'shop-maji', l: 0, t: 0, w: 272, h: 340 },
 ];
 
 /* Favoritos de los clientes, en la tienda */
 const FAV_PRODUCTS = [
-  { cat: 'Whole beans', name: 'Kindred House', desc: 'Cocoa, cherry, almond', price: '15.00', img: 'shop-kindred', l: -51, t: -72, w: 371.614, h: 484.678 },
-  { cat: 'Drinks', name: 'Mango Cold Brew', desc: 'Mango, passion fruit', price: '6.50', img: 'product-straw-cup', l: 11, t: -32, w: 281, h: 422 },
-  { cat: 'Whole beans', name: 'Roasting Party', desc: 'Toffee, red apple, cocoa', price: '14.50', img: 'shop-party', l: 0, t: 0, w: 347, h: 347 },
-  { cat: 'Ground', name: 'Pepper Colombia', desc: 'Panela, orange, black tea', price: '17.00', img: 'product-red-bag', l: -29, t: -57, w: 349, h: 466 },
+  { cat: 'Grano entero', name: 'Kindred House', desc: 'Cacao, cereza, almendra', price: '15.00', img: 'shop-kindred', l: -51, t: -72, w: 371.614, h: 484.678 },
+  { cat: 'Bebidas', name: 'Mango Cold Brew', desc: 'Mango, maracuyá', price: '6.50', img: 'product-straw-cup', l: 11, t: -32, w: 281, h: 422 },
+  { cat: 'Grano entero', name: 'Roasting Party', desc: 'Toffee, manzana roja, cacao', price: '14.50', img: 'shop-party', l: 0, t: 0, w: 347, h: 347 },
+  { cat: 'Molido', name: 'Pepper Colombia', desc: 'Panela, naranja, té negro', price: '17.00', img: 'product-red-bag', l: -29, t: -57, w: 349, h: 466 },
 ];
 
 const SHOP_PRODUCTS = [
-  { name: 'Roasting Party', desc: 'Toffee, red apple, cocoa', price: '14.50', img: 'shop-party', l: 0, t: 0, w: 225.227, h: 225.534, cat: 'Whole beans', size: '250g' },
-  { name: 'Crumb & Brew', desc: 'Caramel, walnut, smooth body', price: '13.00', img: 'shop-crumb', l: 0, t: 0, w: 193.946, h: 242.433, cat: 'Ground', size: '500g' },
-  { name: 'Espresso Blend', desc: 'Dark chocolate, hazelnut, toffee', price: '16.00', img: 'shop-espresso', l: 0, t: -8.76, w: 179.726, h: 269.711, cat: 'Whole beans', size: '1kg' },
-  { name: 'Pepper Colombia', desc: 'Panela, orange, black tea', price: '17.00', img: 'product-red-bag', l: -18.85, t: -37.05, w: 227.159, h: 302.878, cat: 'Ground', size: '250g' },
-  { name: 'Twelve Capsules', desc: 'Bold, nutty, crema-rich', price: '9.50', img: 'shop-twelve', l: -8.45, t: 0, w: 198.845, h: 264.226, cat: 'Capsules', size: '500g' },
-  { name: 'Maji Kenya', desc: 'Blackcurrant, grapefruit, honey', price: '18.50', img: 'shop-maji', l: 0, t: 0, w: 176.656, h: 220.984, cat: 'Whole beans', size: '500g' },
-  { name: 'Nebula Noir', desc: 'Instant, dark cocoa, molasses', price: '11.00', img: 'bags-nebula', l: -8.45, t: 0, w: 198.077, h: 220.984, cat: 'Instant', size: '250g' },
-  { name: 'Kindred Pods', desc: 'Milk chocolate, cherry, almond', price: '10.50', img: 'shop-kindred', l: -33.15, t: -46.8, w: 241.532, h: 315.018, cat: 'Capsules', size: '1kg' },
+  { name: 'Roasting Party', desc: 'Toffee, manzana roja, cacao', price: '14.50', img: 'shop-party', l: 0, t: 0, w: 225.227, h: 225.534, cat: 'Grano entero', size: '250g' },
+  { name: 'Crumb & Brew', desc: 'Caramelo, nuez, cuerpo suave', price: '13.00', img: 'shop-crumb', l: 0, t: 0, w: 193.946, h: 242.433, cat: 'Molido', size: '500g' },
+  { name: 'Espresso Blend', desc: 'Chocolate negro, avellana, toffee', price: '16.00', img: 'shop-espresso', l: 0, t: -8.76, w: 179.726, h: 269.711, cat: 'Grano entero', size: '1kg' },
+  { name: 'Pepper Colombia', desc: 'Panela, naranja, té negro', price: '17.00', img: 'product-red-bag', l: -18.85, t: -37.05, w: 227.159, h: 302.878, cat: 'Molido', size: '250g' },
+  { name: 'Twelve Capsules', desc: 'Intenso, a nuez, mucha crema', price: '9.50', img: 'shop-twelve', l: -8.45, t: 0, w: 198.845, h: 264.226, cat: 'Cápsulas', size: '500g' },
+  { name: 'Maji Kenya', desc: 'Grosella negra, pomelo, miel', price: '18.50', img: 'shop-maji', l: 0, t: 0, w: 176.656, h: 220.984, cat: 'Grano entero', size: '500g' },
+  { name: 'Nebula Noir', desc: 'Soluble, cacao negro, melaza', price: '11.00', img: 'bags-nebula', l: -8.45, t: 0, w: 198.077, h: 220.984, cat: 'Soluble', size: '250g' },
+  { name: 'Kindred Pods', desc: 'Chocolate con leche, cereza', price: '10.50', img: 'shop-kindred', l: -33.15, t: -46.8, w: 241.532, h: 315.018, cat: 'Cápsulas', size: '1kg' },
 ];
 
 /* --- Monta las piezas en la página --- */

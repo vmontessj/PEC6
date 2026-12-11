@@ -139,7 +139,7 @@ h1, h2, h3 { font: inherit; }
 /* Cabecera destacada (About): mismo esquema, pero con el protagonismo del hero del inicio.
    La foto se apoya en un círculo verde, igual que el vaso del inicio */
 .page-hero--feature { height: 690px; padding-bottom: 88px; }
-.page-hero--feature .page-hero__title { font-size: 150px; line-height: 117px; letter-spacing: -9px; }
+.page-hero--feature .page-hero__title { font-size: 132px; line-height: 104px; letter-spacing: -8px; }
 .page-hero--feature .page-hero__sub { font-weight: 800; font-size: 22px; line-height: 28px; }
 .page-hero--feature .page-hero__media { top: 64px; bottom: 64px; width: 500px; right: 96px; }
 .page-hero__photo { position: relative; z-index: 1; }
@@ -405,12 +405,12 @@ h1, h2, h3 { font: inherit; }
 
 .chapter { position: relative; flex: 1 0 0; min-width: 1px; max-width: 570px; height: 446.438px; }
 .chapter__eyebrow { font-weight: 900; font-size: 12px; line-height: 25.8px; letter-spacing: 1.8px; text-transform: uppercase; white-space: nowrap; }
-.chapter__title { padding-top: 20px; height: 64px; font-size: 36px; line-height: 43.24px; letter-spacing: -1.4px; text-transform: uppercase; white-space: nowrap; }
+.chapter__title { padding-top: 20px; height: 64px; font-size: 30px; line-height: 43.24px; letter-spacing: -1.2px; text-transform: uppercase; white-space: nowrap; }
 .chapter .btn { margin-top: 15px; }
 
 .timeline { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: var(--space-3) var(--gutter); background: transparent; color: var(--brown); }
 .timeline__head { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; }
-.timeline__title { width: 545px; height: 69px; padding-top: 11px; font-size: 64px; line-height: 57.6px; letter-spacing: -4.16px; text-transform: uppercase; white-space: nowrap; }
+.timeline__title { width: auto; height: 69px; padding-top: 11px; font-size: 64px; line-height: 57.6px; letter-spacing: -4.16px; text-transform: uppercase; white-space: nowrap; }
 .timeline__note { font-size: 14px; line-height: 21.7px; white-space: nowrap; }
 .timeline__row { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; }
 .timeline__line { position: absolute; left: 108px; top: 15.25px; }

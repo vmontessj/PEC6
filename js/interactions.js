@@ -148,7 +148,7 @@
       const shown = cards.filter(card => !card.hidden);
       count.textContent = active;
       count.hidden = !active;
-      countText.textContent = active ? `${shown.length} ${shown.length === 1 ? 'product' : 'products'}` : allProducts;
+      countText.textContent = active ? `${shown.length} ${shown.length === 1 ? 'producto' : 'productos'}` : allProducts;
       empty.hidden = shown.length > 0;
       document.querySelector('.shop-more').hidden = active > 0;
       document.querySelector('.shop-favs').hidden = active > 0; // al filtrar solo queda la rejilla
@@ -192,7 +192,7 @@
         other.classList.toggle('chip--on', other === chip);
         other.setAttribute('aria-pressed', other === chip);
       });
-      const type = chip.textContent.trim().toLowerCase();
+      const type = chip.dataset.type; // el filtro va por data-type, no por el texto
       document.querySelectorAll('.gallery .art').forEach(piece => {
         piece.classList.toggle('art--off', type !== 'all' && piece.dataset.type !== type);
       });

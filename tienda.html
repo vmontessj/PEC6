@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shop Coffee · Brew&amp;Co</title>
+  <title>Tienda de café · Brew&amp;Co</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Braah+One&family=Cousine:wght@700&family=DM+Sans:opsz,wght@9..40,100..1000&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
@@ -19,57 +19,57 @@
   <main>
     <section class="page-hero page-hero--red">
       <div class="page-hero__stack">
-        <p class="eyebrow">Fuel your day</p>
-        <h1 class="page-hero__title display">SHOP COFFEE</h1>
-        <p class="page-hero__sub">Beans, grounds, capsules and more good stuff.</p>
+        <p class="eyebrow">Carga pilas</p>
+        <h1 class="page-hero__title display">TIENDA DE CAFÉ</h1>
+        <p class="page-hero__sub">Grano, molido, cápsulas y más cosas buenas.</p>
       </div>
     </section>
 
     <div class="toolbar">
       <button class="toolbar__toggle" type="button" aria-expanded="false" aria-controls="filters">
         <span class="toolbar__plus" aria-hidden="true">+</span>
-        Filters
+        Filtros
         <span class="toolbar__badge" hidden>0</span>
       </button>
       <label class="search">
         <img src="assets/icons/search-18.svg" alt="" width="18" height="18">
-        <input type="search" placeholder="Search coffee..." aria-label="Search coffee">
+        <input type="search" placeholder="Buscar café..." aria-label="Buscar café">
       </label>
-      <p class="toolbar__count">36 products</p>
+      <p class="toolbar__count">36 productos</p>
       <div class="sort">
-        <span>Sort by</span>
+        <span>Ordenar por</span>
         <div class="sort__box">
-          <select aria-label="Sort by">
-            <option>Featured</option>
-            <option>Price: low to high</option>
-            <option>Price: high to low</option>
+          <select aria-label="Ordenar por">
+            <option>Destacados</option>
+            <option>Precio: de menor a mayor</option>
+            <option>Precio: de mayor a menor</option>
           </select>
           <img src="assets/icons/chevron-down.svg" alt="" width="10" height="6">
         </div>
       </div>
     </div>
 
-    <aside class="filters" id="filters" aria-label="Filters" inert>
+    <aside class="filters" id="filters" aria-label="Filtros" inert>
       <div class="filters__clip">
         <div class="filters__inner">
           <div class="filter">
-            <p class="filter__name">Category</p>
+            <p class="filter__name">Categoría</p>
             <div class="filter__list">
-              <label class="check"><input type="checkbox"> Whole beans</label>
-              <label class="check"><input type="checkbox"> Ground</label>
-              <label class="check"><input type="checkbox"> Capsules</label>
-              <label class="check"><input type="checkbox"> Instant</label>
+              <label class="check"><input type="checkbox"> Grano entero</label>
+              <label class="check"><input type="checkbox"> Molido</label>
+              <label class="check"><input type="checkbox"> Cápsulas</label>
+              <label class="check"><input type="checkbox"> Soluble</label>
             </div>
           </div>
           <div class="filter">
-            <p class="filter__name">Size</p>
+            <p class="filter__name">Tamaño</p>
             <div class="filter__list">
               <label class="check"><input type="checkbox"> 250g</label>
               <label class="check"><input type="checkbox"> 500g</label>
               <label class="check"><input type="checkbox"> 1kg</label>
             </div>
           </div>
-          <button class="filters__clear underlined" type="button">Clear all</button>
+          <button class="filters__clear underlined" type="button">Borrar todo</button>
         </div>
       </div>
     </aside>
@@ -78,16 +78,16 @@
       <div class="shop-main__stack">
         <section class="shop-favs" aria-labelledby="favs-title">
           <div class="shop-favs__head">
-            <p class="eyebrow">Loved by our regulars</p>
-            <h2 class="shop-favs__title display" id="favs-title">Customer favourites</h2>
-            <p class="shop-favs__text">The bags and cups our regulars keep coming back for.</p>
+            <p class="eyebrow">Lo que más se pide</p>
+            <h2 class="shop-favs__title display" id="favs-title">Los favoritos de la casa</h2>
+            <p class="shop-favs__text">Las bolsas y bebidas a las que nuestros clientes siempre vuelven.</p>
           </div>
           <div class="shop-favs__row"><div data-c="products" data-set="favs"></div></div>
         </section>
         <div class="shop-grid"><div data-c="shopGrid"></div></div>
-        <p class="shop-empty display" hidden>Nothing brewing with those filters. <button class="underlined" type="button">Clear all</button></p>
+        <p class="shop-empty display" hidden>Nada se cuece con esos filtros. <button class="underlined" type="button">Borrar todo</button></p>
         <div class="shop-more">
-          <button class="btn btn--white" type="button">Load more <span class="btn__arrow"></span></button>
+          <button class="btn btn--white" type="button">Cargar más <span class="btn__arrow"></span></button>
         </div>
       </div>
     </div>
