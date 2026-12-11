@@ -60,7 +60,7 @@ if (canAnimate) {
   titles.forEach(t => titleObserver.observe(t));
 
   /* --- 4. Aparición al hacer scroll --- */
-  const items = document.querySelectorAll('.card, .drink, .steps__item, .art, .highlight, .milestone, .panel, .loyalty, .polaroid, .quote, .chapter, .visit__map');
+  const items = document.querySelectorAll('.card, .art, .highlight, .milestone, .panel, .loyalty, .polaroid, .quote, .chapter, .visit__map');
   items.forEach(el => {
     const siblings = [...el.parentElement.children];
     el.style.setProperty('--d', `${Math.min(siblings.indexOf(el), 6) * 60}ms`);

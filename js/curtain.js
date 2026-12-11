@@ -12,7 +12,7 @@
     'collabs.html': '#95c6e6',
     'about.html': '#c0d47f',
     'cuenta.html': '#8ad0bb',
-    'para-llevar.html': '#684b4b',
+    'para-llevar.html': '#c0d47f',
   };
   const root = document.documentElement;
   const pageOf = path => path.split('/').pop() || 'index.html';

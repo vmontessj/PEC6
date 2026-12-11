@@ -50,7 +50,7 @@
     const fav = event.target.closest('.card__fav');
     if (fav) fav.classList.toggle('on');
 
-    const add = event.target.closest('.card__add, .drink__add, .product__add');
+    const add = event.target.closest('.card__add, .product__add');
     if (add && badge) {
       if (reduceMotion) addToBag(Number(add.dataset.qty || 1));
       else flyToBag(add);
@@ -122,29 +122,16 @@
     }
   }
 
-  /* --- 2b. Para llevar: tamaño de la bebida y filtro por tipo --- */
-  const drinks = [...document.querySelectorAll('.drink')];
-  if (drinks.length) {
-    const euro = n => `${n.toFixed(2).replace('.', ',')} €`;
+  /* --- 2b. Para llevar: filtro por tipo de bebida (el tamaño se elige en la ficha) --- */
+  const drinks = [...document.querySelectorAll('.menu .card')];
+  document.querySelectorAll('.drink-chips .chip').forEach(chip => chip.addEventListener('click', () => {
+    const type = chip.dataset.type;
     drinks.forEach(drink => {
-      const sizes = drink.querySelectorAll('.drink__size');
-      sizes.forEach(size => size.addEventListener('click', () => {
-        sizes.forEach(other => {
-          other.classList.toggle('drink__size--on', other === size);
-          other.setAttribute('aria-pressed', other === size);
-        });
-        drink.querySelector('.drink__price').textContent = euro(Number(drink.dataset.price) + Number(size.dataset.extra));
-      }));
+      const show = type === 'all' || drink.dataset.type === type;
+      if (show && drink.hidden && !reduceMotion) drink.animate({ opacity: [0, 1], transform: ['scale(.96)', 'none'] }, { duration: 320, easing: 'ease-out' });
+      drink.hidden = !show;
     });
-    document.querySelectorAll('.drink-chips .chip').forEach(chip => chip.addEventListener('click', () => {
-      const type = chip.dataset.type;
-      drinks.forEach(drink => {
-        const show = type === 'all' || drink.dataset.cat === type;
-        if (show && drink.hidden && !reduceMotion) drink.animate({ opacity: [0, 1], transform: ['scale(.96)', 'none'] }, { duration: 320, easing: 'ease-out' });
-        drink.hidden = !show;
-      });
-    }));
-  }
+  }));
 
   /* --- 2c. Ficha de producto (cafés y bebidas) ---
      Precio = el del formato elegido (data-price) o el base, más los suplementos (data-add), por la cantidad */

@@ -125,7 +125,7 @@ h1, h2, h3 { font: inherit; }
 .page-hero--red { background: var(--red); color: #fff; }
 .page-hero--blue { background: var(--blue); }
 .page-hero--mint { background: var(--mint); }
-.page-hero--mauve { background: var(--mauve); color: #fff; }
+.page-hero--green { background: var(--green); }
 .page-hero--base { background: var(--base); }
 /* Hueco opcional a la derecha para una foto (About) */
 .page-hero__media { position: absolute; right: var(--gutter); top: 32px; bottom: 32px; width: 380px; }
@@ -476,24 +476,6 @@ h1, h2, h3 { font: inherit; }
 .drink-chips { margin-left: auto; }
 .menu { padding: var(--space-2) var(--gutter) var(--space-3); }
 .menu__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px 32px; }
-.drink { display: flex; flex-direction: column; overflow: hidden; background: #fff; border-radius: var(--r-box); box-shadow: 0 0 0 1px rgba(84, 57, 40, .12); color: var(--ink); }
-.drink[hidden] { display: none; }
-.drink__art { display: grid; place-items: center; height: 300px; overflow: hidden; border-bottom: 1px solid rgba(84, 57, 40, .12); }
-.drink__art svg { display: block; width: 140px; height: 170px; overflow: visible; }
-.drink__info { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 18px; }
-.drink__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.drink__name { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 18px; line-height: 24px; }
-.drink__price { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 18px; line-height: 24px; white-space: nowrap; }
-.drink__desc { font-size: 14px; line-height: 20px; opacity: .7; }
-.drink__sizes { display: flex; gap: 6px; }
-.drink__size { padding: 5px 11px; border: 1.6px solid var(--ink); border-radius: 100px; color: var(--ink); font-weight: 800; font-size: 11px; line-height: 14px; letter-spacing: .4px; opacity: .55; }
-.drink__size--on { background: var(--ink); color: #fff; opacity: 1; }
-.drink__add { align-self: flex-start; margin-top: 4px; padding: 9px 18px; background: var(--red); border: 2px solid #fff; border-radius: 100px; filter: drop-shadow(2px 2px 0 var(--ink)); color: #fff; font-weight: 900; font-size: 11px; line-height: 14px; letter-spacing: .9px; text-transform: uppercase; }
-.steps { padding: 0 var(--gutter) var(--space-3); }
-.steps__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: var(--space-1); list-style: none; }
-.steps__item { display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #fff; border: 1.6px solid var(--ink); border-radius: var(--r-box); color: var(--ink); font-size: 16px; line-height: 24px; }
-.steps__item b { font-weight: 800; }
-.steps__num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 900; font-size: 18px; line-height: 1; }
 
 /* Toda la tarjeta de producto lleva a su ficha; favoritos y cesta quedan por encima del enlace */
 .card { position: relative; }
@@ -564,11 +546,6 @@ h1, h2, h3 { font: inherit; }
 .pairs__title { font-size: 28px; line-height: 30px; letter-spacing: -.5px; text-transform: uppercase; }
 .related { padding: 0 var(--gutter) var(--space-3); }
 .related__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: var(--space-1); }
-/* Las tarjetas de bebida también llevan a su ficha; tamaño y botón quedan por encima del enlace */
-.drink { position: relative; }
-.drink__sizes, .drink__add { position: relative; z-index: 2; }
-/* Bebidas con foto propia: la foto ocupa todo el hueco del vaso ilustrado */
-.drink__art--photo { background: #fff; }
-.drink__art--photo img, .pairs__art img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.drink__art--photo { padding: 14px 14px 0; }
 .pairs__art { overflow: hidden; }
+.pairs__art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.menu .card[hidden] { display: none; }

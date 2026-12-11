@@ -459,18 +459,14 @@ const SHOP_PRODUCTS = [
    Cada bebida se dibuja como un vaso ilustrado (caliente o con hielo) con sus colores.
    cat: caliente | frio | matcha | sin-cafe · top/bottom: colores de la bebida · sleeve: faja del vaso caliente */
 const DRINKS = [
-  { name: 'Flat white', cat: 'caliente', desc: 'Doble ristretto y leche sedosa', price: 3.2, cup: 'hot', sleeve: 'red', bg: 'blue' },
-  { name: 'Cappuccino', cat: 'caliente', desc: 'Espresso, leche y mucha espuma', price: 3, cup: 'hot', sleeve: 'brown', bg: 'green' },
-  { name: 'Espresso', cat: 'caliente', desc: 'Corto, intenso y con crema', price: 1.8, cup: 'hot', sleeve: 'mauve', bg: 'mint' },
-  { name: 'Iced Caramel Latte', cat: 'frio', desc: 'Espresso, avena, caramelo salado', price: 5.5, cup: 'iced', top: '#7a4a2a', bottom: '#f1e6d6', bg: 'blue', photo: 'product-cup-hand' },
-  { name: 'Cold brew', cat: 'frio', desc: '18 horas en frío, muy suave', price: 3.8, cup: 'iced', top: '#4a2c1a', bottom: '#6b4026', bg: 'mint' },
-  { name: 'Mango Cold Brew', cat: 'frio', desc: 'Cold brew, mango y maracuyá', price: 6.5, cup: 'iced', top: '#5a3420', bottom: '#f2a33a', bg: 'green', photo: 'product-straw-cup' },
-  { name: 'Matcha latte', cat: 'matcha', desc: 'Matcha ceremonial y leche', price: 4.2, cup: 'hot', sleeve: 'green', bg: 'mint' },
-  { name: 'Iced matcha', cat: 'matcha', desc: 'Matcha con hielo y avena', price: 4.5, cup: 'iced', top: '#8fb34a', bottom: '#f3efe2', bg: 'blue' },
-  { name: 'Matcha de fresa', cat: 'matcha', desc: 'Puré de fresa y matcha', price: 5.2, cup: 'iced', top: '#9cc25a', bottom: '#f08aa0', bg: 'green' },
-  { name: 'Blue Velvet Latte', cat: 'sin-cafe', desc: 'Guisante azul, vainilla, avena', price: 6, cup: 'iced', top: '#6fa8dc', bottom: '#eaf2fb', bg: 'mint', photo: 'product-iced-blue' },
-  { name: 'Chai latte', cat: 'sin-cafe', desc: 'Especias, té negro y leche', price: 3.9, cup: 'hot', sleeve: 'mint', bg: 'blue' },
-  { name: 'Chocolate caliente', cat: 'sin-cafe', desc: 'Cacao al 70 % y leche', price: 3.5, cup: 'hot', sleeve: 'brown', bg: 'green' },
+  { name: 'Iced Caramel Latte', cat: 'frio', desc: 'Espresso, avena, caramelo salado', price: 5.5, cup: 'iced', top: '#7a4a2a', bottom: '#f1e6d6', bg: 'blue', photo: 'drink-card-iced-caramel.jpg' },
+  { name: 'Cold brew', cat: 'frio', desc: 'Cold brew de 18 horas y leche fría', price: 3.8, cup: 'iced', top: '#4a2c1a', bottom: '#6b4026', bg: 'mint', photo: 'drink-card-iced-latte.jpg' },
+  { name: 'Iced mocha', cat: 'frio', desc: 'Espresso, chocolate y leche fría', price: 5.2, cup: 'iced', top: '#5a3420', bottom: '#e8d6b8', bg: 'blue', photo: 'drink-card-iced-mocha.jpg' },
+  { name: 'Mango Cold Brew', cat: 'frio', desc: 'Cold brew, mango y maracuyá', price: 6.5, cup: 'iced', top: '#5a3420', bottom: '#f2a33a', bg: 'green', photo: 'drink-card-mango.jpg' },
+  { name: 'Iced matcha', cat: 'matcha', desc: 'Matcha con hielo y avena', price: 4.5, cup: 'iced', top: '#8fb34a', bottom: '#f3efe2', bg: 'blue', photo: 'drink-card-iced-matcha.jpg' },
+  { name: 'Blue Velvet Latte', cat: 'sin-cafe', desc: 'Guisante azul, vainilla, avena', price: 6, cup: 'iced', top: '#6fa8dc', bottom: '#eaf2fb', bg: 'mint', photo: 'drink-card-blue-velvet.jpg' },
+  { name: 'Nube de coco', cat: 'sin-cafe', desc: 'Leche de coco, espirulina azul y espuma', price: 5.8, cup: 'iced', top: '#eaf2fb', bottom: '#6fa8dc', bg: 'blue', photo: 'drink-card-blue-cloud.jpg' },
+  { name: 'Taro latte', cat: 'sin-cafe', desc: 'Taro, perlas de tapioca y helado', price: 6.2, cup: 'iced', top: '#b9a3d6', bottom: '#efe6f5', bg: 'mint', photo: 'drink-card-taro.jpg' },
 ];
 
 const euro = n => `${n.toFixed(2).replace('.', ',')} €`;
@@ -512,19 +508,22 @@ function cupArt(d, i) {
     </svg>`;
 }
 
-function drinkCard(d, i) {
+function drinkCard(d) {
   return `
-    <article class="drink" data-cat="${d.cat}" data-price="${d.price}">
+    <article class="card" data-type="${d.cat}">
       <a class="card__link" href="producto.html?b=${slugOf(d.name)}" aria-label="Ver ${d.name}"></a>
-      ${d.photo ? `<div class="drink__art drink__art--photo"><img src="${IMG}${d.photo}.png" alt="${d.name}"></div>` : `<div class="drink__art" style="background:var(--${d.bg})">${cupArt(d, i)}</div>`}
-      <div class="drink__info">
-        <div class="drink__row"><h3 class="drink__name">${d.name}</h3><p class="drink__price">${euro(d.price)}</p></div>
-        <p class="drink__desc">${d.desc}</p>
-        <div class="drink__sizes" role="group" aria-label="Tamaño">
-          <button class="drink__size drink__size--on" type="button" data-extra="0" aria-pressed="true">Normal</button>
-          <button class="drink__size" type="button" data-extra="0.6" aria-pressed="false">Grande +0,60 €</button>
+      <div class="card__media">
+        <div class="card__frame"><img src="${IMG}${d.photo}" alt="${d.name}" style="left:0;top:0;width:100%;height:100%"></div>
+        <button class="card__fav" type="button" aria-label="Añadir a favoritos"><img src="${ICON}heart-17.svg" alt=""></button>
+        <button class="card__add" type="button" aria-label="Añadir al pedido"><span class="card__plus" aria-hidden="true">+</span><span class="card__add-label" aria-hidden="true">Añadir</span></button>
+      </div>
+      <div class="card__info">
+        <p class="card__cat">${DRINK_TYPES[d.cat]}</p>
+        <div class="card__row">
+          <h3 class="card__name">${d.name}</h3>
+          <p class="card__price">${euro(d.price)}</p>
         </div>
-        <button class="drink__add" type="button">Añadir <span aria-hidden="true">+</span></button>
+        <p class="card__desc">${d.desc}</p>
       </div>
     </article>`;
 }
@@ -534,15 +533,15 @@ function drinkCard(d, i) {
    Datos de cada café (inventados), por su nombre convertido en dirección: "Maji Kenya" → maji-kenya.
    roast: tueste de 1 (claro) a 5 (oscuro) · pairs: bebida de Para llevar con la que combina */
 const COFFEES = {
-  'roasting-party': { origin: 'Colombia', region: 'Huila', producer: 'Finca La Esperanza', variety: 'Caturra', process: 'Lavado', altitude: '1.700 m', roast: 3, notes: ['Toffee', 'Manzana roja', 'Cacao'], pairs: 'Flat white', story: 'Nuestro café de la casa: dulce, redondo y fácil de querer. El que servimos en barra cuando alguien no sabe qué pedir.' },
-  'crumb-and-brew': { origin: 'Brasil', region: 'Cerrado Mineiro', producer: 'Fazenda Santa Inês', variety: 'Mundo Novo', process: 'Natural', altitude: '1.100 m', roast: 4, notes: ['Caramelo', 'Nuez', 'Cuerpo suave'], pairs: 'Cappuccino', story: 'Molido para cafetera de filtro y moka. Un café de todos los días, de los que huelen a desayuno largo.' },
-  'espresso-blend': { origin: 'Brasil y Etiopía', region: 'Mogiana y Sidamo', producer: 'Varios productores', variety: 'Bourbon y heirloom', process: 'Natural y lavado', altitude: '1.200–1.900 m', roast: 4, notes: ['Chocolate negro', 'Avellana', 'Toffee'], pairs: 'Cappuccino', story: 'La mezcla de nuestra barra. Pensada para espresso, aguanta la leche sin perder el dulzor.' },
+  'roasting-party': { origin: 'Colombia', region: 'Huila', producer: 'Finca La Esperanza', variety: 'Caturra', process: 'Lavado', altitude: '1.700 m', roast: 3, notes: ['Toffee', 'Manzana roja', 'Cacao'], pairs: 'Iced Caramel Latte', story: 'Nuestro café de la casa: dulce, redondo y fácil de querer. El que servimos en barra cuando alguien no sabe qué pedir.' },
+  'crumb-and-brew': { origin: 'Brasil', region: 'Cerrado Mineiro', producer: 'Fazenda Santa Inês', variety: 'Mundo Novo', process: 'Natural', altitude: '1.100 m', roast: 4, notes: ['Caramelo', 'Nuez', 'Cuerpo suave'], pairs: 'Iced mocha', story: 'Molido para cafetera de filtro y moka. Un café de todos los días, de los que huelen a desayuno largo.' },
+  'espresso-blend': { origin: 'Brasil y Etiopía', region: 'Mogiana y Sidamo', producer: 'Varios productores', variety: 'Bourbon y heirloom', process: 'Natural y lavado', altitude: '1.200–1.900 m', roast: 4, notes: ['Chocolate negro', 'Avellana', 'Toffee'], pairs: 'Iced mocha', story: 'La mezcla de nuestra barra. Pensada para espresso, aguanta la leche sin perder el dulzor.' },
   'pepper-colombia': { origin: 'Colombia', region: 'Tolima', producer: 'Asociación Los Pinos', variety: 'Castillo', process: 'Honey', altitude: '1.900 m', roast: 2, notes: ['Panela', 'Naranja', 'Té negro'], pairs: 'Iced Caramel Latte', story: 'Un honey jugoso y brillante, con un final que recuerda al té. Nos encanta en frío.' },
-  'twelve-capsules': { origin: 'Centroamérica', region: 'Honduras y Guatemala', producer: 'Varios productores', variety: 'Catuaí y Bourbon', process: 'Lavado', altitude: '1.400 m', roast: 4, notes: ['Intenso', 'Frutos secos', 'Mucha crema'], pairs: 'Espresso', story: 'Cápsulas compostables compatibles con Nespresso®. Nuestro espresso de siempre, en casa.' },
+  'twelve-capsules': { origin: 'Centroamérica', region: 'Honduras y Guatemala', producer: 'Varios productores', variety: 'Catuaí y Bourbon', process: 'Lavado', altitude: '1.400 m', roast: 4, notes: ['Intenso', 'Frutos secos', 'Mucha crema'], pairs: 'Iced mocha', story: 'Cápsulas compostables compatibles con Nespresso®. Nuestro espresso de siempre, en casa.' },
   'maji-kenya': { origin: 'Kenia', region: 'Nyeri', producer: 'Cooperativa Gikanda', variety: 'SL28 y SL34', process: 'Lavado', altitude: '1.800 m', roast: 2, notes: ['Grosella negra', 'Pomelo', 'Miel'], pairs: 'Cold brew', story: 'Un Kenia de manual: ácido, jugoso y lleno de fruta. Para quien quiere que el café le sorprenda.' },
-  'nebula-noir': { origin: 'Brasil', region: 'Sul de Minas', producer: 'Varios productores', variety: 'Catuaí', process: 'Natural', altitude: '1.000 m', roast: 5, notes: ['Cacao negro', 'Melaza', 'Tostado'], pairs: 'Chocolate caliente', story: 'Café soluble de especialidad: se disuelve en agua caliente y sabe a café de verdad. Para la oficina o el camping.' },
-  'kindred-pods': { origin: 'Guatemala', region: 'Huehuetenango', producer: 'Finca El Injerto', variety: 'Bourbon', process: 'Lavado', altitude: '1.600 m', roast: 3, notes: ['Chocolate con leche', 'Cereza', 'Almendra'], pairs: 'Flat white', story: 'Nuestro Guatemala en cápsula compostable: dulce, equilibrado y con un punto de fruta roja.' },
-  'kindred-house': { origin: 'Guatemala', region: 'Huehuetenango', producer: 'Finca El Injerto', variety: 'Bourbon', process: 'Lavado', altitude: '1.600 m', roast: 3, notes: ['Cacao', 'Cereza', 'Almendra'], pairs: 'Flat white', story: 'El favorito de nuestros clientes: dulce, equilibrado y con un punto de fruta roja. Va bien con todo.' },
+  'nebula-noir': { origin: 'Brasil', region: 'Sul de Minas', producer: 'Varios productores', variety: 'Catuaí', process: 'Natural', altitude: '1.000 m', roast: 5, notes: ['Cacao negro', 'Melaza', 'Tostado'], pairs: 'Cold brew', story: 'Café soluble de especialidad: se disuelve en agua caliente y sabe a café de verdad. Para la oficina o el camping.' },
+  'kindred-pods': { origin: 'Guatemala', region: 'Huehuetenango', producer: 'Finca El Injerto', variety: 'Bourbon', process: 'Lavado', altitude: '1.600 m', roast: 3, notes: ['Chocolate con leche', 'Cereza', 'Almendra'], pairs: 'Iced Caramel Latte', story: 'Nuestro Guatemala en cápsula compostable: dulce, equilibrado y con un punto de fruta roja.' },
+  'kindred-house': { origin: 'Guatemala', region: 'Huehuetenango', producer: 'Finca El Injerto', variety: 'Bourbon', process: 'Lavado', altitude: '1.600 m', roast: 3, notes: ['Cacao', 'Cereza', 'Almendra'], pairs: 'Iced Caramel Latte', story: 'El favorito de nuestros clientes: dulce, equilibrado y con un punto de fruta roja. Va bien con todo.' },
 };
 
 const slugOf = name => name.toLowerCase().replace('&', 'and').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -562,8 +561,8 @@ const RECIPES = {
 };
 
 /* Opciones de las bebidas para llevar */
-const DRINK_TYPES = { caliente: 'Café caliente', frio: 'Frío', matcha: 'Matcha', 'sin-cafe': 'Sin café' };
-const NO_MILK = ['Espresso', 'Cold brew', 'Mango Cold Brew'];
+const DRINK_TYPES = { frio: 'Con café', matcha: 'Matcha', 'sin-cafe': 'Sin café' };
+const NO_MILK = ['Espresso', 'Mango Cold Brew'];
 const MILKS = [['Entera', 0], ['Avena', .3], ['Almendra', .3], ['Sin lactosa', 0]];
 
 /* Grupo de opciones. mode: single (una) o multi (varias). Cada opción: [texto, { price | add }] */
@@ -653,7 +652,7 @@ function coffeePage(slug) {
     </section>
     ${drink ? `
     <a class="pairs" href="producto.html?b=${slugOf(drink.name)}">
-      <span class="pairs__art" style="background:var(--${drink.bg})">${drink.photo ? `<img src="${IMG}${drink.photo}.png" alt="">` : cupArt(drink, 'pair')}</span>
+      <span class="pairs__art" style="background:var(--${drink.bg})">${drink.photo ? `<img src="${IMG}${drink.photo}" alt="">` : cupArt(drink, 'pair')}</span>
       <span class="pairs__text">
         <span class="eyebrow">Combina con</span>
         <span class="pairs__title display">Pruébalo en barra: ${drink.name}</span>
@@ -676,7 +675,7 @@ function drinkPage(d) {
   return `
     <nav class="crumbs" aria-label="Estás aquí"><a href="${PAGES.togo}">Para llevar</a><span aria-hidden="true">/</span><span>${DRINK_TYPES[d.cat]}</span><span aria-hidden="true">/</span><span aria-current="page">${d.name}</span></nav>
     <section class="product">
-      ${d.photo ? `<div class="product__photo"><img src="${IMG}${d.photo}.png" alt="${d.name}"></div>` : `<div class="product__photo product__photo--art" style="background:var(--${d.bg})">${cupArt(d, `page-${index}`)}</div>`}
+      ${d.photo ? `<div class="product__photo"><img src="${IMG}${d.photo}" alt="${d.name}"></div>` : `<div class="product__photo product__photo--art" style="background:var(--${d.bg})">${cupArt(d, `page-${index}`)}</div>`}
       <div class="product__buy">
         <header class="product__head">
           <p class="eyebrow">Para llevar · ${DRINK_TYPES[d.cat]}</p>
@@ -702,7 +701,7 @@ function drinkPage(d) {
     </section>
     <section class="related">
       <h2 class="section-title display">Más para llevar</h2>
-      <div class="related__grid">${related.map(other => drinkCard(other, `rel-${DRINKS.indexOf(other)}`)).join('')}</div>
+      <div class="related__grid">${related.map(drinkCard).join('')}</div>
     </section>`;
 }
 
