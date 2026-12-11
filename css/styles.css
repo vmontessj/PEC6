@@ -173,7 +173,7 @@ h1, h2, h3 { font: inherit; }
 .hero__title { padding-top: 18px; font-size: 60px; line-height: 55px; letter-spacing: -1.44px; white-space: nowrap; }
 .hero__text { padding-top: 20px; width: 420px; box-sizing: content-box; font-size: 17px; line-height: 24.65px; color: var(--mauve); }
 .hero__cta { display: flex; padding-top: 24px; }
-.hero__badge { position: absolute; left: 392px; top: -27px; display: grid; place-items: center; height: 50px; padding: 0 20px; background: var(--mint); border: 2.4px solid var(--ink); border-radius: 100px; transform: rotate(8deg); color: #fff; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-variation-settings: 'opsz' 14, 'wdth' 100; font-size: 11px; line-height: 16.5px; letter-spacing: .88px; text-transform: uppercase; white-space: nowrap; }
+.hero__badge { position: absolute; left: 392px; top: -27px; display: grid; place-items: center; height: 50px; padding: 0 20px; background: var(--green); border: 2.4px solid var(--ink); border-radius: 100px; transform: rotate(8deg); color: #fff; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-variation-settings: 'opsz' 14, 'wdth' 100; font-size: 11px; line-height: 16.5px; letter-spacing: .88px; text-transform: uppercase; white-space: nowrap; }
 
 .home-stack { display: flex; flex-direction: column; gap: 30px; padding-top: 40px; }
 .block { display: flex; flex-direction: column; gap: var(--space-1); }
@@ -584,3 +584,8 @@ h1, h2, h3 { font: inherit; }
 .cart-empty__title { font-size: 40px; line-height: 40px; letter-spacing: -1px; text-transform: uppercase; }
 .cart-empty__actions { display: flex; gap: 12px; margin-top: 8px; }
 .tool__badge[hidden] { display: none; }
+
+/* Fotos de café: un mismo tono suave y cálido para que convivan aunque vengan de sesiones distintas */
+.card[data-kind="coffee"] .card__frame img,
+.product[data-kind="coffee"] .product__photo img,
+.shop-favs .card__frame img { filter: saturate(.88) contrast(1.04) brightness(1.03) sepia(.08); }

@@ -36,7 +36,7 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 ## Animaciones
 
 - Dirección actual (2026-11-09): marca divertida, creativa y colorida, sin predominio del blanco y negro, con un aspecto algo más limpio. Personalidad con etiquetas y pegatinas, y sin redondear todas las esquinas. Se depuran animaciones, no se eliminan en bloque.
-- Se quedan: insignia que oscila, flor que gira, aparición con scroll (más limpia) y los tres banners. La imagen del hero es totalmente estática, también en el hover de la tarjeta, y la tarjeta no sigue al ratón. El hover de productos debe ser más reducido.
+- Se quedan: insignia que oscila, flor que gira, aparición con scroll solo en bloques grandes sueltos (destacados, cita, capítulo y mapa), sin cascada y los tres banners. La imagen del hero es totalmente estática, también en el hover de la tarjeta, y la tarjeta no sigue al ratón. El hover de productos debe ser más reducido.
 - Los estados hover están en la página "UI KIT IA (ASSETS)" de Figma (nodo 2-2) como variantes de color. No tienen datos de animación: los tiempos los decide la IA.
 - `css/animations.css`: hover y keyframes. `js/animations.js`: títulos letra a letra, aparición con scroll, banners y física.
 - Las cápsulas de "Our vibe" usan Matter.js 0.20.0 desde cdnjs. Sin conexión se quedan en su posición de Figma.
@@ -65,6 +65,12 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 - Solo se escriben hechos reales del proyecto. Las conclusiones personales las aporta la autora.
 
 ## Registro de decisiones
+
+- 2026-12-11: fuera la aparición en cascada al hacer scroll (a petición de la autora, era demasiado): tarjetas, rejillas, cronología, paneles, tarjeta de sellos y polaroids aparecen ya colocadas. Solo los bloques grandes sueltos (`.highlight`, `.quote`, `.chapter`, `.visit__map`) entran con un fundido corto de 14 px, todos a la vez.
+
+- 2026-12-11: fotos de bebidas `drink-card-*.jpg` regeneradas con menos luz (a petición de la autora, se veían quemadas): el script ya no aclara toda la foto para dejar el fondo blanco, solo blanquea los píxeles parecidos al fondo (tomado de las dos esquinas más claras, para que una mano en la esquina no lo falsee) y el vaso conserva su luz original. Fuera la pegatina de bocadillo "Pero primero, café." de "Lo más destacado" del inicio.
+
+- 2026-12-11: fase 3 del plan de limpieza visual (imagen coherente), hasta donde llega el código: las fotos de café (tarjetas, favoritos y ficha) llevan un mismo tono suave y cálido con un filtro CSS, para que convivan aunque vengan de sesiones distintas; las bebidas no, porque ya están normalizadas sobre blanco. La insignia "Recién hecho" del hero pasa de menta a verde, para que el hero tenga un solo verde. Animaciones decorativas más tranquilas: la insignia oscila 4–8° cada 5 s (antes 4–13° cada 2,6 s), la pegatina de los destacados se balancea cada 5 s y el aviso del botón de vídeo late 3 veces en vez de siempre. Pendiente de la autora: fotos de café con el mismo encuadre y fondo (o recortarlas con una herramienta de IA) y fotos sin logos de otras marcas (La Levrie, Cozy Time y similares).
 
 - 2026-12-11: fase 2 del plan de limpieza visual (orden y respiración): `--space-1` 40 px y `--space-3` 128 px. Dos radios: `--r-box` 16 px (tarjetas, fotos, paneles, carnés, recompensas) y `--r-ctrl` redondo del todo (botones, campos, chips, etiquetas); la foto de Nosotros deja la forma de hoja. Todas las rejillas de tarjetas a 4 columnas con 32 px entre columnas y 48 px entre filas (el inicio pasa de flex a rejilla). Cabecera fija al hacer scroll, translúcida con desenfoque, filo suave y menú a 16 px con más separación; el resumen de la cesta se queda bajo ella. Pie más ligero: más relleno, letra de 16 px, títulos atenuados, boletín sin caja blanca y franja inferior sin mayúsculas; la pegatina del pie va entre el lema y las columnas, y Nosotros ya no lleva (chocaba con la del final de la página).
 

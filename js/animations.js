@@ -59,13 +59,10 @@ if (canAnimate) {
   }, { threshold: .2 });
   titles.forEach(t => titleObserver.observe(t));
 
-  /* --- 4. Aparición al hacer scroll --- */
-  const items = document.querySelectorAll('.card, .art, .highlight, .milestone, .panel, .loyalty, .polaroid, .quote, .chapter, .visit__map');
-  items.forEach(el => {
-    const siblings = [...el.parentElement.children];
-    el.style.setProperty('--d', `${Math.min(siblings.indexOf(el), 6) * 60}ms`);
-    el.classList.add('reveal');
-  });
+  /* --- 4. Aparición al hacer scroll ---
+     Solo los bloques grandes y sueltos, todos a la vez y con un movimiento corto.
+     Las tarjetas, rejillas y listas ya no aparecen en cascada (decisión de la autora). */
+  document.querySelectorAll('.highlight, .quote, .chapter, .visit__map').forEach(el => el.classList.add('reveal'));
 
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(({ isIntersecting, target }) => {
