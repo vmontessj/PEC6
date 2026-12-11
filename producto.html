@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café · Brew&amp;Co</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Braah+One&family=Cousine:wght@700&family=DM+Sans:opsz,wght@9..40,100..1000&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="js/curtain.js"></script>
+</head>
+<body>
+<div class="page">
+  <div data-c="header"></div>
+
+  <main>
+    <!-- La ficha se genera en js/components.js a partir de ?c= en la dirección (por ejemplo producto.html?c=maji-kenya) -->
+    <div data-c="productPage"></div>
+  </main>
+
+  <div data-c="footer"></div>
+</div>
+<script src="js/components.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/interactions.js"></script>
+</body>
+</html>

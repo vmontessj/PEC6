@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para llevar · Brew&amp;Co</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Braah+One&family=Cousine:wght@700&family=DM+Sans:opsz,wght@9..40,100..1000&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="js/curtain.js"></script>
+</head>
+<body>
+<div class="page">
+  <div data-c="header"></div>
+
+  <main>
+    <section class="page-hero page-hero--mauve">
+      <div data-c="sticker" data-name="burst" data-x="1120" data-y="110" data-rot="8" data-color="green" data-line1="SIN" data-line2="COLAS"></div><div data-c="sticker" data-name="ticket" data-x="860" data-y="230" data-rot="-4" data-color="mint" data-top="RECOGIDA" data-big="EN 10 MIN" data-icon="cup"></div><div class="page-hero__stack">
+        <p class="eyebrow">Pide y recoge</p>
+        <h1 class="page-hero__title display">PARA LLEVAR</h1>
+        <p class="page-hero__sub">Pide online y recógelo en barra sin hacer cola.</p>
+      </div>
+    </section>
+
+    <!-- Barra del pedido: tienda, hora de recogida y tipo de bebida -->
+    <div class="order-bar">
+      <label class="order-bar__field">
+        <span>Recoger en</span>
+        <span class="sort__box"><select aria-label="Tienda de recogida"><option>Brew&amp;Co Centro</option><option>Brew&amp;Co Barrio Norte</option></select><img src="assets/icons/chevron-down.svg" alt="" width="10" height="6"></span>
+      </label>
+      <label class="order-bar__field">
+        <span>Hora</span>
+        <span class="sort__box"><select aria-label="Hora de recogida"><option>Lo antes posible (10 min)</option><option>En 20 minutos</option><option>En 30 minutos</option></select><img src="assets/icons/chevron-down.svg" alt="" width="10" height="6"></span>
+      </label>
+      <div class="chips drink-chips" role="group" aria-label="Tipo de bebida">
+        <button class="chip chip--on" type="button" data-type="all">Todo</button>
+        <button class="chip" type="button" data-type="caliente">Café caliente</button>
+        <button class="chip" type="button" data-type="frio">Fríos</button>
+        <button class="chip" type="button" data-type="matcha">Matcha</button>
+        <button class="chip" type="button" data-type="sin-cafe">Sin café</button>
+      </div>
+    </div>
+
+    <section class="menu" aria-label="Carta para llevar">
+      <div class="menu__grid"><div data-c="drinks"></div></div>
+    </section>
+
+    <!-- Cómo funciona, en tres pasos -->
+    <section class="steps" aria-labelledby="steps-title">
+      <h2 class="section-title display" id="steps-title">Así de fácil</h2>
+      <ol class="steps__list">
+        <li class="steps__item"><span class="steps__num">1</span><b>Elige</b> tu bebida, el tamaño y la leche que prefieras.</li>
+        <li class="steps__item"><span class="steps__num">2</span><b>Paga</b> online y suma un sello a tu tarjeta de fidelidad.</li>
+        <li class="steps__item"><span class="steps__num">3</span><b>Recoge</b> en barra a la hora elegida, sin hacer cola.</li>
+      </ol>
+    </section>
+  </main>
+
+  <div data-c="footer"></div>
+</div>
+<script src="js/components.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/interactions.js"></script>
+</body>
+</html>

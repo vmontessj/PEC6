@@ -13,7 +13,7 @@ const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
 /* --- 1. Página actual --- */
 const here = location.pathname.split('/').pop() || 'index.html';
-const currentLink = document.querySelector(`.nav__link[href="${here}"]`);
+const currentLink = document.querySelector(`.nav__link[href="${here === 'producto.html' ? (location.search.includes('b=') ? 'para-llevar.html' : 'tienda.html') : here}"]`);
 if (currentLink) currentLink.setAttribute('aria-current', 'page');
 
 if (canAnimate) {
@@ -60,7 +60,7 @@ if (canAnimate) {
   titles.forEach(t => titleObserver.observe(t));
 
   /* --- 4. Aparición al hacer scroll --- */
-  const items = document.querySelectorAll('.card, .art, .highlight, .milestone, .panel, .loyalty, .polaroid, .quote, .chapter, .visit__map');
+  const items = document.querySelectorAll('.card, .drink, .steps__item, .art, .highlight, .milestone, .panel, .loyalty, .polaroid, .quote, .chapter, .visit__map');
   items.forEach(el => {
     const siblings = [...el.parentElement.children];
     el.style.setProperty('--d', `${Math.min(siblings.indexOf(el), 6) * 60}ms`);

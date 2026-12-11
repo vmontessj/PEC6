@@ -197,3 +197,20 @@ html.anim .polaroid.polaroid--held.reveal, html.anim .polaroid.polaroid--held.re
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* --- Para llevar: el vaso se levanta un poco al pasar por la tarjeta --- */
+.drink__art svg { transition: translate .7s cubic-bezier(.25, .1, .25, 1), rotate .7s cubic-bezier(.25, .1, .25, 1); }
+.drink:hover .drink__art svg { translate: 0 -6px; rotate: -3deg; }
+.drink__size { transition: background-color .25s ease, color .25s ease, opacity .25s ease; }
+.drink__size:not(.drink__size--on):hover { opacity: 1; }
+.drink__add { transition: translate .3s ease, filter .3s ease; }
+.drink__add:hover { translate: -1px -1px; filter: drop-shadow(3px 3px 0 var(--ink)); }
+
+/* --- Ficha de producto --- */
+.choice, .product__qty button { transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+.choice:not(.is-on):hover, .product__qty button:hover { background: rgba(192, 212, 127, .45); border-color: var(--ink); }
+.product__photo img, .product__photo--art svg { transition: scale 1.2s cubic-bezier(.25, .1, .25, 1), rotate 1.2s cubic-bezier(.25, .1, .25, 1); }
+.product__photo:hover img { scale: 1.03; }
+.product__photo--art:hover svg { rotate: -3deg; }
+.pairs { transition: box-shadow .3s ease; }
+.pairs:hover { box-shadow: 0 0 0 1.6px var(--ink); }

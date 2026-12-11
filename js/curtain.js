@@ -8,9 +8,11 @@
   const COLORS = {
     'index.html': '#543928',
     'tienda.html': '#c7243a',
+    'producto.html': '#c7243a',
     'collabs.html': '#95c6e6',
     'about.html': '#c0d47f',
     'cuenta.html': '#8ad0bb',
+    'para-llevar.html': '#684b4b',
   };
   const root = document.documentElement;
   const pageOf = path => path.split('/').pop() || 'index.html';

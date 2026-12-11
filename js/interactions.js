@@ -12,8 +12,8 @@
   /* --- 1. Favoritos y cesta --- */
   const badge = document.querySelector('.tool__badge');
 
-  function addToBag() {
-    badge.textContent = Number(badge.textContent) + 1;
+  function addToBag(count = 1) {
+    badge.textContent = Number(badge.textContent) + count;
     badge.classList.remove('bump');
     void badge.offsetWidth; // reinicia la animación
     badge.classList.add('bump');
@@ -30,7 +30,8 @@
 
     const tag = document.createElement('span');
     tag.className = 'fly';
-    tag.textContent = '+1';
+    const count = Number(button.dataset.qty || 1);
+    tag.textContent = `+${count}`;
     tag.style.left = `${x}px`;
     tag.style.top = `${y}px`;
     document.body.append(tag);
@@ -41,7 +42,7 @@
       { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.5)`, opacity: .5 },
     ], { duration: 620, easing: 'cubic-bezier(.4, 0, .2, 1)' }).finished.then(() => {
       tag.remove();
-      addToBag();
+      addToBag(count);
     });
   }
 
@@ -49,9 +50,9 @@
     const fav = event.target.closest('.card__fav');
     if (fav) fav.classList.toggle('on');
 
-    const add = event.target.closest('.card__add');
+    const add = event.target.closest('.card__add, .drink__add, .product__add');
     if (add && badge) {
-      if (reduceMotion) addToBag();
+      if (reduceMotion) addToBag(Number(add.dataset.qty || 1));
       else flyToBag(add);
     }
   });
@@ -119,6 +120,66 @@
       }, { threshold: .5 });
       watcher.observe(stampsBox);
     }
+  }
+
+  /* --- 2b. Para llevar: tamaño de la bebida y filtro por tipo --- */
+  const drinks = [...document.querySelectorAll('.drink')];
+  if (drinks.length) {
+    const euro = n => `${n.toFixed(2).replace('.', ',')} €`;
+    drinks.forEach(drink => {
+      const sizes = drink.querySelectorAll('.drink__size');
+      sizes.forEach(size => size.addEventListener('click', () => {
+        sizes.forEach(other => {
+          other.classList.toggle('drink__size--on', other === size);
+          other.setAttribute('aria-pressed', other === size);
+        });
+        drink.querySelector('.drink__price').textContent = euro(Number(drink.dataset.price) + Number(size.dataset.extra));
+      }));
+    });
+    document.querySelectorAll('.drink-chips .chip').forEach(chip => chip.addEventListener('click', () => {
+      const type = chip.dataset.type;
+      drinks.forEach(drink => {
+        const show = type === 'all' || drink.dataset.cat === type;
+        if (show && drink.hidden && !reduceMotion) drink.animate({ opacity: [0, 1], transform: ['scale(.96)', 'none'] }, { duration: 320, easing: 'ease-out' });
+        drink.hidden = !show;
+      });
+    }));
+  }
+
+  /* --- 2c. Ficha de producto (cafés y bebidas) ---
+     Precio = el del formato elegido (data-price) o el base, más los suplementos (data-add), por la cantidad */
+  const product = document.querySelector('.product');
+  if (product) {
+    const price = product.querySelector('.product__price');
+    const qtyOut = product.querySelector('.product__qty output');
+    const addButton = product.querySelector('.product__add');
+    const euro = n => `${n.toFixed(2).replace('.', ',')} €`;
+    let qty = 1;
+    const update = () => {
+      const picked = [...product.querySelectorAll('.choice.is-on')];
+      const fixed = picked.find(c => c.dataset.price);
+      const unit = (fixed ? Number(fixed.dataset.price) : Number(price.dataset.base))
+        + picked.reduce((sum, c) => sum + Number(c.dataset.add || 0), 0);
+      price.textContent = euro(unit * qty);
+      qtyOut.textContent = qty;
+      addButton.dataset.qty = qty;
+    };
+    product.querySelectorAll('.choices').forEach(group => {
+      const options = group.querySelectorAll('.choice');
+      options.forEach(option => option.addEventListener('click', () => {
+        const single = group.dataset.mode === 'single';
+        options.forEach(other => {
+          const on = other === option ? (single || !other.classList.contains('is-on')) : (single ? false : other.classList.contains('is-on'));
+          other.classList.toggle('is-on', on);
+          other.setAttribute('aria-pressed', on);
+        });
+        update();
+      }));
+    });
+    product.querySelectorAll('.product__qty button').forEach(step => step.addEventListener('click', () => {
+      qty = Math.min(10, Math.max(1, qty + Number(step.dataset.step)));
+      update();
+    }));
   }
 
   /* --- 3. Filtros de la tienda --- */

@@ -51,7 +51,7 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 - `assets/icons` y `assets/img`: recursos con nombres legibles.
 - Ver la web: configuración `web` de `.claude/launch.json`, en http://localhost:8420. Abrir los HTML con doble clic también debería funcionar.
 - `js/components.js` escala el lienzo de 1440 px al ancho de la ventana con `zoom`. Aún no hay versión móvil propia.
-- MERCH enlaza a la tienda porque no hay página de merch diseñada.
+- No hay sección de merch (se quitó del menú el 2026-12-11). Las bebidas se piden en `para-llevar.html`; la tienda solo vende café.
 
 ## Pendiente de decidir
 
@@ -65,6 +65,14 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 - Solo se escriben hechos reales del proyecto. Las conclusiones personales las aporta la autora.
 
 ## Registro de decisiones
+
+- 2026-12-11: las bebidas con foto propia la usan en la carta, en su ficha y en "Combina con" (campo `photo` en `DRINKS`): Iced Caramel Latte (`product-cup-hand`), Mango Cold Brew (`product-straw-cup`) y Blue Velvet Latte (`product-iced-blue`), a petición de la autora. Las otras nueve siguen con vaso ilustrado hasta tener fotos. Hueco de imagen de las tarjetas de bebida a 300 px de alto.
+
+- 2026-12-11: la ficha sirve también para las bebidas (`producto.html?b=slug`, `drinkPage()`): vaso ilustrado grande sobre su color, tamaño Normal 240 ml / Grande 355 ml, leche (avena y almendra +0,30 €; no en espresso ni cold brew), extras (shot extra solo en bebidas con café, sirope, poco hielo en frías), tienda y hora de recogida, ingredientes y alérgenos, y "Más para llevar". Todas las tarjetas de bebida enlazan a su ficha y el menú marca PARA LLEVAR. Ficha más limpia (decisión de la autora): sin pegatinas sobre la foto ni bordes fuertes; notas de cata como etiquetas de color bajo el precio, opciones en pastillas `.choice` (grupos de una o varias) que recalculan el precio, ventajas en una línea discreta y desplegables con líneas finas.
+
+- 2026-12-11: ficha de producto (`producto.html?c=slug`, generada por `productPage()` con los datos de `COFFEES` en `js/components.js`, todos inventados): migas, foto grande con las notas de cata como pegatinas, origen y región, historia, precio, tueste de 1 a 5 en granos, formato (250 g / 1 kg; 10 / 30 cápsulas; 100 / 250 g de soluble) y cantidad que actualizan el precio, molienda por método solo en grano y molido, "Añadir a la cesta" (el +N vuela a la cesta), ventajas, desplegables Origen / Cómo prepararlo / Envíos, bloque "Combina con" que enlaza a una bebida de Para llevar y "También te gustará". Todas las tarjetas de producto enlazan a su ficha (las de bebidas, a Para llevar); en la ficha el menú marca CAFÉ.
+
+- 2026-12-11: fuera MERCH (no había página). Menú: CAFÉ (tienda de grano, molido, cápsulas y soluble; el favorito que era bebida pasa a ser la bolsa Crumb & Brew) · PARA LLEVAR (nueva `para-llevar.html`, cabecera malva y cortina malva) · COLABORACIONES · NOSOTROS. Para llevar: barra de pedido (tienda y hora de recogida), filtros Todo / Café caliente / Fríos / Matcha / Sin café, carta de 12 bebidas (`DRINKS` en `js/components.js`) dibujadas como vasos ilustrados SVG (caliente con faja o con hielo y pajita) porque no hay fotos de cada bebida, tamaño Normal/Grande que cambia el precio, "Añadir" con el +1 a la cesta y tres pasos "Así de fácil". El destacado de merch del inicio pasa a "Pide online" y enlaza a Para llevar.
 
 - 2026-12-11: movimientos más sutiles a petición de la autora: el logo solo se inclina -10° al pasar el ratón (antes giraba 360° y crecía) y los iconos de buscar, cuenta y cesta solo cambian a un fondo verde suave, sin crecer ni girar. Títulos grandes con más aire entre letras (H2 de -4,16 a -1,5 px; cabeceras de -9 a -2 px). Limpieza: fuera CSS sin uso (botones menta y verde, `serifless`, `nowrap`, banda verde, `panels`…), el código de sellos antiguo de `animations.js`, la imagen `account-order.png` y el icono `heart-11.svg`; el logo de las tarjetas de la cuenta es el componente `brand` en vez de SVG repetido. Pegatinas de Collabs recolocadas para no tapar el título.
 
