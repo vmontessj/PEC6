@@ -41,12 +41,10 @@ h1, h2, h3 { font: inherit; }
 
 /* --- Tipografías --- */
 .display { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-variation-settings: 'opsz' 96, 'wdth' 100; }
-.serifless { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 400; font-variation-settings: 'opsz' 14, 'wdth' 100; }
 .underlined { text-decoration: underline; text-decoration-thickness: from-font; text-underline-position: from-font; }
-.nowrap { white-space: nowrap; }
 
 /* Títulos de sección */
-.section-title { height: 69px; padding-top: 11px; color: var(--brown); font-size: 64px; line-height: 57.6px; letter-spacing: -4.16px; text-transform: uppercase; white-space: nowrap; }
+.section-title { height: 69px; padding-top: 11px; color: var(--brown); font-size: 64px; line-height: 57.6px; letter-spacing: -1.5px; text-transform: uppercase; white-space: nowrap; }
 .eyebrow { font-weight: 900; font-size: 11px; line-height: 10px; letter-spacing: 1.8px; text-transform: uppercase; white-space: nowrap; }
 
 /* --- Cabecera --- */
@@ -70,8 +68,6 @@ h1, h2, h3 { font: inherit; }
 /* --- Botones --- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 50px; padding: 0 21px; border: 3px solid #fff; border-radius: 100px; filter: drop-shadow(3px 3px 0 var(--ink)); color: #fff; font-weight: 900; font-size: 12px; line-height: 16.5px; letter-spacing: .88px; text-transform: uppercase; white-space: nowrap; }
 .btn--red { background: var(--red); }
-.btn--mint { background: var(--mint); }
-.btn--green { background: var(--green); }
 .btn--white { background: #fff; border-color: var(--brown); color: var(--brown); }
 
 .see-all { display: inline-flex; align-items: center; gap: 12px; padding-bottom: 6px; border-bottom: .8px solid var(--red); color: var(--brown); font-weight: 900; font-size: 12px; line-height: 16.5px; letter-spacing: .88px; text-transform: uppercase; white-space: nowrap; }
@@ -124,12 +120,11 @@ h1, h2, h3 { font: inherit; }
    y el color de la cortina de esa página. Texto blanco solo sobre rojo; en colores claros, tinta */
 .page-hero { position: relative; display: flex; align-items: flex-end; height: 400px; padding: 0 var(--gutter) 64px; border-bottom: .8px solid var(--ink); color: var(--ink); }
 .page-hero__stack { display: flex; flex-direction: column; gap: 24px; }
-.page-hero__title { font-size: 112px; line-height: 87.36px; letter-spacing: -8.96px; white-space: nowrap; }
+.page-hero__title { font-size: 112px; line-height: 87.36px; letter-spacing: -2px; white-space: nowrap; }
 .page-hero__sub { font-size: 16px; line-height: 24px; white-space: nowrap; }
 .page-hero--red { background: var(--red); color: #fff; }
 .page-hero--blue { background: var(--blue); }
 .page-hero--mint { background: var(--mint); }
-.page-hero--green { background: var(--green); }
 .page-hero--base { background: var(--base); }
 /* Hueco opcional a la derecha para una foto (About) */
 .page-hero__media { position: absolute; right: var(--gutter); top: 32px; bottom: 32px; width: 380px; }
@@ -139,7 +134,7 @@ h1, h2, h3 { font: inherit; }
 /* Cabecera destacada (About): mismo esquema, pero con el protagonismo del hero del inicio.
    La foto se apoya en un círculo verde, igual que el vaso del inicio */
 .page-hero--feature { height: 690px; padding-bottom: 88px; }
-.page-hero--feature .page-hero__title { font-size: 132px; line-height: 104px; letter-spacing: -8px; }
+.page-hero--feature .page-hero__title { font-size: 132px; line-height: 104px; letter-spacing: -2.4px; }
 .page-hero--feature .page-hero__sub { font-weight: 800; font-size: 22px; line-height: 28px; }
 .page-hero--feature .page-hero__media { top: 64px; bottom: 64px; width: 500px; right: 96px; }
 .page-hero__photo { position: relative; z-index: 1; }
@@ -186,7 +181,6 @@ h1, h2, h3 { font: inherit; }
 .block__head { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter); }
 .products-band { display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--gutter); }
 .products-band--blue { background: var(--blue); }
-.products-band--green { background: var(--green); }
 
 .home-collabs { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 931px; padding: 0 var(--gutter); }
 .home-collabs__head { width: 100%; }
@@ -197,7 +191,6 @@ h1, h2, h3 { font: inherit; }
 
 .home-shop { display: flex; flex-direction: column; gap: var(--space-3); padding: 0 var(--gutter) var(--space-3); }
 .home-shop__head { display: flex; align-items: center; justify-content: space-between; }
-.home-shop__head--end { align-items: flex-end; }
 .highlights { display: flex; align-items: center; justify-content: space-between; }
 .highlight { position: relative; width: 662px; height: 510px; }
 .highlight__frame { position: relative; height: 510px; background: var(--brown); border: 1.6px solid var(--brown); overflow: hidden; }
@@ -207,7 +200,7 @@ h1, h2, h3 { font: inherit; }
 .highlight__sticker span { padding: 8.941px 17.882px; background: var(--red); border: 2.682px solid #fff; border-radius: 17.882px; filter: drop-shadow(3.576px 3.576px 0 var(--brown)); transform: rotate(6.5deg); color: #fff; font-size: 43.81px; line-height: 39.43px; letter-spacing: -2.94px; text-transform: uppercase; white-space: pre; }
 
 .vibe { position: relative; height: 520px; background: var(--green); border-top: .8px solid var(--ink); overflow: hidden; }
-.vibe__title { position: absolute; left: var(--gutter); top: 64px; font-size: 64px; line-height: 57.6px; letter-spacing: -4.16px; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.vibe__title { position: absolute; left: var(--gutter); top: 64px; font-size: 64px; line-height: 57.6px; letter-spacing: -1.5px; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
 .pill { position: absolute; display: flex; align-items: center; justify-content: center; width: 220px; height: 78px; padding: 0 30px; border: 2px solid var(--brown); border-radius: 100px; filter: drop-shadow(0 3px 0 var(--brown)); color: var(--brown); font-size: 21px; line-height: 31.5px; letter-spacing: -.42px; text-transform: uppercase; white-space: nowrap; }
 
 /* ==========================================================================
@@ -247,7 +240,7 @@ h1, h2, h3 { font: inherit; }
 .shop-favs { display: grid; grid-template-columns: 300px 1fr; gap: var(--space-1); align-items: center; padding: var(--space-1); background: var(--blue); border: 1.6px solid var(--ink); border-radius: var(--r-box); }
 .shop-favs[hidden] { display: none; }
 .shop-favs__head { display: flex; flex-direction: column; gap: 14px; color: var(--ink); }
-.shop-favs__title { font-size: 40px; line-height: 40px; letter-spacing: -1.6px; text-transform: uppercase; }
+.shop-favs__title { font-size: 40px; line-height: 40px; letter-spacing: -.6px; text-transform: uppercase; }
 .shop-favs__text { font-size: 15px; line-height: 22px; }
 .shop-favs__row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .shop-main__stack { display: flex; flex-direction: column; gap: var(--space-2); }
@@ -268,7 +261,7 @@ h1, h2, h3 { font: inherit; }
 
 .collab-cta { display: grid; grid-template-columns: 884.8px 379.2px; grid-template-rows: 290px; gap: 80px; min-height: 450px; padding: var(--space-3) var(--gutter); background: var(--red); color: #fff; }
 .collab-cta__left { align-self: end; height: 152.55px; }
-.collab-cta__title { padding-top: 17px; font-size: 64px; line-height: 57.6px; letter-spacing: -4.16px; text-transform: uppercase; white-space: nowrap; }
+.collab-cta__title { padding-top: 17px; font-size: 64px; line-height: 57.6px; letter-spacing: -1.5px; text-transform: uppercase; white-space: nowrap; }
 .collab-cta__right { align-self: end; height: 125px; }
 .collab-cta__text { padding-bottom: 27px; width: 380px; font-size: 16px; line-height: 24px; }
 
@@ -282,7 +275,7 @@ h1, h2, h3 { font: inherit; }
 .side__out { display: flex; align-items: center; height: 89px; padding: 35px 3px 0; font-weight: 800; font-size: 13px; line-height: 16.5px; }
 
 .account__head { display: flex; align-items: flex-end; justify-content: space-between; color: var(--brown); }
-.account__title { padding-top: 10px; height: 76px; font-size: 40px; line-height: 66px; letter-spacing: -1.6px; text-transform: uppercase; white-space: nowrap; }
+.account__title { padding-top: 10px; height: 76px; font-size: 40px; line-height: 66px; letter-spacing: -.6px; text-transform: uppercase; white-space: nowrap; }
 .account__how { font-weight: 800; font-size: 11px; line-height: 15px; text-transform: uppercase; white-space: nowrap; color: var(--ink); }
 .account__cards { display: flex; flex-direction: column; gap: 32px; }
 
@@ -336,7 +329,6 @@ h1, h2, h3 { font: inherit; }
 .loyalty__code { font-family: 'Cousine', monospace; font-weight: 700; font-size: 20px; line-height: 24px; letter-spacing: -3px; white-space: pre; }
 
 
-.panels { display: grid; grid-template-columns: 1fr; gap: 32px; }
 .panel { display: flex; flex-direction: column; padding: 26px; background: #fff; border: 1.6px solid var(--brown); border-radius: var(--r-box); color: var(--ink); }
 .panel__head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: .8px solid var(--blue); color: var(--brown); }
 .panel__title { font-size: 20px; letter-spacing: -.4px; line-height: 30px; text-transform: uppercase; white-space: nowrap; }
@@ -410,7 +402,7 @@ h1, h2, h3 { font: inherit; }
 
 .timeline { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: var(--space-3) var(--gutter); background: transparent; color: var(--brown); }
 .timeline__head { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; }
-.timeline__title { width: auto; height: 69px; padding-top: 11px; font-size: 64px; line-height: 57.6px; letter-spacing: -4.16px; text-transform: uppercase; white-space: nowrap; }
+.timeline__title { width: auto; height: 69px; padding-top: 11px; font-size: 64px; line-height: 57.6px; letter-spacing: -1.5px; text-transform: uppercase; white-space: nowrap; }
 .timeline__note { font-size: 14px; line-height: 21.7px; white-space: nowrap; }
 .timeline__row { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; }
 .timeline__line { position: absolute; left: 108px; top: 15.25px; }

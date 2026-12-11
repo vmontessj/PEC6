@@ -20,6 +20,9 @@ const logo = (light) => `
   </a>`;
 
 const components = {
+  /* Logo sin enlace, para las tarjetas de la cuenta */
+  brand: () => `<div class="logo"><span class="logo__mark">${LOGO_MARK}</span><span class="logo__word">Brew&amp;Co</span></div>`,
+
   header: () => `
     <header class="header">
       <div class="header__inner">
@@ -93,7 +96,7 @@ const components = {
       </div>`;
   },
 
-  /* Filas de productos de la página de inicio. data-set="popular" muestra Most popular */
+  /* Filas de productos: la selección del inicio, o data-set="favs" para los favoritos de la tienda */
   products: ({ set }) => (set === 'favs' ? FAV_PRODUCTS : HOME_PRODUCTS).map(p => productCard(p)).join(''),
 
   /* Rejilla de la tienda */
@@ -120,7 +123,6 @@ const components = {
       ${art('7/span 3', '4/span 3', [['collab-overhead', -19.6, -60.6, 392, 523]], 'Vista desde arriba de una cafetería llena', 'events', 'Mercadillo del domingo', 'SEP 2026')}
     </div>`,
 
-  /* Mancha menta detrás del vaso del hero */
   /* Círculo verde detrás del vaso del hero */
   heroShape: () => `
     <div class="hero__shape" aria-hidden="true">

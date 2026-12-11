@@ -14,8 +14,6 @@
 /* --- Botones (variantes LinkButton de Figma) --- */
 .btn { --c: var(--brown); transition: background-color .22s ease, color .22s ease, border-color .22s ease, translate .28s var(--spring), filter .2s ease; }
 .btn--red { --c: var(--red); }
-.btn--mint { --c: var(--mint); }
-.btn--green { --c: var(--green); }
 .btn__arrow {
   display: block; width: 18px; height: 18px; background: currentColor; transition: translate .28s var(--spring);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 9H14.25'/%3E%3Cpath d='M10.5 5.25L14.25 9L10.5 12.75'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -30,12 +28,11 @@
 /* --- Navegación --- */
 .nav__line { transition: width .32s var(--smooth); }
 .nav__link:hover .nav__line, .nav__link:focus-visible .nav__line, .nav__link[aria-current="page"] .nav__line { width: 100%; }
-.tool { transition: background-color .2s ease, scale .28s var(--spring), rotate .28s var(--spring); }
-.tool:hover { background: var(--green); scale: 1.12; rotate: -8deg; }
-.tool:active { scale: .92; }
+.tool { transition: background-color .3s ease; }
+.tool:hover, .tool:focus-visible { background: rgba(192, 212, 127, .55); }
 .tool__badge.bump { animation: bump .5s var(--spring); }
-.logo__mark { transition: rotate .45s var(--spring), scale .3s var(--spring); }
-a.logo:hover .logo__mark { rotate: 360deg; scale: 1.1; }
+.logo__mark { transition: rotate .5s cubic-bezier(.25, .1, .25, 1); }
+a.logo:hover .logo__mark { rotate: -10deg; }
 
 .see-all img { transition: translate .28s var(--spring); }
 .see-all { transition: color .2s ease, border-color .2s ease; }
@@ -134,7 +131,6 @@ html.anim .split:not(.in) .ch { translate: 0 .5em; opacity: 0; }
 html.anim .reveal { transition: opacity .5s ease var(--d, 0s), translate .7s var(--smooth) var(--d, 0s), scale .5s var(--soft) var(--d, 0s), transform .3s var(--smooth), background-color .3s ease, filter .3s ease; }
 html.anim .reveal.done { transition: transform .3s var(--smooth), background-color .3s ease, filter .3s ease; }
 html.anim .reveal:not(.in) { opacity: 0; translate: 0 28px; }
-html.anim .reveal.reveal--pop:not(.in) { translate: 0 0; scale: .75; }
 
 /* Portada */
 html.anim .hero__card { animation: card-in .6s var(--smooth) both .1s; }

@@ -61,13 +61,11 @@ if (canAnimate) {
 
   /* --- 4. Aparición al hacer scroll --- */
   const items = document.querySelectorAll('.card, .art, .highlight, .milestone, .panel, .loyalty, .polaroid, .quote, .chapter, .visit__map');
-  const stamps = document.querySelectorAll('.stamp');
-  [...items, ...stamps].forEach(el => {
+  items.forEach(el => {
     const siblings = [...el.parentElement.children];
     el.style.setProperty('--d', `${Math.min(siblings.indexOf(el), 6) * 60}ms`);
     el.classList.add('reveal');
   });
-  stamps.forEach(s => s.classList.add('reveal--pop'));
 
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(({ isIntersecting, target }) => {
