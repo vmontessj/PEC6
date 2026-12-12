@@ -577,4 +577,53 @@
       photo.addEventListener('pointercancel', release);
     });
   }
+
+  /* --- 6. Pegatinas que se despegan ---
+     Cada pegatina lleva una copia en blanco (su reverso). Al pasar el ratón se dobla la esquina
+     inferior derecha de la propia forma: se busca el punto de la pegatina más abajo a la derecha
+     (--k, en la diagonal x + y) y el pliegue avanza desde ahí hacia dentro. La parte doblada
+     desaparece de la pegatina y el reverso aparece reflejado sobre el pliegue. */
+  const measurePeel = sticker => {
+    const svg = sticker.querySelector(':scope > svg');
+    const box = svg.getBoundingClientRect();
+    if (!box.width) return false;
+    const scale = box.width / svg.clientWidth || 1;   // la página va a escala (zoom)
+    let k = 0;
+    svg.querySelectorAll('path, circle, ellipse, rect, polygon').forEach(shape => {
+      if (!shape.getTotalLength) return;
+      const length = shape.getTotalLength();
+      const ctm = shape.getCTM();
+      const edge = (parseFloat(getComputedStyle(shape).strokeWidth) || 0) / 2 * Math.SQRT2;
+      for (let i = 0; i <= 120; i++) {
+        const p = shape.getPointAtLength(length * i / 120).matrixTransform(ctm);
+        k = Math.max(k, p.x + p.y + edge);
+      }
+    });
+    const w = svg.clientWidth, h = svg.clientHeight;
+    sticker.style.setProperty('--k', k.toFixed(1) + 'px');
+    sticker.style.setProperty('--w', w + 'px');
+    sticker.style.setProperty('--h', h + 'px');
+    // Cuánto se dobla: poco y proporcional al tamaño de la pegatina
+    sticker.style.setProperty('--peel-max', Math.round(Math.min(w, h) * .18 + 8) + 'px');
+    sticker.classList.add('is-measured');
+    return scale > 0;
+  };
+  document.querySelectorAll('.sticker').forEach(sticker => {
+    const svg = sticker.querySelector(':scope > svg');
+    if (!svg) return;
+    const back = document.createElement('div');
+    back.className = 'sticker__back';
+    const copy = svg.cloneNode(true);
+    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    const shade = copy.cloneNode(true);
+    shade.classList.add('sticker__shade');
+    const flap = document.createElement('div');
+    flap.className = 'sticker__flap';
+    flap.append(copy, shade);
+    back.append(flap);
+    sticker.append(back);
+    // Se mide al acercar el ratón (en pantallas pequeñas las pegatinas están ocultas)
+    let measured = false;
+    sticker.addEventListener('pointerenter', () => { if (!measured) measured = measurePeel(sticker); });
+  });
 })();

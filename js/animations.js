@@ -106,6 +106,10 @@ if (canAnimate) {
   /* --- 6. Cápsulas de "Our vibe" con física (Matter.js) --- */
   const vibe = document.querySelector('.vibe');
   if (vibe && window.Matter) startVibe(vibe);
+
+  /* --- 7. 404: el vaso volcado derrama granos de café al pulsarlo (Matter.js) --- */
+  const lost = document.querySelector('.lost');
+  if (lost && window.Matter) startSpill(lost);
 }
 
 function startVibe(section) {
@@ -274,4 +278,97 @@ function startVibe(section) {
       Body.setAngularVelocity(body, body.angularVelocity + (Math.random() - .5) * .06);
     });
   };
+}
+
+function startSpill(section) {
+  const { Engine, Bodies, Body, Composite } = Matter;
+  const cup = section.querySelector('.lost__cup');
+  const mouth = section.querySelector('.lost__mouth');
+  const layer = document.createElement('div');
+  layer.className = 'spill';
+  layer.setAttribute('aria-hidden', 'true');
+  section.append(layer);
+
+  // El mundo mide lo mismo que la sección (en píxeles de la página, antes de la escala)
+  let W = section.offsetWidth, H = section.offsetHeight;
+  const engine = Engine.create({ enableSleeping: true });
+  const solid = { isStatic: true, friction: .9 };
+  const floor = Bodies.rectangle(W / 2, H + 50, 8000, 100, solid);
+  const leftWall = Bodies.rectangle(-50, H / 2, 100, 8000, solid);
+  const rightWall = Bodies.rectangle(W + 50, H / 2, 100, 8000, solid);
+  Composite.add(engine.world, [floor, leftWall, rightWall]);
+  addEventListener('resize', () => {
+    W = section.offsetWidth; H = section.offsetHeight;
+    Body.setPosition(floor, { x: W / 2, y: H + 50 });
+    Body.setPosition(rightWall, { x: W + 50, y: H / 2 });
+    beans.forEach(bean => Body.set(bean.body, 'isSleeping', false));
+    run();
+  });
+
+  // Convierte un punto de la pantalla a coordenadas de la sección
+  const toLocal = (x, y) => {
+    const r = section.getBoundingClientRect();
+    const k = r.width / section.offsetWidth;
+    return { x: (x - r.left) / k, y: (y - r.top) / k };
+  };
+
+  const beans = [];
+  const MAX_BEANS = 150;
+  function addBean() {
+    const m = mouth.getBoundingClientRect();
+    const c = cup.getBoundingClientRect();
+    const at = toLocal(m.left, m.top);
+    const center = toLocal(c.left + c.width / 2, c.top + c.height / 2);
+    // Salen por la boca del vaso, en la dirección en la que apunta, con algo de dispersión
+    const dx = at.x - center.x, dy = at.y - center.y, len = Math.hypot(dx, dy) || 1;
+    const speed = 4 + Math.random() * 4;
+    const body = Bodies.rectangle(at.x + (Math.random() - .5) * 30, at.y + (Math.random() - .5) * 30, 13, 17,
+      { chamfer: { radius: 6 }, restitution: .35, friction: .5, frictionAir: .012, density: .002 });
+    Body.setVelocity(body, { x: dx / len * speed + (Math.random() - .5) * 3, y: dy / len * speed - 2 - Math.random() * 3 });
+    Body.setAngle(body, Math.random() * Math.PI);
+    Body.setAngularVelocity(body, (Math.random() - .5) * .4);
+    Composite.add(engine.world, body);
+    const el = document.createElement('span');
+    el.className = 'bean';
+    layer.append(el);
+    beans.push({ body, el });
+    // Si hay demasiados, desaparecen los más antiguos
+    if (beans.length > MAX_BEANS) {
+      const old = beans.shift();
+      Composite.remove(engine.world, old.body);
+      old.el.remove();
+    }
+  }
+
+  function paint() {
+    beans.forEach(({ body, el }) => {
+      el.style.transform = `translate(${body.position.x - 6.5}px, ${body.position.y - 8.5}px) rotate(${body.angle}rad)`;
+    });
+  }
+
+  // El bucle solo corre mientras algún grano se mueve
+  let running = false, last = 0, pending = 0;
+  const STEP = 1000 / 60;
+  function tick(now) {
+    pending += Math.min(now - last, 50);
+    last = now;
+    while (pending >= STEP) { Engine.update(engine, STEP); pending -= STEP; }
+    paint();
+    if (beans.some(({ body }) => !body.isSleeping)) requestAnimationFrame(tick);
+    else running = false;
+  }
+  function run() {
+    if (running) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(tick);
+  }
+
+  // Cada clic vuelca el vaso un poco más y derrama un puñado de granos, uno tras otro
+  cup.addEventListener('click', () => {
+    cup.classList.remove('is-tipping');
+    void cup.offsetWidth;
+    cup.classList.add('is-tipping');
+    for (let i = 0; i < 18; i++) setTimeout(() => { addBean(); run(); }, 120 + i * 28);
+  });
 }

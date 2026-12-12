@@ -19,7 +19,16 @@
 
   <main>
     <section class="lost">
-      <p class="lost__code display" aria-hidden="true">4<span class="lost__cup">☕</span>4</p>
+      <p class="lost__code display">4<button class="lost__cup" type="button" aria-label="Volcar el vaso y derramar granos de café" title="¡Ups! Púlsalo">
+        <svg viewBox="0 0 100 130" aria-hidden="true">
+          <path d="M12 20 L22 123 Q23 128 28 128 H72 Q77 128 78 123 L88 20 Z" fill="#fefefc" stroke="#543928" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M17 54 H83 L79.5 92 H20.5 Z" fill="#543928"/>
+          <circle cx="50" cy="73" r="10" fill="#c7243a"/>
+          <ellipse cx="50" cy="20" rx="38" ry="7" fill="#3a271b" stroke="#543928" stroke-width="4"/>
+        </svg>
+        <span class="lost__mouth"></span>
+      </button>4</p>
+
       <h1 class="lost__title display">SE NOS HA CAÍDO EL CAFÉ</h1>
       <p class="lost__text">La página que buscas no existe o se ha movido. Mientras la buscamos, ¿un café?</p>
       <div class="lost__actions">
@@ -32,6 +41,7 @@
 
   <div data-c="footer"></div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
 <script src="js/components.js"></script>
 <script src="js/animations.js"></script>
 <script src="js/interactions.js"></script>
