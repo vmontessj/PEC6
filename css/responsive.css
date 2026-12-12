@@ -62,6 +62,8 @@
   .gallery { display: grid; width: 100%; grid-template-columns: repeat(3, 1fr); grid-template-rows: none; grid-auto-rows: clamp(220px, 26vw, 300px); gap: 20px; }
   .gallery .art { grid-column: auto !important; grid-row: auto !important; }
   .gallery .art:first-child { grid-column: span 2 !important; }
+  /* El vídeo (foto apaisada) también ocupa dos columnas: así las tres filas quedan completas */
+  .gallery .art[data-type="videos"] { grid-column: span 2 !important; }
   .gallery .art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .art__crop { position: absolute; inset: 0; height: auto; }
   .collabs { width: auto; padding-left: var(--gutter); padding-right: var(--gutter); }
@@ -96,9 +98,9 @@
   .shop-favs { grid-template-columns: 1fr; }
 
   /* --- Colaboraciones: llamada final --- */
-  .collab-cta { grid-template-columns: 1fr; grid-template-rows: auto; gap: 32px; min-height: 0; }
-  .collab-cta__left, .collab-cta__right { height: auto; }
-  .collab-cta__text { width: auto; max-width: 420px; }
+  .collab-cta__panel { grid-template-columns: 1fr; gap: 32px; padding: clamp(24px, 5vw, 48px); }
+  .collab-cta__photo { height: clamp(200px, 40vw, 320px); }
+  .collab-cta { padding-top: var(--space-1); padding-bottom: var(--space-2); }
 
   /* --- Cuenta --- */
   .account { width: auto; grid-template-columns: 200px 1fr; column-gap: 40px; padding-left: var(--gutter); padding-right: var(--gutter); }
@@ -220,7 +222,8 @@
   .order > b:nth-child(5) { grid-area: total; justify-self: end; }
   .order > .order__status { grid-area: status; justify-self: end; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
-  .art__name, .art__label { white-space: normal; }
+  .gallery .art[data-type="videos"] { grid-column: auto !important; }
+  .art__name { white-space: normal; }
 }
 
 @media (max-width: 559px) {
@@ -259,10 +262,10 @@
 
   /* --- Galería a 2 columnas --- */
   .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; gap: 12px; }
-  .art__info, .art__label { padding: 8px 10px; }
-  .art__name, .art__label { font-size: 11px; white-space: normal; line-height: 14px; }
-  .art__date { font-size: 10px; }
-  .art__info { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .art__info { left: 8px; bottom: 8px; max-width: calc(100% - 16px); gap: 4px; padding: 7px 9px 8px; border-radius: 10px; }
+  .art__name { font-size: 13px; line-height: 16px; white-space: normal; }
+  .art__type { height: 18px; padding: 1px 7px 0; font-size: 9px; }
+  .art__date { font-size: 11px; }
 
   .highlights { flex-direction: column; }
   .highlight__frame { height: clamp(280px, 80vw, 420px); }
@@ -354,7 +357,6 @@
 @media (max-width: 899px) {
   .cards { flex-direction: column; align-items: center; }
   .cards .loyalty { margin: -48px 0 0 40px; }
-  .art__info { flex-direction: column; align-items: flex-start; gap: 2px; }
 }
 @media (max-width: 559px) {
   .cards .loyalty { margin: -40px 0 0; }

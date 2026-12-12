@@ -109,20 +109,21 @@ h1, h2, h3 { font: inherit; }
 .card__price { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 18px; line-height: 24px; }
 .card__desc { margin-top: 2px; font-family: 'Inter', sans-serif; font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
 
-/* --- Galería de collabs --- */
+/* --- Galería de collabs ---
+   Mismo lenguaje que las tarjetas de producto: esquinas de 16 px, filo suave y, encima de la foto,
+   una etiqueta blanca flotante con el tipo (como la categoría de las tarjetas), la fecha y el nombre */
 .gallery { display: inline-grid; grid-template-columns: repeat(12, 90px); grid-template-rows: repeat(6, 100px); gap: 24px; }
-.art { position: relative; display: block; background: var(--green); border: 2px solid var(--brown); overflow: hidden; }
-.art__crop { position: relative; height: 468.8px; overflow: hidden; background: var(--blue); }
-.art__crop img { position: absolute; object-fit: cover; max-width: none; }
-/* Pie de foto: franja crema pegada al borde inferior, en vez de una chapa flotante */
-.art__info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; background: var(--base); border-top: 2px solid var(--brown); }
-.art__name { color: var(--brown); font-weight: 800; font-size: 13px; line-height: 18px; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap; }
-.art__date { color: var(--brown); font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: .8px; white-space: nowrap; }
-.art--round { overflow: hidden; }
-.art--round .art__crop { height: 100%; }
-.art--round .art__clip { height: 100%; overflow: hidden; }
-.art__label { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 12px 16px; background: var(--base); border-top: 2px solid var(--brown); color: var(--brown); font-weight: 800; font-size: 13px; line-height: 18px; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap; }
-.art__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--red); border: 1.6px solid var(--brown); filter: drop-shadow(2px 2px 0 var(--brown)); }
+.art { position: relative; display: block; background: var(--blue); border-radius: var(--r-box); box-shadow: 0 0 0 1px rgba(84, 57, 40, .12); overflow: hidden; }
+/* Cada foto llena su hueco entero (recortada con object-fit), sea cual sea el tamaño de la pieza */
+.art__crop { position: absolute; inset: 0; overflow: hidden; background: var(--blue); }
+.art > img, .art__crop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.art__info { position: absolute; left: 12px; bottom: 12px; z-index: 1; display: grid; justify-items: start; gap: 6px; max-width: calc(100% - 24px); padding: 10px 14px 11px; background: #fff; border-radius: 12px; color: var(--ink); }
+.art__meta { display: flex; align-items: center; gap: 10px; }
+.art__type { display: inline-flex; align-items: center; height: 22px; padding: 1px 9px 0; border: 1.6px solid var(--ink); border-radius: 100px; font-weight: 800; font-size: 10px; line-height: 1; letter-spacing: .8px; text-transform: uppercase; }
+.art__date { font-family: 'Inter', sans-serif; font-size: 13px; line-height: 16px; color: var(--muted); white-space: nowrap; }
+.art__name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 16px; line-height: 20px; white-space: nowrap; }
+.art--round .art__clip { position: absolute; inset: 0; }
+.art__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--red); border: 2px solid #fff; filter: drop-shadow(2px 2px 0 var(--brown)); }
 
 /* --- Cabeceras de color de las páginas interiores --- */
 /* Todas las páginas interiores comparten cabecera: misma altura, título abajo a la izquierda
@@ -265,15 +266,21 @@ h1, h2, h3 { font: inherit; }
    COLLABS
    ========================================================================== */
 .collabs { display: flex; flex-direction: column; gap: 40px; width: 1344px; margin: 0 auto; padding: var(--space-2) 0 var(--space-3); }
-.chips { display: flex; gap: 9px; }
-.chip { display: grid; place-items: center; height: 38px; min-width: 85px; padding: 0 18px; background: #fff; border: 3px solid var(--mint); border-radius: var(--r-ctrl); color: var(--brown); font-weight: 700; font-size: 14px; line-height: 13.5px; letter-spacing: 0; white-space: nowrap; }
-.chip--on { background: var(--mint); border: 1.6px solid var(--ink); color: var(--ink); }
+/* Filtros en cápsula (Colaboraciones y Para llevar): blancos con filo fino y, el elegido, marrón */
+.chips { display: flex; gap: 8px; }
+.chip { display: grid; place-items: center; height: 40px; min-width: 72px; padding: 0 18px; background: #fff; border: 1.6px solid rgba(84, 57, 40, .22); border-radius: 100px; color: var(--ink); font-weight: 700; font-size: 14px; line-height: 1; white-space: nowrap; }
+.chip--on { background: var(--ink); border-color: var(--ink); color: #fff; }
 
-.collab-cta { display: grid; grid-template-columns: 884.8px 379.2px; grid-template-rows: 290px; gap: 80px; min-height: 450px; padding: var(--space-3) var(--gutter); background: var(--red); color: #fff; }
-.collab-cta__left { align-self: end; height: 152.55px; }
-.collab-cta__title { padding-top: 17px; font-size: 64px; line-height: 57.6px; letter-spacing: -1.5px; text-transform: uppercase; white-space: nowrap; }
-.collab-cta__right { align-self: end; height: 125px; }
-.collab-cta__text { padding-bottom: 27px; width: 380px; font-size: 16px; line-height: 24px; }
+/* Bloque final de Colaboraciones: un panel menta con esquinas de 16 px (como las tarjetas y los
+   paneles de la web), el texto y el botón rojo principal a la izquierda y una foto a la derecha */
+.collab-cta { padding: var(--space-2) var(--gutter) var(--space-3); }
+.collab-cta__panel { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 64px; align-items: center; padding: 56px; background: var(--mint); border-radius: var(--r-box); color: var(--ink); }
+.collab-cta__body { display: grid; justify-items: start; gap: 20px; }
+.collab-cta__title { font-size: 64px; line-height: 58px; letter-spacing: -1.5px; text-transform: uppercase; white-space: nowrap; }
+.collab-cta__text { max-width: 420px; font-size: 18px; line-height: 27px; }
+.collab-cta__body .btn { margin-top: 8px; }
+.collab-cta__photo { height: 360px; overflow: hidden; border-radius: 12px; }
+.collab-cta__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
 
 /* ==========================================================================
    CUENTA

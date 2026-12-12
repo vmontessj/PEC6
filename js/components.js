@@ -113,21 +113,21 @@ const components = {
     <div class="gallery">
       <a class="art" data-type="collabs" href="${PAGES.collabs}" style="grid-column:1/span 6;grid-row:1/span 4">
         <img src="${IMG}collab-crowd.png" alt="Gente tomando café a la puerta de una cafetería" width="656" height="468">
-        <div class="art__info art__info--wide">${artText('Noche de apertura', 'MAR 2026')}</div>
+        <div class="art__info">${artText('Noche de apertura', 'Mar 2026', 'collabs')}</div>
       </a>
-      ${art('10/span 3', '1/span 2', [['collab-table', 0, -196.6, 317.4, 564.5]], 'Personas en un taller de café', 'events', 'Taller de latte art', 'MAY 2026')}
+      ${art('10/span 3', '1/span 2', [['collab-table', 0, -196.6, 317.4, 564.5]], 'Personas en un taller de café', 'events', 'Taller de latte art', 'May 2026')}
       <a class="art art--round" data-type="events" href="${PAGES.collabs}" style="grid-column:10/span 3;grid-row:3/span 2">
-        <div class="art__clip"><div class="art__crop"><img src="${IMG}collab-iced.png" alt="Dos cafés con hielo" style="left:-14.6px;top:-89.6px;width:329px;height:541px"></div></div>
-        <div class="art__label">Fiesta cafetera de barrio</div>
+        <div class="art__clip"><div class="art__crop"><img src="${IMG}collab-iced.png" alt="Dos cafés con hielo"></div></div>
+        <div class="art__info">${artText('Fiesta cafetera de barrio', 'Abr 2026', 'events')}</div>
       </a>
       <a class="art" data-type="videos" href="${PAGES.collabs}" style="grid-column:1/span 6;grid-row:5/span 2">
-        <div class="art__crop"><img src="${IMG}collab-bags.png" alt="Bolsas de café de colores" style="left:-19.6px;top:.4px;width:704px;height:469px"></div>
-        <div class="art__info art__info--wide">${artText('Serie de tuestes de color', 'JUN 2026')}</div>
+        <div class="art__crop"><img src="${IMG}collab-bags.png" alt="Bolsas de café de colores"></div>
+        <div class="art__info">${artText('Serie de tuestes de color', 'Jun 2026', 'videos')}</div>
         <span class="art__play"><img src="${ICON}play-32.svg" alt="Reproducir" width="32" height="32"></span>
       </a>
-      ${art('10/span 3', '5/span 2', [['collab-espresso-blend', 0, -41.6, 324.4, 295.3]], 'Mano sujetando una bolsa de café', 'collabs', 'Lanzamiento de Espresso Blend', 'JUL 2026')}
-      ${art('7/span 3', '1/span 3', [['collab-pink-bag', -15.6, -60.6, 330, 495]], 'Bolsa de café rosa junto a cafés con hielo', 'collabs', 'Edición rosa', 'AGO 2026')}
-      ${art('7/span 3', '4/span 3', [['collab-overhead', -19.6, -60.6, 392, 523]], 'Vista desde arriba de una cafetería llena', 'events', 'Mercadillo del domingo', 'SEP 2026')}
+      ${art('10/span 3', '5/span 2', [['collab-espresso-blend', 0, -41.6, 324.4, 295.3]], 'Mano sujetando una bolsa de café', 'collabs', 'Lanzamiento de Espresso Blend', 'Jul 2026')}
+      ${art('7/span 3', '1/span 3', [['collab-pink-bag', -15.6, -60.6, 330, 495]], 'Bolsa de café rosa junto a cafés con hielo', 'collabs', 'Edición rosa', 'Ago 2026')}
+      ${art('7/span 3', '4/span 3', [['collab-overhead', -19.6, -60.6, 392, 523]], 'Vista desde arriba de una cafetería llena', 'events', 'Mercadillo del domingo', 'Sep 2026')}
     </div>`,
 
   /* Círculo verde detrás del vaso del hero */
@@ -169,11 +169,10 @@ const fit = (text, width, max) => Math.min(max, width / (text.length * .58)).toF
 
 const FOOTER_STICKERS = {
   'index.html': { name: 'combo', x: 372, y: 70, rot: -7, color: 'mint', icon: 'cup', tag: 'OTRA TAZA', tagColor: 'red' },
-  'collabs.html': { name: 'burst', x: 372, y: 70, rot: -8, color: 'blue', line1: 'MENUDO', line2: 'GRANO' },
   'cuenta.html': { name: 'flower', x: 372, y: 70, rot: 10, color: 'mint', lobes: '6', center: 'star' },
 };
 
-/* Pegatina del pie según la página; la tienda no lleva */
+/* Pegatina del pie según la página; la tienda y Colaboraciones (ya lleva el sello del panel final) no llevan */
 function footerSticker() {
   const options = FOOTER_STICKERS[location.pathname.split('/').pop() || 'index.html'];
   return options ? components.sticker(options) : '';
@@ -381,13 +380,15 @@ function productCard({ img, l, t, w, h, isNew, cat = '', size = '', name, desc, 
     </article>`;
 }
 
-const artText = (name, date) => `<div class="art__name">${name}</div><div class="art__date">${date}</div>`;
+/* Etiqueta de cada pieza de la galería: tipo (como la categoría de las tarjetas), nombre y fecha */
+const ART_TYPES = { collabs: 'Collab', events: 'Evento', videos: 'Vídeo' };
+const artText = (name, date, type) => `<div class="art__meta"><span class="art__type">${ART_TYPES[type]}</span><span class="art__date">${date}</span></div><div class="art__name">${name}</div>`;
 
 function art(col, row, layers, alt, type, name, date) {
   return `
     <a class="art" data-type="${type}" href="${PAGES.collabs}" style="grid-column:${col};grid-row:${row}">
-      <div class="art__crop">${layers.map(([src, l, t, w, h]) => `<img src="${IMG}${src}.png" alt="${alt}" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px">`).join('')}</div>
-      <div class="art__info">${artText(name, date)}</div>
+      <div class="art__crop">${layers.map(([src]) => `<img src="${IMG}${src}.png" alt="${alt}">`).join('')}</div>
+      <div class="art__info">${artText(name, date, type)}</div>
     </a>`;
 }
 

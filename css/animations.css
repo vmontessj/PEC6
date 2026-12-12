@@ -83,8 +83,8 @@ a.logo:hover .logo__mark { rotate: -10deg; }
 .hero__more:hover, .hero__more:focus-visible { background: var(--mint); border-color: #fff; color: var(--brown); }
 
 /* --- Colecciones de botones pequeños (variantes de Figma) --- */
-.chip { transition: background-color .2s ease, border-color .2s ease, color .2s ease, translate .25s var(--spring); }
-.chip:not(.chip--on):hover { background: var(--mint); border-color: var(--ink); color: var(--ink); translate: 0 -3px; }
+.chip { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.chip:not(.chip--on):hover { border-color: var(--ink); }
 .filters { transition: grid-template-rows .35s var(--smooth); }
 .toolbar__toggle { transition: background-color .2s ease, translate .25s var(--smooth); }
 .toolbar__toggle:hover { background: var(--green); translate: 0 -2px; }
