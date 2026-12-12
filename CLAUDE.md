@@ -65,6 +65,8 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Registro de decisiones
 
+- 2026-12-12: puntero de la marca, a petición de la autora: una flecha sencilla y redondeada, marrón con contorno blanco (`assets/icons/cursor.svg`) y, sobre enlaces, botones y todo lo que se pulsa, la misma flecha en rojo (`cursor-red.svg`). Se probó antes un granito de café, pero se veía tosco. La punta es el punto que hace clic. Solo con ratón (`@media (hover: hover) and (pointer: fine)` en `css/styles.css`); los campos de texto mantienen el cursor de escribir y las cápsulas y polaroids, la mano de arrastrar. Los `cursor: pointer` usan la variable `--pointer`.
+
 - 2026-12-12: el líquido de la transición es siempre café (#543928) en todas las páginas, con la ola de espuma color caramelo (#c8996a) como la crema de un espresso, a petición de la autora: ninguna cabecera es marrón, así que siempre contrasta. Sustituye al reparto de colores por página (café, rojo y azul).
 
 - 2026-12-12: transición líquida mejorada, a petición de la autora: fuera las gotitas; la llegada usa el mismo líquido que la salida (un `.curtain--out` creado en `js/curtain.js` toma el relevo de la capa del `<head>`), así la ola clara de espuma se ve también al vaciarse; y la superficie "chapotea" mientras se mueve (la ola se levanta, se aplana y se calma, `slosh`). Salida 0,5 s, llegada con rebote 0,75 s. Los títulos de cabecera blancos van sin sombra.

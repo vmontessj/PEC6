@@ -29,7 +29,16 @@
 html { color-scheme: light; }
 body { background: var(--base); color: var(--ink); overflow-x: hidden; font-family: 'DM Sans', sans-serif; }
 a { color: inherit; text-decoration: none; }
-button { background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+button { background: none; border: 0; font: inherit; color: inherit; cursor: var(--pointer, pointer); }
+/* Puntero de la marca: una flecha marrón redondeada con contorno blanco y, sobre lo que se puede
+   pulsar, la misma flecha en rojo. Solo con ratón (en pantallas táctiles no hay puntero). El número tras
+   la imagen es su punta, el punto exacto que hace clic. */
+@media (hover: hover) and (pointer: fine) {
+  :root { --pointer: url("../assets/icons/cursor-red.svg") 5 4, pointer; }
+  html { cursor: url("../assets/icons/cursor.svg") 5 4, auto; }
+  a, summary, label, select, [role="button"] { cursor: var(--pointer); }
+  input:not([type="checkbox"]):not([type="radio"]), textarea { cursor: text; }
+}
 input, select { font: inherit; color: inherit; background: none; border: 0; outline-offset: 2px; }
 img { display: block; }
 ul { list-style: none; }
@@ -219,7 +228,7 @@ h1, h2, h3 { font: inherit; }
 .toolbar__count { margin-left: auto; margin-right: 20px; font-weight: 900; font-size: 11px; line-height: 15px; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
 .sort { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 11px; line-height: 15px; text-transform: uppercase; white-space: nowrap; }
 .sort__box { position: relative; width: 150px; height: 44px; background: #fff; border: 1.6px solid var(--ink); border-radius: var(--r-ctrl); }
-.sort__box select { width: 100%; height: 100%; padding: 0 26px 0 16px; appearance: none; border-radius: var(--r-ctrl); font-weight: 900; font-size: 13px; text-transform: none; color: var(--ink); cursor: pointer; }
+.sort__box select { width: 100%; height: 100%; padding: 0 26px 0 16px; appearance: none; border-radius: var(--r-ctrl); font-weight: 900; font-size: 13px; text-transform: none; color: var(--ink); cursor: var(--pointer, pointer); }
 .sort__box img { position: absolute; right: 12px; top: calc(50% - 3px); pointer-events: none; }
 
 /* Panel de filtros: se abre desde el botón de la barra */
@@ -230,8 +239,8 @@ h1, h2, h3 { font: inherit; }
 .filter { display: flex; align-items: center; gap: 14px; }
 .filter__name { color: var(--brown); font-weight: 900; font-size: 11px; line-height: 15px; letter-spacing: 1.2px; text-transform: uppercase; }
 .filter__list { display: flex; gap: 8px; }
-.check { position: relative; display: grid; place-items: center; height: 36px; padding: 0 16px; background: #fff; border-radius: 100px; color: var(--brown); font-weight: 800; font-size: 11px; line-height: 15px; letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
-.check input { position: absolute; inset: 0; appearance: none; border-radius: 100px; cursor: pointer; }
+.check { position: relative; display: grid; place-items: center; height: 36px; padding: 0 16px; background: #fff; border-radius: 100px; color: var(--brown); font-weight: 800; font-size: 11px; line-height: 15px; letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; cursor: var(--pointer, pointer); }
+.check input { position: absolute; inset: 0; appearance: none; border-radius: 100px; cursor: var(--pointer, pointer); }
 .check:has(input:checked) { background: var(--brown); color: #fff; }
 .check:has(input:focus-visible) { outline: 2px solid var(--brown); outline-offset: 2px; }
 .filters__clear { margin-left: auto; color: var(--brown); font-weight: 800; font-size: 12px; line-height: 15px; letter-spacing: .6px; }
@@ -529,7 +538,7 @@ h1, h2, h3 { font: inherit; }
 .product__perks { margin-top: -12px; font-size: 13px; line-height: 20px; opacity: .7; }
 .product__more { padding: 16px 0; border-top: 1px solid rgba(84, 57, 40, .18); }
 .product__folds .product__more:last-child { border-bottom: 1px solid rgba(84, 57, 40, .18); }
-.product__more summary { display: flex; justify-content: space-between; list-style: none; font-weight: 800; font-size: 12px; line-height: 18px; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; }
+.product__more summary { display: flex; justify-content: space-between; list-style: none; font-weight: 800; font-size: 12px; line-height: 18px; letter-spacing: 1.2px; text-transform: uppercase; cursor: var(--pointer, pointer); }
 .product__more summary::-webkit-details-marker { display: none; }
 .product__more summary::after { content: '+'; font-size: 18px; font-weight: 500; }
 .product__more[open] summary::after { content: '−'; }
