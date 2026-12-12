@@ -65,6 +65,18 @@ Mantenlo al día: cuando se tome una decisión o cambie algo importante, se apun
 
 ## Registro de decisiones
 
+- 2026-12-12: el líquido de la transición es siempre café (#543928) en todas las páginas, con la ola de espuma color caramelo (#c8996a) como la crema de un espresso, a petición de la autora: ninguna cabecera es marrón, así que siempre contrasta. Sustituye al reparto de colores por página (café, rojo y azul).
+
+- 2026-12-12: transición líquida mejorada, a petición de la autora: fuera las gotitas; la llegada usa el mismo líquido que la salida (un `.curtain--out` creado en `js/curtain.js` toma el relevo de la capa del `<head>`), así la ola clara de espuma se ve también al vaciarse; y la superficie "chapotea" mientras se mueve (la ola se levanta, se aplana y se calma, `slosh`). Salida 0,5 s, llegada con rebote 0,75 s. Los títulos de cabecera blancos van sin sombra.
+
+- 2026-12-12: a petición de la autora: el líquido de la transición ya no es del color de la cabecera ni del banner de la página de destino (`COLORS` en `js/curtain.js`: café #543928 para inicio, Café, ficha, legal y 404; rojo para Colaboraciones, Cuenta y cesta; azul para Para llevar y Nosotros); y los títulos de las cabeceras azul, menta y verde pasan a blanco (sin sombra, decisión de la autora). Los de cabecera crema (Nosotros y Legal) siguen en marrón, porque el blanco no se vería.
+
+- 2026-12-12: la transición líquida gana un efecto "boing" y gotitas, a petición de la autora: al llegar a la página, el nivel baja de golpe (30 % de la pantalla), rebota hacia arriba (19 %) y luego se va del todo, en 0,7 s; justo en el rebote saltan 9 gotitas de la superficie, de tamaño y altura variables, que viajan con el líquido (`.curtain-drops`, creadas en `js/curtain.js`).
+
+- 2026-12-12: "Transición que se sirve" (punto 4 del plan de interacciones creativas, elegido por la autora): la cortina entre páginas pasa a ser un líquido del color de la página de destino que sube desde abajo con una ola en la superficie y una ola más clara detrás (la espuma), en 0,42 s; al llegar, el nivel baja con la ola en 0,38 s. La ola es una máscara SVG repetida que se desplaza en bucle (`--wave-shape` en `css/animations.css`); `js/curtain.js` pasa el color en `--c`. Con "reducir movimiento" no hay cortina.
+
+- 2026-12-11: `README.md` para la entrega (punto 2 del enunciado): herramientas de IA, prompts principales (copiados literalmente de las conversaciones), partes generadas con IA, cambios manuales y comparación con el proyecto manual. Los apartados 4 (si hubo retoques a mano) y 5 (comparación) llevan avisos "Pendiente de la autora" porque solo ella puede completarlos.
+
 - 2026-12-11: cabecera fija con fondo sólido (`--base`) en vez de translúcida con desenfoque, a petición de la autora: al pasar sobre las cabeceras de color (rojo en la tienda, azul en Colaboraciones…) se teñía de rosa o del color de debajo.
 
 - 2026-12-11: el botón "+ Añadir" de las tarjetas (café y bebidas) pasa a rojo siempre, a petición de la autora; al pasar el ratón se oscurece a #a51d30.

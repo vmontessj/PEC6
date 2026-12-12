@@ -1,22 +1,17 @@
 /* ==========================================================================
-   Cortina de color entre páginas. Se carga en el <head> para que la página
-   nueva empiece ya cubierta y no se vea un parpadeo.
+   Cortina entre páginas: la pantalla se llena de líquido del color de la página
+   de destino, como una taza, y al llegar el nivel baja (estilos en css/animations.css).
+   Se carga en el <head> para que la página nueva empiece ya cubierta y no se vea un parpadeo.
    ========================================================================== */
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const COLORS = {
-    'index.html': '#543928',
-    'tienda.html': '#c7243a',
-    'producto.html': '#c7243a',
-    'collabs.html': '#95c6e6',
-    'about.html': '#c0d47f',
-    'cuenta.html': '#8ad0bb',
-    'cesta.html': '#c7243a',
-    'legal.html': '#543928',
-    '404.html': '#543928',
-    'para-llevar.html': '#c0d47f',
-  };
+  // El líquido es siempre café (marrón de la marca): ninguna cabecera es marrón, así que al
+  // vaciarse siempre se nota el cambio. Solo estas páginas tienen transición.
+  const COFFEE = '#543928';
+  const PAGES = ['index.html', 'tienda.html', 'producto.html', 'cesta.html', 'collabs.html',
+    'cuenta.html', 'para-llevar.html', 'about.html', 'legal.html', '404.html'];
+  const COLORS = Object.fromEntries(PAGES.map(page => [page, COFFEE]));
   const root = document.documentElement;
   const pageOf = path => path.split('/').pop() || 'index.html';
 
@@ -31,8 +26,15 @@
     root.style.setProperty('--curtain', incoming);
     root.classList.add('curtain-in');
     addEventListener('DOMContentLoaded', () => {
-      requestAnimationFrame(() => root.classList.add('curtain-out'));
-      setTimeout(() => root.classList.remove('curtain-in', 'curtain-out'), 400);
+      // En cuanto existe la página, el mismo líquido de la salida (con su ola y su espuma)
+      // toma el relevo de la capa del <head> y se vacía con el rebote
+      const liquid = document.createElement('div');
+      liquid.className = 'curtain curtain--out';
+      liquid.style.setProperty('--c', incoming);
+      liquid.setAttribute('aria-hidden', 'true');
+      document.body.append(liquid);
+      root.classList.remove('curtain-in');
+      setTimeout(() => liquid.remove(), 1000);
     });
   }
 
@@ -48,7 +50,7 @@
     event.preventDefault();
     const curtain = document.createElement('div');
     curtain.className = 'curtain';
-    curtain.style.background = COLORS[page];
+    curtain.style.setProperty('--c', COLORS[page]);
     document.body.append(curtain);
 
     let gone = false;
@@ -58,8 +60,8 @@
       try { sessionStorage.setItem('curtain', COLORS[page]); } catch (error) { /* sigue sin cortina */ }
       location.href = link.href;
     };
-    curtain.addEventListener('animationend', go, { once: true });
-    setTimeout(go, 260);
+    curtain.addEventListener('animationend', event => { if (event.animationName === 'pour-up') go(); });
+    setTimeout(go, 560);
   });
 
   /* Al volver con el botón "atrás" no debe quedar la cortina puesta */
