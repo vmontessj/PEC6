@@ -627,3 +627,100 @@
     sticker.addEventListener('pointerenter', () => { if (!measured) measured = measurePeel(sticker); });
   });
 })();
+
+/* --- Desplegables de la marca ---
+   Cambia la lista nativa (azul y cuadrada en Windows) por una propia.
+   El <select> real se queda escondido: guarda el valor y avisa con "change". */
+(function () {
+  const boxes = document.querySelectorAll('.sort__box');
+  let openBox = null;
+  const close = () => {
+    if (!openBox) return;
+    openBox.classList.remove('is-open');
+    openBox.querySelector('.dd__btn').setAttribute('aria-expanded', 'false');
+    openBox = null;
+  };
+  boxes.forEach((box, n) => {
+    const select = box.querySelector('select');
+    if (!select) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dd__btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    const name = select.getAttribute('aria-label') || '';
+    const list = document.createElement('ul');
+    list.className = 'dd__list';
+    list.id = 'dd-' + n;
+    list.setAttribute('role', 'listbox');
+    btn.setAttribute('aria-controls', list.id);
+    [...select.options].forEach((opt, i) => {
+      const li = document.createElement('li');
+      li.className = 'dd__opt';
+      li.setAttribute('role', 'option');
+      li.dataset.i = i;
+      li.textContent = opt.textContent;
+      list.append(li);
+    });
+    const opts = [...list.children];
+    let active = 0;
+    const paint = () => {
+      btn.textContent = select.options[select.selectedIndex].textContent;
+      btn.setAttribute('aria-label', name + ': ' + btn.textContent);
+      opts.forEach((li, i) => li.setAttribute('aria-selected', i === select.selectedIndex));
+    };
+    const focusOpt = i => {
+      active = (i + opts.length) % opts.length;
+      opts.forEach((li, j) => li.classList.toggle('is-active', j === active));
+      opts[active].scrollIntoView({ block: 'nearest' });
+    };
+    const choose = i => {
+      if (select.selectedIndex !== i) {
+        select.selectedIndex = i;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      paint();
+      close();
+      btn.focus();
+    };
+    const open = () => {
+      close();
+      openBox = box;
+      box.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      focusOpt(select.selectedIndex);
+    };
+    select.tabIndex = -1;
+    select.setAttribute('aria-hidden', 'true');
+    box.classList.add('dd');
+    box.prepend(btn);
+    box.append(list);
+    paint();
+    btn.addEventListener('click', () => (box.classList.contains('is-open') ? close() : open()));
+    btn.addEventListener('keydown', e => {
+      const isOpen = box.classList.contains('is-open');
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!isOpen) return open();
+        focusOpt(active + (e.key === 'ArrowDown' ? 1 : -1));
+      } else if ((e.key === 'Enter' || e.key === ' ') && isOpen) {
+        e.preventDefault();
+        choose(active);
+      } else if (e.key === 'Escape' && isOpen) {
+        e.preventDefault();
+        close();
+      } else if (e.key === 'Tab') close();
+    });
+    list.addEventListener('pointermove', e => {
+      const li = e.target.closest('.dd__opt');
+      if (li) focusOpt(+li.dataset.i);
+    });
+    list.addEventListener('click', e => {
+      e.preventDefault(); // si la caja es un <label>, que no vuelva a pulsar el botón
+      const li = e.target.closest('.dd__opt');
+      if (li) choose(+li.dataset.i);
+    });
+    select.addEventListener('change', paint);
+  });
+  document.addEventListener('pointerdown', e => { if (openBox && !openBox.contains(e.target)) close(); });
+})();
