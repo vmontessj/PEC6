@@ -29,25 +29,22 @@ Por lo que como metodología no he usado solo unos pocos promts, sino que según
 
 | Herramienta | Para qué se ha usado |
 |---|---|
-| **Claude Code** (Anthropic, modelo Claude Opus), en la app de escritorio de Claude | Herramienta principal. Ha escrito todo el código, ha propuesto los planes de animación y de mejora visual, ha generado textos y datos de ejemplo, ha procesado las imágenes con scripts propios y ha hecho los commits en GitHub. |
-| **Conector de Figma** (dentro de Claude Code) | Leer directamente el archivo de Figma PEC-3: medidas, colores, fuentes, imágenes y los estados *hover* de la página "UI KIT IA (ASSETS)", para maquetar la web fiel al diseño. |
+| **Claude Code** App de escritorio de Claude | Herramienta principal. Ha escrito todo el código, ha propuesto los planes de animación y de mejora visual, ha generado textos y datos de ejemplo, ha procesado las imágenes con scripts propios y ha hecho los commits en GitHub. |
+| **Conector de Figma** (dentro de Claude Code) | Leer directamente el archivo de Figma PEC-3: medidas, colores, fuentes, imágenes y los estados *hover* de la página "UI KIT IA (ASSETS)", para maquetar la web fiel al diseño original que hice. |
 | **Navegador integrado de Claude** | Probar la web en cada paso: capturas, comprobación de errores en la consola, pruebas de los botones, de la cesta y del buscador, y medidas automáticas en distintos anchos de pantalla (de 320 a 1440 px) para la versión adaptable. |
 | **Claude Docs** | Redactar y mantener la memoria académica y el "Diario de trabajo con la IA". |
 | **Memoria del proyecto (`CLAUDE.md`)** | Archivo que la IA lee al empezar cada sesión, con los objetivos, las decisiones tomadas y el registro de cambios, para no perder el contexto entre conversaciones. |
-
-Librería externa (no es IA): **Matter.js 0.20.0**, para la física de las cápsulas que caen en "Nuestro rollo".
 
 ---
 
 ## 2. Prompts principales
 
-Son los mensajes que marcaron el rumbo del proyecto, copiados tal cual los escribí. Entre ellos hubo muchos más, cortos, para corregir detalles ("queda mal esto", "aún más claro", "quita esa sticker…") y para aprobar los cambios ("Sí, súbelo").
+A lo largo del proyecto he ido mandando diferentes prompts para ir mejorando y planteando diferentes posibles interacciones o "añadidos" estéticos que le dieran personalidad y diferenciaran a la web. 
 
 **Punto de partida (8-11-2026)**
 > Tengo que hacer una página web desarrollada únicamente con IA. El propósito del proyecto es generar animaciones e interacciones creativas y llamativas que, como aprendiz de programación, no sería ahora mismo capaz de hacer sola. Tengo el archivo de Figma creado, no sé si puedo pasarte el archivo directamente o es mejor mandarte capturas de las páginas que he construido y sus colores y foundations.
 
-**Maquetar el diseño de Figma (8-11-2026)**
-> Esta es la página web que he creado para mi marca de cafés. Por ahora me gustaría que la desarrolláramos con código tal cuál la he creado en figma, para que a partir de ese punto de partida podamos probar y proponer diferentes animaciones o interacciones. […] Cada una de ellas deberá estar conectada por los botones/enlaces de la barra de navegación. […]
+> Esta es la página web que he creado para mi marca de café. Por ahora me gustaría que la desarrolláramos con código tal cuál la he creado en figma, para que a partir de ese punto de partida podamos probar y proponer diferentes animaciones o interacciones. […] Cada una de ellas deberá estar conectada por los botones/enlaces de la barra de navegación. […]
 
 **Primeras animaciones (8-11-2026)**
 > animaciones e interacciones grado bajo: quiero que los botones en hover se animen como estan en figma […] me gustaria que en hover las imágenes de los videos de la parte de colaboraciones hicieran un pequeño zoom. Animación media, los banners que están en rojo y verde cortando y dividiendo las secciones, deben de contener eslóganes de la marca y algún # […] las cajitas de colores con # del final me gustaría que cayeran como virutas con peso […] En sí quiero crear una página moderna, juguetona y llamativa.
@@ -73,13 +70,13 @@ Son los mensajes que marcaron el rumbo del proyecto, copiados tal cual los escri
 > Mejoras: Hazme un plan de mejoras tanto de diseño como posibles añadidos a la web, comparando la web con su posible competencia de mercado en internet. […] Quita el botón de merch ya que no sirve de nada. En le apartado de café deben venderse por un lado, al café de llevar […] Y por otro lado, el café en bean. […]
 
 **Web adaptable (11-12-2026)**
-> más que versión movil puedes hacer que sea totalmente responsive segun vaya movimiento y cambiando el tamaño de la pantalla
+>  […]hacer que sea totalmente responsive según vaya movimiento y cambiando el tamaño de la pantalla del navegador. 
 
 ---
 
 ## 3. Partes generadas con IA
 
-Todo el código del repositorio lo ha escrito la IA. Los 29 commits llevan a Claude como coautor.
+En mi caso he dejado que la IA se encargara de todo para poder ver el potencial y desarrollo de Claude como se propuso en clase. 
 
 **Código**
 - **HTML** de las diez páginas (~880 líneas), maquetado a partir de Figma con el conector.
@@ -136,46 +133,9 @@ Todo el código del repositorio lo ha escrito la IA. Los 29 commits llevan a Cla
 
 ## 4. Cambios realizados manualmente
 
-No he modificado el código a mano: todos los cambios del repositorio los hizo la IA siguiendo mis instrucciones. Lo que he hecho yo:
-
-- **Diseño original en Figma** (PEC-3):
-  - Las cinco páginas de partida.
-  - *Foundations*: colores, tipografías y lienzo de 1440 px.
-  - El kit de estados *hover*.
-- **Fotografías**: las del diseño y las de las bebidas, que añadí a `assets/img`. También la foto del iced latte del que sale el vaso del hero.
-- **Dirección de arte y decisiones**:
-  - Elegir entre las propuestas de la IA.
-  - Pedir correcciones viendo el resultado, a menudo con capturas de pantalla.
-  - Decidir qué se queda y qué se quita, por ejemplo:
-    - la cascada de aparición con scroll;
-    - la imagen del hero que seguía al ratón;
-    - el exceso de pegatinas;
-    - la sección de merch;
-    - el colorido frente al blanco y negro.
-- **Referencias**: webs de otras marcas de café y té para comparar (t2tea, goodnews.coffee, ceremonycoffee, johnnypep, bumaga.digital) y estilos para el logo.
-- **Revisión**: aprobar cada cambio antes de subirlo a GitHub.
-
-> ✍️ **Pendiente de la autora:** si en algún momento has retocado algo a mano (en el código, en las imágenes o en Figma) después de que lo hiciera la IA, añádelo aquí.
+Los únicos cambios que se puede considerar que han sido a mano son los diferentes prompts y redirecciones que he ido tomando a lo largo de este mes de trabajo. Además de la búsqueda de múltiples referencias, estudio de otras webs y su composición y las imágenes que están en la web. 
 
 ---
 
 ## 5. Comparación con el proyecto manual
 
-> ✍️ **Pendiente de la autora.** Esta comparación solo la puedes hacer tú. Algunas preguntas que pueden ayudarte:
-> - ¿Qué proyecto manual comparas (la PEC anterior, otra web hecha a mano…) y qué tecnología usaste?
-> - **Tiempo:** ¿cuánto te llevó cada uno?
-> - **Resultado:** ¿qué animaciones o funciones tiene esta web que no habrías podido hacer a mano (física de las cápsulas, cesta guardada, buscador, versión adaptable…)?
-> - **Control:** ¿en qué fue más fácil o más difícil conseguir exactamente lo que querías?
-> - **Aprendizaje:** ¿qué has aprendido de programación viendo trabajar a la IA y qué no has llegado a entender?
-> - **Problemas:** cosas que la IA hizo mal a la primera y tuviste que corregir (por ejemplo, el hero con el vaso, que necesitó varias vueltas, o la versión adaptable con el zoom del navegador).
-
-Datos de este proyecto que pueden servirte para comparar:
-
-| | Proyecto con IA |
-|---|---|
-| Fechas en el historial | del 8-11-2026 al 11-12-2026 |
-| Commits | 29 |
-| Páginas | 10 |
-| Código | ~880 líneas de HTML, ~1.250 de CSS y ~1.650 de JavaScript |
-| Mensajes a la IA | unos 150, la mayoría correcciones cortas y aprobaciones |
-| Código escrito a mano | ninguno |
