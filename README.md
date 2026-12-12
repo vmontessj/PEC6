@@ -1,12 +1,11 @@
 # Brew&Co — web desarrollada con IA
+
 Para este proyecto he terminado de diseñar con IA la propuesta que hice en la PEC 3 utilizando Figma. 
 Mi objetivo era crear una web para una supuesta marca de café en la que también pudieras hacer pedidos de café (grano) y bebidas (estilo Starbucks). Quería que la página tuviera un estilo más desenfadado y divertido en comparación a la página que he trabajado manualmente. 
 
 La propuesta de la PEC se basaba en dejar fluir la IA, en mi caso Claude Code, y aprender a trabajar con ella y explorar las posibilidades y opciones que esta nos puede aportar. En mi caso no he incluido ninguna animación complicada o elementos 3d complejos, ya que quería intentar hacer un producto que después pudiera comparar con la competencia real. 
 
 Mi objetivo ha sido desarrollar con Claude Code la página web para Brew&Co buscando un resultado completo, creativo y un aspecto divertido, manteniendo bajo supervisión la IA para que el resultado quedara pulido y limpio. 
-
-Web de Brew&Co, una marca ficticia de café de especialidad, desarrollada **únicamente con inteligencia artificial** a partir de un diseño propio en Figma (PEC-3).
 
 Por lo que como metodología no he usado solo unos pocos promts, sino que según avanzada realizada una examinación completa del resultado y realizaba una lista de cambios y propuestas. Además, normalmente también le proponía a Claude Code desarrollar, según lo que obtenido, planes de mejora, optimización, de comparación con la competencia y limpieza y coherencia visual. 
 
@@ -76,7 +75,7 @@ A lo largo del proyecto he ido mandando diferentes prompts para ir mejorando y p
 
 ## 3. Partes generadas con IA
 
-En mi caso he dejado que la IA se encargara de todo para poder ver el potencial y desarrollo de Claude como se propuso en clase. 
+En mi caso he dejado que la IA se encargara de todo lo que al código respecta, para poder ver el potencial y desarrollo de Claude como se propuso en clase. 
 
 **Código**
 - **HTML** de las diez páginas (~880 líneas), maquetado a partir de Figma con el conector.
