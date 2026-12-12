@@ -54,13 +54,10 @@ A lo largo del proyecto he ido mandando diferentes prompts para ir mejorando y p
 > Quiero que sea colorida, no quiero que haya un predominio de blanco y negro, pero quiero que se vea algo más limpia. […] Quiero animaciones y una sensación creativa, pero no quiero quitar todas las animaciones.
 
 **Hero con vaso de café (11-11-2026)**
-> En el hero […] Quisiera añadir un vaso de café al hero. No quiero deshacerme de la tarjeta que está puesta, y me gustaria que se conservase una foto de fondo. Pero quiero implementar algo más llamativo. Un vaso de café o matcha con el logo de la marca que se tape un poquito por la tarjeta del hero pero que añada personalidad a ese primer vistazo en la web.
+>  […] Quisiera añadir un vaso de café al hero. No quiero deshacerme de la tarjeta que está puesta, y me gustaria que se conservase una foto de fondo. Pero quiero implementar algo más llamativo. Un vaso de café o matcha con el logo de la marca que se tape un poquito por la tarjeta del hero pero que añada personalidad a ese primer vistazo en la web.
 
 **Plan de armonía visual (11-11-2026)**
 > Puedes, según todo lo que hemos hecho y la página web diseñada actualmente, hacerme un plan analizando la composición de las páginas para poder mejorar a nivel visual la web. Quiero mejorar la armonía visual de las secciones y componentes […] Todo esto sin perder los ideales principales de la página (creatividad, diversión, originalidad, etc) […]
-
-**Símbolo del logo (11-11-2026)**
-> He pensado en crear un icono que forme parte de la imágen del logo para la marca, puedes sugerirme propuestas? me gusta el estilo que te mando
 
 **Cuenta, sellos animados y web en español (11-12-2026)**
 > […] Cuando el usuario entre en esa página, la tarjeta de puntos se rellena hasta los puntos que tiene, como si se colocaran los sellos encima de los puntos en cascada. Tiene que ser una animción sencilla y no muy larga, pero que le de vida a esa parte. […] Toda la página en su conjunto debe de estar en epañol […]
