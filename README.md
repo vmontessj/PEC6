@@ -93,3 +93,6 @@ Los únicos cambios que se puede considerar que han sido a mano son los diferent
 
 ## 5. Comparación con el proyecto manual
 
+Los cambios respecto a la página diseñada en Figma son sobretodo detalles y mejoras de coherencia visual y modificaciones estéticas. Cambié la paleta y la estructura general de las tarjetas de producto e información. Añadí todas las animaciones e interacciones de la página. La página presentada en Figma solo era un diseño superficial de lo que podía ser la página pero, una vez llevada a cabo con Claude Code, fue cuando comencé a ver tanto todos los fallos de coherencia visual como los elementos y animaciones que podían realmente darle vida a la web. 
+
+El resultado con Claud Code es mucho más coherente y atractivo. 
