@@ -13,8 +13,8 @@ Por lo que como metodología no he usado solo unos pocos promts, sino que según
 | Página | Archivo |
 |---|---|
 | Inicio | `index.html` |
-| Café (tienda de grano, molido, cápsulas y soluble) | `tienda.html` |
-| Para llevar (bebidas para recoger) | `para-llevar.html` |
+| Café (tienda de grano, molido) | `tienda.html` |
+| Para llevar | `para-llevar.html` |
 | Ficha de producto (cafés y bebidas) | `producto.html?c=…` / `producto.html?b=…` |
 | Cesta | `cesta.html` |
 | Colaboraciones | `collabs.html` |
@@ -77,56 +77,11 @@ A lo largo del proyecto he ido mandando diferentes prompts para ir mejorando y p
 
 En mi caso he dejado que la IA se encargara de todo lo que al código respecta, para poder ver el potencial y desarrollo de Claude como se propuso en clase. 
 
-**Código**
-- **HTML** de las diez páginas (~880 líneas), maquetado a partir de Figma con el conector.
-- **CSS** (~1.250 líneas): `css/styles.css` (estilos), `css/animations.css` (*hover* y animaciones) y `css/responsive.css` (versión adaptable).
-- **JavaScript** (~1.650 líneas):
-  - `js/components.js`: cabecera, pie, tarjetas, galería, pegatinas, fichas de producto y escalado de la página.
-  - `js/animations.js`: títulos letra a letra, aparición con scroll, banners y física de "Nuestro rollo".
-  - `js/interactions.js`: buscador, favoritos, cesta, sellos, filtros y polaroids que se arrastran.
-  - `js/curtain.js`: cortina de color al cambiar de página.
-
-**Animaciones e interacciones**
-- Banners con eslóganes en movimiento.
-- Cápsulas y pegatinas que caen con física y se pueden empujar con el ratón.
-- Cortina de color entre páginas.
-- "+1" que vuela a la cesta.
-- Sellos de la tarjeta de fidelidad que caen como un tampón.
-- Cronología que se dibuja con el scroll.
-- Polaroids que se mueven y vuelven a su sitio.
-- Estados *hover* (los colores salen de Figma; los tiempos los decidió la IA).
-
-**Funcionalidad**
-- Cesta y favoritos guardados en el navegador (`localStorage`).
-- Buscador en vivo.
-- Filtros de la tienda.
-- Fichas de producto con opciones que recalculan el precio.
-- Código de descuento.
-- Página 404.
-- Web adaptable a móvil, tableta y escritorio.
-
-**Diseño gráfico**
-- Pegatinas en SVG: sello troquelado, sello circular, flor con grano e iconos.
-- Vasos de bebida ilustrados (ya no se usan).
-- Símbolo del logo (grano de café formado por una C y una B): la IA lo dibujó a partir de referencias de estilo que le pasé y de mis correcciones.
-
-**Imágenes**, procesadas con scripts escritos por la IA:
-- Vaso del hero recortado de una foto mía, a doble resolución y con contorno blanco de pegatina.
-- Fotos de bebidas normalizadas: mismo tamaño, fondo blanco y vaso centrado.
-- Las fotos originales proceden de mi archivo de Figma o las aporté yo.
-
-**Textos**
-- Traducción de toda la web al español.
-- Eslóganes y hashtags de los banners.
-- Nombres, notas de cata, precios y datos de los productos (inventados).
-- Datos de ejemplo de la cuenta.
-- Página legal.
-- Borrador de la historia de "Nosotros".
-
-**Documentación**
-- `CLAUDE.md` (memoria del proyecto).
-- Memoria académica y diario de trabajo.
-- Este README.
+Código: Toda la web (HTML, CSS y JavaScript), a partir del diseño que hice en Figma.
+Animaciones: Banners en movimiento, cápsulas con física, transición de café entre páginas, pegatinas que se despegan y efectos al pasar el ratón.
+Funciones: Cesta, favoritos, buscador, filtros y fichas de producto.
+Diseño e imágenes: Las pegatinas, el logo y puntero, y retoque de fotos para una coherencia visual.
+Textos: Toda la información y datos de ejemplo.
 
 ---
 
